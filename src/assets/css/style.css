@@ -1,0 +1,69 @@
+body {
+  margin: 0;
+  font-family:
+    'Manrope',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #333;
+}
+
+.content-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.page-wrapper {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  flex-direction: column;
+}
+
+.split-layout {
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+
+.left-pane,
+.right-pane {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Typography styles matching the clean wireframe */
+.section-title {
+  font-size: 3.5rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #000;
+}
+
+.section-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  max-width: 500px;
+  margin-bottom: 2rem;
+}
+
+.grey-placeholder {
+  background-color: #c4c4c4;
+  width: 100%;
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #000;
+  font-size: 1.2rem;
+}
+html {
+  scroll-behavior: smooth;
+}
+/* This offsets the scroll target so the fixed navbar doesn't cover your section titles */
+.viewport-section,
+.hero-container {
+  scroll-margin-top: 60px; /* Adjust this value if your navbar gets taller/shorter */
+}

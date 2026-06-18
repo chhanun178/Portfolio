@@ -1,0 +1,19 @@
+<script setup>
+import AboutMe from './AboutMe.vue';
+import SkillsView from './SkillsView.vue';
+import TeamProjectsView from './TeamProjectsView.vue';
+import IndividualProjectsView from './IndividualProjectsView.vue';
+import CreativeView from './CreativeView.vue';
+import ContactView from './ContactView.vue';
+</script>
+
+<template>
+  <div class="homepage-wrapper">
+    <AboutMe id="about" />
+    <SkillsView id="skills" />
+    <TeamProjectsView id="teamprojects" />
+    <IndividualProjectsView id="individualprojects" />
+    <CreativeView id="creative" />
+    <ContactView id="contact" />
+  </div>
+</template>
