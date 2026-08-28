@@ -2,7 +2,7 @@
   <div class="project-card">
     <div class="card-image-area">
       <img v-if="image" :src="image" :alt="title" class="project-image" />
-      <div v-else class="image-placeholder">image</div>
+      <div v-else class="image-placeholder">demo unavailable</div>
     </div>
 
     <div class="card-content">
@@ -52,7 +52,8 @@ defineProps({
 }
 
 .card-image-area {
-  height: 180px;
+  aspect-ratio: 16 / 9;
+  height: auto;
   background-color: #d69eff;
   display: flex;
   align-items: center;

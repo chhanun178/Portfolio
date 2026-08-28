@@ -4,14 +4,21 @@
       <h1 class="page-title">Team Projects</h1>
 
       <div class="projects-grid">
-        <ProjectCard
+        <a
           v-for="project in teamProjects"
           :key="project.id"
-          :title="project.title"
-          :description="project.description"
-          :tags="project.tags"
-          :image="project.image"
-        />
+          :href="project.githubLink"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-card-link"
+        >
+          <ProjectCard
+            :title="project.title"
+            :description="project.description"
+            :tags="project.tags"
+            :image="project.image"
+          />
+        </a>
       </div>
     </div>
   </section>
@@ -25,10 +32,9 @@ const teamProjects = ref([
   {
     id: 1,
     title: 'Gift Souvenirs Store (Mobile Application)',
-    description:
-      'A mobile app for browsing souvenirs as gift. All products are man-made best for loved one.',
-    tags: ['Flutter', 'Dart', 'NestJS', 'MongoDB'],
-
+    description: 'A mobile app for browsing souvenirs as gift.',
+    tags: ['Flutter', 'Dart', 'NestJS', 'MongoDB', 'MongoDB Compass'],
+    githubLink: 'https://github.com/mocha2222/Gift-Store', // <-- Add your link here
     image: new URL('@/assets/images/gift-souvenirs-store.png', import.meta.url)
       .href,
   },
@@ -38,7 +44,7 @@ const teamProjects = ref([
     description:
       'A web application built for people who love travelling for sharing experiences and tips.',
     tags: ['Vue.js', 'NestJS', 'PostgreSQL'],
-
+    githubLink: 'https://github.com/Smart-Travel-Discovery-Trip-Planner/', // <-- Add your link here
     image: new URL('@/assets/images/trip-planner.png', import.meta.url).href,
   },
   {
@@ -47,17 +53,21 @@ const teamProjects = ref([
     description:
       'A web application for managing student internship at university.',
     tags: ['Spring Boot', 'MySQL', 'Java'],
+    githubLink: 'https://github.com/GitheTrunk/SIMS', // <-- Add your link here
   },
 ]);
 </script>
 
 <style scoped>
 .viewport-section {
-  min-height: 100vh;
-  padding: 1rem;
-  box-sizing: border-box;
+  width: 100%;
+  min-height: 85vh;
   display: flex;
   justify-content: center;
+  align-items: flex-start;
+  padding: 25px 1.5rem 60px;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #d3e6ff 0%, #F8FAFC 100%);
 }
 
 .content-wrapper {
@@ -76,19 +86,24 @@ const teamProjects = ref([
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
 }
 
-@media (max-width: 992px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* --- New Hover & Link Styles --- */
+.project-card-link {
+  text-decoration: none; /* Removes the default underline from links */
+  color: inherit; /* Ensures text color doesn't change to blue */
+  display: block;
+  border-radius: 8px; /* Adjust to match your ProjectCard's border-radius if needed */
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease; /* Smooth animation */
 }
 
-@media (max-width: 768px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
+/* The hover effect */
+.project-card-link:hover {
+  transform: translateY(-4px); /* Lifts the card up slightly */
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15); /* Adds a soft shadow underneath */
 }
 </style>

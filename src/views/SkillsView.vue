@@ -30,7 +30,7 @@
           <ul class="skill-list">
             <li>Procreate</li>
             <li>Procreate Dreams</li>
-            <li>Photomator</li>
+            <li>Photomator & Pixelmator</li>
             <li>Lumafusion</li>
           </ul>
         </div>
@@ -64,68 +64,72 @@ const dailyTools = ref([
     logo: new URL('@/assets/images/javascript.png', import.meta.url).href,
   },
   {
-    id: 1,
+    id: 2,
     name: 'TypeScript',
     logo: new URL('@/assets/images/typescript.png', import.meta.url).href,
   },
   {
-    id: 2,
+    id: 3,
     name: 'Dart',
     logo: new URL('@/assets/images/dart.png', import.meta.url).href,
   },
   {
-    id: 5,
+    id: 4,
     name: 'Nest',
     logo: new URL('@/assets/images/nestjs.png', import.meta.url).href,
   },
   {
-    id: 3,
+    id: 5,
     name: 'Node.js',
     logo: new URL('@/assets/images/nodejs.png', import.meta.url).href,
   },
   {
-    id: 7,
+    id: 6,
     name: 'Vue',
     logo: new URL('@/assets/images/vuejs.png', import.meta.url).href,
   },
   {
-    id: 6,
+    id: 7,
     name: 'Flutter',
     logo: new URL('@/assets/images/flutter.png', import.meta.url).href,
   },
   {
-    id: 6,
+    id: 8,
     name: 'HTML',
     logo: new URL('@/assets/images/html.png', import.meta.url).href,
   },
   {
-    id: 7,
+    id: 9,
     name: 'CSS',
     logo: new URL('@/assets/images/css.png', import.meta.url).href,
   },
   {
-    id: 4,
+    id: 10,
     name: 'Procreate',
     logo: new URL('@/assets/images/procreate.png', import.meta.url).href,
   },
   {
-    id: 3,
+    id: 11,
     name: 'Procreate Dream',
     logo: new URL('@/assets/images/procreateDreams.png', import.meta.url).href,
   },
   {
-    id: 4,
+    id: 12,
     name: 'Figma',
     logo: new URL('@/assets/images/figma.png', import.meta.url).href,
   },
   {
-    id: 4,
+    id: 13,
     name: 'Photomator',
     logo: new URL('@/assets/images/photomator.png', import.meta.url).href,
   },
-
   {
-    id: 3,
+    id: 14,
+    name: 'Pixelmator',
+    logo: new URL('@/assets/images/pixelmator.png', import.meta.url).href,
+  },
+  {
+    id: 15,
     name: 'LumaFusion',
     logo: new URL('@/assets/images/lumafusion.png', import.meta.url).href,
   },
@@ -134,15 +138,14 @@ const dailyTools = ref([
 
 <style scoped>
 .viewport-section {
-  min-height: 80vh;
+  width: 100%;
+  min-height: 85vh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  background-color: #ffffff;
-  padding: 1rem;
-  padding-top: 0;
+  align-items: flex-start;
+  padding: 25px 1.5rem 60px;
   box-sizing: border-box;
-  padding-bottom: 100px;
+  background: linear-gradient(180deg, #e4cbff 0%, #FAF5FF 100%);
 }
 
 .content-wrapper {
@@ -154,17 +157,15 @@ const dailyTools = ref([
   font-size: 2.5rem;
   font-weight: 700;
   color: #000;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
   text-align: center;
   margin-top: 0;
 }
 
 .skills-grid {
   display: grid;
-  justify-content: space-between;
-  gap: 2rem;
-  grid-template-columns: repeat(3, 1fr);
-  flex-wrap: wrap;
+  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 
 .skill-column {
@@ -282,6 +283,10 @@ const dailyTools = ref([
 @media (max-width: 768px) {
   .skills-grid {
     gap: 3.5rem; /* More gap on mobile so stacked pills don't hit the card above them */
+  }
+  .tools-section {
+    column-gap: 1.5rem;
+    row-gap: 1.5rem;
   }
 }
 </style>

@@ -4,14 +4,21 @@
       <h1 class="page-title">Individual Projects</h1>
 
       <div class="projects-grid">
-        <ProjectCard
+        <a
           v-for="project in teamProjects"
           :key="project.id"
-          :title="project.title"
-          :description="project.description"
-          :tags="project.tags"
-          :image="project.image"
-        />
+          :href="project.githubLink"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-card-link"
+        >
+          <ProjectCard
+            :title="project.title"
+            :description="project.description"
+            :tags="project.tags"
+            :image="project.image"
+          />
+        </a>
       </div>
     </div>
   </section>
@@ -27,7 +34,7 @@ const teamProjects = ref([
     title: 'Omnifood',
     description: 'The meal app designed for selling healthy foods.',
     tags: ['HTML', 'CSS', 'JavaScript'],
-
+    githubLink: 'https://github.com/chhanun178/Omnifood-Project',
     image: new URL('@/assets/images/omnifood-project.png', import.meta.url)
       .href,
   },
@@ -36,8 +43,7 @@ const teamProjects = ref([
     title: 'Learning Resource App',
     description: 'An application for sharing learning resource online.',
     tags: ['Vue.js', 'JavaScript', 'CSS', 'HTML'],
-
-    // Add this line right here:
+    githubLink: 'https://github.com/chhanun178/Learning-Resource-App',
     image: new URL('@/assets/images/learning-resource-app.png', import.meta.url)
       .href,
   },
@@ -47,53 +53,62 @@ const teamProjects = ref([
     description:
       'A web application built for helping tutors and students for a perfect class.',
     tags: ['Vue.js', 'JavaScript', 'Vuex', 'Vue Router', 'Firebase'],
-
+    githubLink: 'https://github.com/chhanun178/coach-finder',
     image: new URL('@/assets/images/coach-finder.png', import.meta.url).href,
   },
   {
-    id: 1,
-    title: 'Smart Travel Discovery & Trip Planner',
-    description: 'Designing the prototype, frontend developer using Vue.js.',
-    tags: ['Vue.js', 'NestJS', 'Trello', 'HTML/CSS'],
+    id: 4,
+    title: 'Monster Slayer',
+    description: 'Player fights with the monster.',
+    tags: ['JavaScript', 'HTML', 'CSS'],
+    githubLink: 'https://github.com/chhanun178/Monster-Slayer-Game',
+    image: new URL('@/assets/images/monster-slayer.png', import.meta.url).href,
   },
   {
-    id: 2,
-    title: 'University Event Portal',
+    id: 5,
+    title: 'Guess My Number',
+    description: 'This is a game.',
+    tags: ['JavaScript', 'HTML', 'CSS'],
+    githubLink: 'https://github.com/chhanun178/Guess-My-Number-Game',
+    image: new URL('@/assets/images/guess-my-number.jpg', import.meta.url).href,
+  },
+  {
+    id: 6,
+    title: 'Dice Rolling',
+    description: 'This is a dice rolling game. It is fun to play. Invite you friend to paly it with you.',
+    tags: ['JavaScript', 'HTML', 'CSS'],
+    githubLink: 'https://github.com/chhanun178/Dice-Rolling-Game',
+    image: new URL('@/assets/images/dice-rolling.png', import.meta.url).href,
+  },
+  {
+    id: 7,
+    title: 'Apple Store (Building)',
+    description: 'The best place to buy Apple devices in Cambodia',
+    tags: ['Vue.js', 'Firebase', 'HTML', 'CSS'],
+    githubLink: '#', // <-- Add your link here
+    image: new URL('@/assets/images/apple-store.png', import.meta.url).href,
+  },
+  {
+    id: 8,
+    title: 'Bankist App',
     description:
       'Frontend implementation for a campus event management system focusing on user accessibility.',
     tags: ['JavaScript', 'CSS', 'HTML', 'Vue.js'],
-  },
-  {
-    id: 3,
-    title: 'Network Dashboard UI',
-    description:
-      'Interface for monitoring Linux process metrics and network configurations.',
-    tags: ['Vue.js', 'Figma', 'CSS', 'Linux'],
-  },
-  {
-    id: 2,
-    title: 'University Event Portal',
-    description:
-      'Frontend implementation for a campus event management system focusing on user accessibility.',
-    tags: ['JavaScript', 'CSS', 'HTML', 'Vue.js'],
-  },
-  {
-    id: 3,
-    title: 'Network Dashboard UI',
-    description:
-      'Interface for monitoring Linux process metrics and network configurations.',
-    tags: ['Vue.js', 'Figma', 'CSS', 'Linux'],
+    githubLink: '#', // <-- Add your link here
   },
 ]);
 </script>
 
 <style scoped>
 .viewport-section {
-  min-height: 100vh;
-  padding: 1rem;
-  box-sizing: border-box;
+  width: 100%;
+  min-height: 85vh;
   display: flex;
   justify-content: center;
+  align-items: center;
+  padding: 25px 1.5rem 60px;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #ddd7ff 0%, #F8FAFC 100%);
 }
 
 .content-wrapper {
@@ -112,19 +127,23 @@ const teamProjects = ref([
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 2rem;
 }
 
-@media (max-width: 992px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+/* --- New Hover & Link Styles --- */
+.project-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  border-radius: 8px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-@media (max-width: 768px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
-  }
+.project-card-link:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
 }
 </style>

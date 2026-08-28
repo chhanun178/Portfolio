@@ -1,43 +1,109 @@
-<script setup></script>
-
 <template>
   <section class="viewport-section">
     <div class="contact-container">
       <h1 class="page-title">Get In Touch</h1>
       <p class="description">
-        Currently based in Phnom Penh, Cambodia. I am actively looking for a
-        professional environment where I can tackle real-world challenges. Let's
-        build something together.
+        Please hire me! I need part-time jobs because I want the money.<br />
+        I have subscriptions to pay.
       </p>
 
-      <form class="contact-form" @submit.prevent>
-        <input type="text" placeholder="Your Name" class="form-input" />
-        <input type="email" placeholder="Your Email" class="form-input" />
+      <form class="contact-form" @submit.prevent="submitForm">
+        <input
+          v-model="form.name"
+          type="text"
+          placeholder="Name"
+          class="form-input"
+          required
+        />
+        <input
+          v-model="form.email"
+          type="email"
+          placeholder="Email"
+          class="form-input"
+          required
+        />
         <textarea
-          placeholder="Your Message"
+          v-model="form.message"
+          placeholder="Message"
           rows="5"
           class="form-input"
+          required
         ></textarea>
 
-        <button type="submit" class="btn-green full-width">Send Message</button>
+        <button
+          type="submit"
+          class="btn-green full-width"
+          :disabled="isSubmitting"
+        >
+          {{ isSubmitting ? 'Sending...' : 'Send Message' }}
+        </button>
       </form>
     </div>
+
+    <SuccessModal :show="showModal" />
   </section>
 </template>
 
+<script setup>
+import { ref } from 'vue';
+import SuccessModal from '@/components/modal/SuccessModal.vue';
+
+// Reactive state for the form inputs
+const form = ref({
+  name: '',
+  email: '',
+  message: '',
+});
+
+const isSubmitting = ref(false);
+const showModal = ref(false);
+
+const submitForm = async () => {
+  isSubmitting.value = true;
+
+  try {
+    const response = await fetch('http://localhost:3000/contact', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(form.value),
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to send message');
+    }
+
+    form.value = { name: '', email: '', message: '' };
+
+    showModal.value = true;
+
+    setTimeout(() => {
+      showModal.value = false;
+    }, 7000);
+  } catch (error) {
+    console.error('Submission error:', error);
+    alert('Something went wrong. Please try again.');
+  } finally {
+    isSubmitting.value = false;
+  }
+};
+</script>
+
 <style scoped>
 .viewport-section {
-  min-height: 100vh;
+  width: 100%;
+  min-height: 85vh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  background-color: #ffffff;
-  padding: 2rem;
+  align-items: flex-start;
+  padding: 25px 1.5rem 60px;
   box-sizing: border-box;
+  background: linear-gradient(180deg, #efafff 0%, #FDF4FF 100%);
 }
 
 .contact-container {
-  max-width: 600px;
+  max-width: 1000px;
   width: 100%;
   text-align: center;
 }
@@ -47,26 +113,30 @@
   font-weight: 700;
   color: #000;
   margin-bottom: 1rem;
+  margin-top: 0;
 }
 
 .description {
   font-size: 1rem;
+  text-align: center;
+  width: 620px;
   line-height: 1.6;
   color: #000;
-  margin-bottom: 3rem;
+  margin: 0 auto 2rem;
 }
 
 .contact-form {
-  display: flex;
+  display: grid;
+  justify-content: center;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .form-input {
-  width: 100%;
-  padding: 1rem;
+  width: 520px;
+  padding: 0.5rem;
   border: 1px solid #ccc;
-  border-radius: 4px;
+  border-radius: 8px;
   font-family: inherit;
   font-size: 1rem;
   background-color: #f9f9f9;
@@ -75,15 +145,15 @@
 
 .form-input:focus {
   outline: none;
-  border-color: #2db82d;
+  border-color: #eac5ff;
 }
 
 .btn-green {
-  background-color: #2db82d;
+  background-color: #df9fff;
   color: #ffffff;
   border: none;
   border-radius: 50px;
-  padding: 1rem 1.5rem;
+  padding: 0.7rem 1rem;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;

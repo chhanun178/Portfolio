@@ -4,6 +4,9 @@ import SkillsView from './SkillsView.vue';
 import TeamProjectsView from './TeamProjectsView.vue';
 import IndividualProjectsView from './IndividualProjectsView.vue';
 import CreativeView from './CreativeView.vue';
+import EntertainmentView from './EntertainmentView.vue';
+import MoviesView from './MoviesView.vue';
+import TravellingView from './TravellingView.vue';
 import ContactView from './ContactView.vue';
 </script>
 
@@ -14,6 +17,9 @@ import ContactView from './ContactView.vue';
     <TeamProjectsView id="teamprojects" />
     <IndividualProjectsView id="individualprojects" />
     <CreativeView id="creative" />
+    <EntertainmentView id="entertainment" />
+    <MoviesView id="movie" />
+    <!-- <TravellingView id="travelling" /> -->
     <ContactView id="contact" />
   </div>
 </template>
