@@ -3,8 +3,8 @@
     <div class="contact-container">
       <h1 class="page-title">Consider Hiring Meeeeeee!</h1>
       <p class="description page-description">
-        Please hire me! I need part-time jobs because I want the money.<br />
-        I have subscriptions to pay.
+        Please hire me! My subscriptions are due, my wallet is on life support,<br />
+        and my bank account is currently crying in lowercase.
       </p>
 
       <form class="contact-form" @submit.prevent="submitForm">
