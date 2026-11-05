@@ -8,10 +8,10 @@
     <div class="card-content">
       <h3 class="card-title">{{ title }}</h3>
       <p class="card-description">
-        <strong>Description:</strong> {{ description }}
+        {{ description }}
       </p>
 
-      <div class="tags-container">
+      <div v-if="tags && tags.length" class="tags-container">
         <span v-for="tag in tags" :key="tag" class="tag">
           {{ tag }}
         </span>
@@ -43,12 +43,15 @@ defineProps({
 
 <style scoped>
 .project-card {
-  background-color: #f4f4f4;
-  border-radius: 12px;
+  background-color: #ffffff;
+  border-radius: 20px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  width: 100%;
   height: 100%;
+
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
 .card-image-area {
@@ -59,6 +62,7 @@ defineProps({
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .image-placeholder {
@@ -69,6 +73,7 @@ defineProps({
 .project-image {
   width: 100%;
   height: 100%;
+
   object-fit: cover;
 }
 
@@ -77,12 +82,14 @@ defineProps({
   padding: 15px;
   display: flex;
   flex-direction: column;
-  flex-grow: 1; /* Pushes tags to the bottom if descriptions vary in length */
+  flex-grow: 1;
+  /* Pushes tags to the bottom if descriptions vary in length */
+  min-height: 0;
 }
 
 .card-title {
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #000;
   margin: 0 0 0.5rem 0;
 }
@@ -94,20 +101,30 @@ defineProps({
   margin: 0 0 12px 0;
 }
 
-/* Tags Grid */
+/* Technologies Row separated by a dot */
 .tags-container {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
-  margin-top: auto; /* Keeps tags aligned at the bottom of the card */
+  align-items: center;
+  row-gap: 0.35rem;
+  margin-top: auto;
+  padding-top: 4px;
 }
 
 .tag {
-  background-color: #eac5ff; /* Lighter purple for tags */
-  color: #000;
-  padding: 0.4rem 1rem;
-  border-radius: 6px;
-  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Google Sans Flex', sans-serif;
+  font-size: 0.9rem;
   font-weight: 500;
+  color: #111827;
+  line-height: 1.4;
+}
+
+.tag:not(:last-child)::after {
+  content: '·';
+  margin: 0 0.45rem;
+  font-weight: 700;
+  color: #111827;
 }
 </style>

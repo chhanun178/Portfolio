@@ -1,13 +1,40 @@
+:root {
+  --navbar-height: 44px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --navbar-height: 52px;
+  }
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* Hide scrollbars across all browsers while retaining scrolling functionality */
+html,
+body,
+* {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and legacy Edge */
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge, Opera */
+  width: 0;
+  height: 0;
+}
+
 html {
   width: 100%;
   min-height: 100%;
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
   justify-content: center;
 }
 
@@ -32,8 +59,8 @@ body {
 
 .content-wrapper {
   width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
+  max-width: 1100px;
+  margin: 0;
 }
 
 .page-wrapper {
@@ -84,9 +111,20 @@ body {
   font-size: 1.2rem;
 }
 
-/* This offsets the scroll target so the fixed navbar doesn't cover your section titles */
-.viewport-section,
+/* First section starts at top (scrollY = 0) and fills full viewport under fixed navbar */
 .hero-container {
-  scroll-margin-top: 40px;
-  /* Adjust this value if your navbar gets taller/shorter */
+  scroll-margin-top: 0;
+  scroll-snap-align: start;
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+}
+
+/* Sections align beneath fixed navbar, revealing top gradient/padding and spanning full viewport */
+.viewport-section {
+  scroll-margin-top: var(--navbar-height, 44px);
+  scroll-snap-align: start;
+  min-height: calc(100vh - var(--navbar-height, 44px));
+  min-height: calc(100dvh - var(--navbar-height, 44px));
+  box-sizing: border-box;
 }

@@ -1,20 +1,56 @@
 <template>
   <div class="entertainment-block">
-    <!-- Section 1: Stacked Photos -->
-    <div class="stack-container" @click="sendToBack">
-      <div
-        v-for="(game, index) in games"
-        :key="game.id"
-        class="stack-card"
-        :style="getCardStyle(index)"
+    <!-- Section 1: Stacked Photos with Outside Navigation Arrows -->
+    <div
+      class="stack-outer-wrapper"
+      @mouseenter="onCardHover"
+      @mousemove="onCardHover"
+      @mouseleave="onCardLeave"
+    >
+      <!-- Left Navigation Arrow (Outside Card) -->
+      <button
+        class="nav-btn left-btn"
+        :class="{ visible: showArrows }"
+        @click.stop="prevItem"
+        aria-label="Previous game"
       >
-        <img :src="game.image" :alt="game.title" class="images" />
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+        </svg>
+      </button>
+
+      <!-- Center Card -->
+      <div class="stack-container" @click="nextItem">
+        <div v-if="games.length > 0" class="stack-card active-card">
+          <Transition :name="slideDirection">
+            <img
+              :key="games[0].id"
+              :src="games[0].image"
+              :alt="games[0].title"
+              class="images slide-img"
+            />
+          </Transition>
+        </div>
       </div>
+
+      <!-- Right Navigation Arrow (Outside Card) -->
+      <button
+        class="nav-btn right-btn"
+        :class="{ visible: showArrows }"
+        @click.stop="nextItem"
+        aria-label="Next game"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+        </svg>
+      </button>
     </div>
 
     <!-- Section 2: Connected Description -->
     <div class="description-section">
-      <h3 class="item-title">{{ games[0].title }}</h3>
+      <Transition name="fade-title" mode="out-in">
+        <h3 v-if="games.length > 0" :key="games[0].id" class="item-title">{{ games[0].title }}</h3>
+      </Transition>
     </div>
 
     <!-- Section 3: Logos Only -->
@@ -27,60 +63,100 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, onUnmounted } from 'vue';
 
-// Placeholder data - update with your actual game assets
+import haydayImg from '@/assets/entertainment/games/hayday.PNG';
+import subwaySurfersImg from '@/assets/entertainment/games/subway-surfers.PNG';
+import candyCrushImg from '@/assets/entertainment/games/candy-crush.PNG';
+
+import haydayLogo from '@/assets/images/hayday.png';
+import subwaySurfersLogo from '@/assets/images/subway-surfers.png';
+import candyCrushLogo from '@/assets/images/candy-crush.png';
+
+const showArrows = ref(false);
+const slideDirection = ref('slide-left');
+let arrowTimer = null;
+let isTransitioning = false;
+
+const onCardHover = () => {
+  showArrows.value = true;
+  clearTimeout(arrowTimer);
+  arrowTimer = setTimeout(() => {
+    showArrows.value = false;
+  }, 3000);
+};
+
+const onCardLeave = () => {
+  clearTimeout(arrowTimer);
+  showArrows.value = false;
+};
+
+// Game assets
 const games = ref([
   {
     id: 1,
     title: 'Hay Day',
     platform: 'iPad',
-    image: new URL('@/assets/entertainment/games/hayday.png', import.meta.url).href,
+    image: haydayImg,
   },
   {
     id: 2,
     title: 'Subway Surfers',
     platform: 'iPhone',
-    image: new URL('@/assets/entertainment/games/subway-surfers.png', import.meta.url).href,
+    image: subwaySurfersImg,
   },
   {
     id: 3,
     title: 'Candy Crush Saga',
     platform: 'iPhone',
-    image: new URL('@/assets/entertainment/games/candy-crush.png', import.meta.url).href,
+    image: candyCrushImg,
   },
 ]);
 
 const gameLogos = ref([
   {
     name: 'Hay Day',
-    src: new URL('@/assets/images/hayday.png', import.meta.url).href,
+    src: haydayLogo,
   },
   {
     name: 'Subway Surfers',
-    src: new URL('@/assets/images/subway-surfers.png', import.meta.url).href,
+    src: subwaySurfersLogo,
   },
   {
     name: 'Candy Crush Saga',
-    src: new URL('@/assets/images/candy-crush.png', import.meta.url).href,
+    src: candyCrushLogo,
   },
 ]);
 
-const sendToBack = () => {
+const nextItem = () => {
+  if (isTransitioning || games.value.length < 2) return;
+  isTransitioning = true;
+  slideDirection.value = 'slide-left';
   const topItem = games.value.shift();
   games.value.push(topItem);
+  onCardHover();
+  setTimeout(() => {
+    isTransitioning = false;
+  }, 430);
 };
 
-const getCardStyle = (index) => {
-  if (index >= 3) {
-    return { opacity: 0, zIndex: -1, transform: 'translateY(40px) scale(0.8)' };
-  }
-  return {
-    zIndex: 10 - index,
-    transform: `translateY(${index * 15}px) scale(${1 - index * 0.05})`,
-    opacity: 1 - index * 0.15,
-  };
+const prevItem = () => {
+  if (isTransitioning || games.value.length < 2) return;
+  isTransitioning = true;
+  slideDirection.value = 'slide-right';
+  const lastItem = games.value.pop();
+  games.value.unshift(lastItem);
+  onCardHover();
+  setTimeout(() => {
+    isTransitioning = false;
+  }, 430);
 };
+
+onUnmounted(() => {
+  if (arrowTimer) {
+    clearTimeout(arrowTimer);
+  }
+});
 </script>
 
 <style scoped>
@@ -90,14 +166,24 @@ const getCardStyle = (index) => {
   width: 100%;
 }
 
+.stack-outer-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0 auto;
+  margin-bottom: 20px;
+}
+
 .stack-container {
-  width: 75%; /* or 70%, 60%, etc. */
-  max-width: 220px;
+  width: 88%;
+  max-width: 270px;
   aspect-ratio: 3 / 4;
   position: relative;
   cursor: pointer;
   margin: 0 auto;
-  margin-bottom: 20px;
+  user-select: none;
 }
 
 .stack-card {
@@ -107,21 +193,150 @@ const getCardStyle = (index) => {
   width: 100%;
   height: 100%;
   background-color: #f3f4f6;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  transition: all 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.stack-card.active-card {
+  z-index: 10;
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Horizontal slide transition for switching images */
+.slide-left-enter-active,
+.slide-left-leave-active,
+.slide-right-enter-active,
+.slide-right-leave-active {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.42s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.42s ease;
+}
+
+/* Slide Left (Right arrow / Next: moves from right to left) */
+.slide-left-enter-from {
+  transform: translateX(100%);
+  opacity: 0.7;
+}
+.slide-left-leave-to {
+  transform: translateX(-100%);
+  opacity: 0.3;
+}
+
+/* Slide Right (Left arrow / Prev: moves from left to right) */
+.slide-right-enter-from {
+  transform: translateX(-100%);
+  opacity: 0.7;
+}
+.slide-right-leave-to {
+  transform: translateX(100%);
+  opacity: 0.3;
 }
 
 .stack-card img.images {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+}
+
+/* --- Left & Right Navigation Arrows (Positioned OUTSIDE the image card) --- */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: rgba(0, 0, 0, 0.32);
+  color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+  cursor: pointer;
+  z-index: 20;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition:
+    opacity 0.6s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.nav-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    opacity 0.3s ease,
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Positioned outside the 270px card boundaries */
+.nav-btn.left-btn {
+  left: calc(50% - 135px - 36px);
+}
+
+.nav-btn.right-btn {
+  right: calc(50% - 135px - 36px);
+}
+
+@media (max-width: 600px) {
+  .nav-btn.left-btn {
+    left: 4px;
+  }
+  .nav-btn.right-btn {
+    right: 4px;
+  }
+}
+
+.nav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.nav-btn:hover {
+  background: #df9fff;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.1);
 }
 
 .description-section {
   text-align: center;
   min-height: 54px;
+}
+
+.fade-title-enter-active,
+.fade-title-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.fade-title-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.fade-title-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 
 .item-title {
@@ -136,7 +351,6 @@ const getCardStyle = (index) => {
   justify-content: center;
   align-items: center;
   column-gap: 3rem;
-  /* margin-top: 0.8rem; */
 }
 
 .tool-item {

@@ -2,6 +2,9 @@
   <section class="viewport-section">
     <div class="content-wrapper">
       <h1 class="page-title">Movies</h1>
+      <p class="page-description">
+        Cinema journeys and film memories through the years that inspire visual storytelling and aesthetic compositions.
+      </p>
 
       <div class="projects-grid">
         <!-- Iterate over each year group instead of individual movies -->
@@ -237,27 +240,40 @@ const nextMovie = (yearIndex) => {
 /* Existing Styles */
 .viewport-section {
   width: 100%;
-  min-height: 85vh;
+  scroll-margin-top: var(--navbar-height, 44px);
+  min-height: calc(100vh - var(--navbar-height, 44px));
+  min-height: calc(100dvh - var(--navbar-height, 44px));
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 25px 1.5rem 60px;
+  align-items: flex-start;
+  padding: 64px 0.75rem 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #c0ceff 0%, #F8FAFC 100%);
 }
 
 .content-wrapper {
-  max-width: 1000px;
+  margin: 0;
+  max-width: 1100px;
   width: 100%;
-  height: 30%;
+
 }
 
 .page-title {
   font-size: 40px;
-  font-weight: 700;
-  text-align: center;
+  font-weight: 600;
+  text-align: left;
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.page-description {
+  font-size: 1.05rem;
+  color: #4b5563;
+  line-height: 1.6;
   margin-top: 0;
   margin-bottom: 24px;
+  text-align: left;
+  max-width: 100%;
 }
 
 .projects-grid {

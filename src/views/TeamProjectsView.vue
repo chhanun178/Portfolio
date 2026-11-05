@@ -2,22 +2,16 @@
   <section class="viewport-section">
     <div class="content-wrapper">
       <h1 class="page-title">Team Projects</h1>
+      <p class="page-description">
+        Collaborative applications developed with diverse teams, focusing on scalability, clean architecture, and modern
+        development workflows.
+      </p>
 
       <div class="projects-grid">
-        <a
-          v-for="project in teamProjects"
-          :key="project.id"
-          :href="project.githubLink"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="project-card-link"
-        >
-          <ProjectCard
-            :title="project.title"
-            :description="project.description"
-            :tags="project.tags"
-            :image="project.image"
-          />
+        <a v-for="project in teamProjects" :key="project.id" :href="project.githubLink" target="_blank"
+          rel="noopener noreferrer" class="project-card-link">
+          <ProjectCard :title="project.title" :description="project.description" :tags="project.tags"
+            :image="project.image" />
         </a>
       </div>
     </div>
@@ -61,49 +55,80 @@ const teamProjects = ref([
 <style scoped>
 .viewport-section {
   width: 100%;
-  min-height: 85vh;
+  scroll-margin-top: var(--navbar-height, 44px);
+  min-height: calc(100vh - var(--navbar-height, 44px));
+  min-height: calc(100dvh - var(--navbar-height, 44px));
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 25px 1.5rem 60px;
+  padding: 64px 0.75rem 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #d3e6ff 0%, #F8FAFC 100%);
 }
 
 .content-wrapper {
-  max-width: 1000px;
+  margin: 0;
+  max-width: 1100px;
   width: 100%;
-  height: 30%;
 }
 
 .page-title {
   font-size: 40px;
-  font-weight: 700;
-  text-align: center;
+  font-weight: 600;
+  text-align: left;
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.page-description {
+  font-size: 1.05rem;
+  color: #4b5563;
+  line-height: 1.6;
   margin-top: 0;
   margin-bottom: 24px;
+  text-align: left;
+  max-width: 680px;
 }
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, 280px);
   gap: 2rem;
 }
 
-/* --- New Hover & Link Styles --- */
+/* --- Card Link & Apple Hover Styles --- */
 .project-card-link {
-  text-decoration: none; /* Removes the default underline from links */
-  color: inherit; /* Ensures text color doesn't change to blue */
+  text-decoration: none;
+  color: inherit;
   display: block;
-  border-radius: 8px; /* Adjust to match your ProjectCard's border-radius if needed */
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease; /* Smooth animation */
+  position: relative;
+  border-radius: 20px;
+  width: 280px;
+  max-width: 100%;
+  aspect-ratio: 3 / 4;
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
 }
 
-/* The hover effect */
+/* Smooth Apple-style popup hover */
 .project-card-link:hover {
-  transform: translateY(-4px); /* Lifts the card up slightly */
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15); /* Adds a soft shadow underneath */
+  z-index: 10;
+  transform: scale(1.03);
+}
+
+.project-card-link:active {
+  transform: scale(0.98);
+  transition-duration: 0.15s;
+}
+
+@media (max-width: 640px) {
+  .content-wrapper {
+    margin-top: 0;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
 }
 </style>

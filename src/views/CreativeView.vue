@@ -2,40 +2,34 @@
   <section class="viewport-section">
     <div class="content-wrapper">
       <h1 class="page-title">Creative Work</h1>
+      <p class="page-description">
+        A visual showcase of photography, videography, and digital designs created with dedicated creative and editing
+        software.
+      </p>
 
       <div class="creative-grid">
         <div class="creative-column">
           <div class="media-box">
             <Transition name="slide">
-              <img
-                :key="currentPhotoIndex"
-                :src="photographyImages[currentPhotoIndex]"
-                class="images"
-                alt="Photography Showcase"
-              />
+              <img :key="currentPhotoIndex" :src="photographyImages[currentPhotoIndex]" class="images"
+                alt="Photography Showcase" />
             </Transition>
           </div>
         </div>
 
         <div class="creative-column">
           <div class="media-box">
-            <img
-              :src="videographyImages[currentVideoIndex]"
-              class="images"
-              alt="Videography Showcase"
-            />
-          </div>
-
-          <div class="tools-section">
-            <div v-for="tool in videoTools" :key="tool.name" class="tool-item">
-              <img :src="tool.logo" :alt="tool.name" class="tool-logo" />
-            </div>
+            <img :src="videographyImages[currentVideoIndex]" class="images" alt="Videography Showcase" />
           </div>
         </div>
       </div>
-      <div class="tools-section">
-        <div v-for="tool in photoTools" :key="tool.name" class="tool-item">
-          <img :src="tool.logo" :alt="tool.name" class="tool-logo" />
+
+      <!-- Creative Tools Section (styled identically to Technical Skills) -->
+      <div class="tools-grid">
+        <div v-for="tool in creativeTools" :key="tool.name" class="tool-item">
+          <img :src="tool.logo" :alt="tool.name" class="tool-icon" />
+          <h3 class="tool-name">{{ tool.name }}</h3>
+          <p class="tool-desc">{{ tool.description }}</p>
         </div>
       </div>
     </div>
@@ -65,43 +59,53 @@ const photographyImages = ref([
 
 const videographyImages = ref([
   new URL('@/assets/videography/editing1.png', import.meta.url).href,
-  // new URL('@/assets/images/video-thumb2.jpg', import.meta.url).href,
-  // new URL('@/assets/images/video-thumb3.jpg', import.meta.url).href,
 ]);
 
-// const videoTools = ref([
-//   {
-//     name: 'LumaFusion',
-//     logo: new URL('@/assets/images/lumafusion.png', import.meta.url).href,
-//   },
-// ]);
-
-const photoTools = ref([
+const creativeTools = ref([
   {
     name: 'Photomator',
+    description: 'Advanced photo editing, machine-learning enhancements, and color grading.',
     logo: new URL('@/assets/images/photomator.png', import.meta.url).href,
   },
   {
     name: 'Pixelmator',
+    description: 'Layer-based image editing, graphic design, and precise vector illustration.',
     logo: new URL('@/assets/images/pixelmator.png', import.meta.url).href,
   },
   {
-    name: 'Lightroom',
+    name: 'Adobe Lightroom for iPad',
+    description: 'Professional RAW processing, tone curve management, and color calibration.',
     logo: new URL('@/assets/images/lightroom.png', import.meta.url).href,
   },
   {
     name: 'Moment Camera',
+    description: 'Manual camera controls, custom profiles, and computational photography.',
     logo: new URL('@/assets/images/moment1.png', import.meta.url).href,
   },
   {
     name: 'Moment Camera Pro 2',
+    description: 'Pro cinematic video capture, bitrate control, and audio monitoring.',
     logo: new URL('@/assets/images/moment2.png', import.meta.url).href,
   },
   {
     name: 'LumaFusion',
+    description: 'Multitrack mobile video editing, motion graphics, and audio mastering.',
     logo: new URL('@/assets/images/lumafusion.png', import.meta.url).href,
   },
+  {
+    name: 'Procreate',
+    description: 'Digital illustration, concept sketching, and expressive digital painting.',
+    logo: new URL('@/assets/images/procreate.PNG', import.meta.url).href,
+  },
+  {
+    name: 'Procreate Dreams',
+    description: '2D animation, motion graphics, and frame-by-frame visual storytelling.',
+    logo: new URL('@/assets/images/procreateDreams.PNG', import.meta.url).href,
+  },
 ]);
+
+// Maintain photoTools as an alias
+const photoTools = creativeTools;
 
 const currentPhotoIndex = ref(0);
 const currentVideoIndex = ref(0);
@@ -122,8 +126,8 @@ const nextPhoto = () => {
 
 const prevVideo = () => {
   currentVideoIndex.value =
-    currentVideoIndex.value === 0
-      ? videographyImages.value.length - 1
+    currentVideoIndex.value === videographyImages.value.length - 1
+      ? 0
       : currentVideoIndex.value - 1;
 };
 
@@ -150,27 +154,39 @@ onUnmounted(() => {
 <style scoped>
 .viewport-section {
   width: 100%;
-  min-height: 85vh;
+  scroll-margin-top: var(--navbar-height, 44px);
+  min-height: calc(100vh - var(--navbar-height, 44px));
+  min-height: calc(100dvh - var(--navbar-height, 44px));
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 25px 1.5rem 60px;
+  padding: 64px 0.75rem 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #fdcde8 0%, #FAF5FF 100%);
 }
 
 .content-wrapper {
-  max-width: 1000px;
+  margin: 0;
+  max-width: 1100px;
   width: 100%;
-  height: 30%;
 }
 
 .page-title {
   font-size: 40px;
-  font-weight: 700;
-  text-align: center;
+  font-weight: 600;
+  text-align: left;
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.page-description {
+  font-size: 1.05rem;
+  color: #4b5563;
+  line-height: 1.6;
   margin-top: 0;
   margin-bottom: 24px;
+  text-align: left;
+  max-width: 680px;
 }
 
 .creative-grid {
@@ -225,42 +241,46 @@ onUnmounted(() => {
   transform: translateX(-100%);
 }
 
-/* Tool Icon Styles Brought Over from SkillsView */
-.tools-section {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  margin-top: 0.8rem;
-
-  margin-bottom: 0;
-  column-gap: 3.3rem;
+/* --- Creative Tools Grid (Styled Identically to Technical Skills) --- */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 2.2rem;
+  row-gap: 2.8rem;
+  margin-top: 3.5rem;
+  width: 100%;
 }
 
 .tool-item {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
 }
 
-.tool-logo {
-  width: 50px;
-  height: 50px;
+.tool-icon {
+  width: 48px;
+  height: 48px;
   object-fit: contain;
-  border-radius: 12px;
-  transition: transform 0.2s ease;
+  margin-bottom: 0.75rem;
+  border-radius: 8px;
 }
 
-.tool-logo:hover {
-  transform: translateY(-5px);
-}
-
-/* .section-title {
-  font-size: 28px;
-  text-align: center;
+.tool-name {
+  font-family: 'Google Sans Flex', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
   color: #111827;
+  margin: 0 0 0.4rem 0;
+}
+
+.tool-desc {
+  font-family: 'Google Sans Flex', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #4b5563;
   margin: 0;
-} */
+}
 
 @media (max-width: 992px) {
   .creative-grid {
@@ -271,6 +291,19 @@ onUnmounted(() => {
   .creative-column {
     align-items: center;
     text-align: center;
+  }
+}
+
+@media (max-width: 860px) {
+  .tools-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .tools-grid {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
   }
 }
 </style>

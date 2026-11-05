@@ -17,9 +17,8 @@ defineProps({
 
 <style scoped>
 .profile-card {
-  border-radius: 10px;
-  /* box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08); */
-
+  border-radius: 16px;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
   width: 100%;
   max-width: 460px;
   overflow: hidden;
@@ -29,12 +28,14 @@ defineProps({
 
 .card-avatar {
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
   border-radius: 16px;
+  display: block;
 }
 
 .card-visual-stage {
+  display: flex;
   justify-content: center;
   align-items: center;
 }

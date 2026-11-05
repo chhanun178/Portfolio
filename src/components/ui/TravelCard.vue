@@ -1,7 +1,7 @@
 <template>
   <div class="movie-card-wrapper">
     <div class="project-card">
-      <div class="card-image-area">
+      <div class="card-image-area" @touchstart="handleTouchStart" @touchend="handleTouchEnd">
         <img
           v-if="image"
           :src="image"
@@ -10,48 +10,52 @@
           aria-hidden="true"
         />
 
-        <button
-          class="nav-btn left-btn"
-          @click="prevImage"
-          aria-label="Previous image"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
+        <div class="side-space left-side">
+          <button
+            class="nav-btn left-btn"
+            @click.stop="prevImage"
+            aria-label="Previous image"
           >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M15.75 19.5 8.25 12l7.5-7.5"
-            />
-          </svg>
-        </button>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M15.75 19.5 8.25 12l7.5-7.5"
+              />
+            </svg>
+          </button>
+        </div>
 
         <img v-if="image" :src="image" :alt="title" class="project-image" />
         <div v-else class="image-placeholder">No Image</div>
 
-        <button
-          class="nav-btn right-btn"
-          @click="nextImage"
-          aria-label="Next image"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
+        <div class="side-space right-side">
+          <button
+            class="nav-btn right-btn"
+            @click.stop="nextImage"
+            aria-label="Next image"
           >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="m8.25 4.5 7.5 7.5-7.5 7.5"
-            />
-          </svg>
-        </button>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="m8.25 4.5 7.5 7.5-7.5 7.5"
+              />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <div class="card-content">
@@ -96,6 +100,26 @@ const prevImage = () => {
 const nextImage = () => {
   emit('next');
 };
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+const handleTouchStart = (e) => {
+  touchStartX = e.changedTouches[0].clientX;
+  touchStartY = e.changedTouches[0].clientY;
+};
+
+const handleTouchEnd = (e) => {
+  const diffX = touchStartX - e.changedTouches[0].clientX;
+  const diffY = touchStartY - e.changedTouches[0].clientY;
+  if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
+    if (diffX > 0) {
+      nextImage();
+    } else {
+      prevImage();
+    }
+  }
+};
 </script>
 
 <style scoped>
@@ -119,9 +143,19 @@ const nextImage = () => {
   display: flex;
   flex-direction: column;
   width: 100%;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  position: relative;
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.project-card:hover {
+  z-index: 10;
+  transform: scale(1.03);
+}
+
+.project-card:active {
+  transform: scale(0.98);
+  transition-duration: 0.15s;
 }
 
 .card-image-area {
@@ -129,6 +163,7 @@ const nextImage = () => {
   max-height: 330px;
   background-color: #1a1a1e;
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   position: relative;
@@ -149,27 +184,39 @@ const nextImage = () => {
   transition: opacity 0.4s ease, filter 0.4s ease;
 }
 
+.side-space {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
 .image-placeholder {
   color: #fff;
   font-weight: 500;
   position: relative;
   z-index: 1;
+  flex: 1;
+  text-align: center;
 }
 
 .project-image {
-  width: 100%;
   height: 100%;
+  width: auto;
+  aspect-ratio: 2 / 3;
+  max-width: 100%;
   object-fit: contain;
+  flex-shrink: 0;
   position: relative;
   z-index: 1;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
 }
 
 .nav-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-
   width: 32px;
   height: 32px;
 
@@ -184,6 +231,7 @@ const nextImage = () => {
   color: rgba(255, 255, 255, 0.815);
 
   cursor: pointer;
+  pointer-events: auto;
   z-index: 2;
   opacity: 0;
 
@@ -204,15 +252,7 @@ const nextImage = () => {
 
 .nav-btn:hover {
   background: #df9fff;
-  transform: translateY(-50%) scale(1.08);
-}
-
-.left-btn {
-  left: 7px;
-}
-
-.right-btn {
-  right: 7px;
+  transform: scale(1.08);
 }
 
 .card-content {
@@ -225,7 +265,7 @@ const nextImage = () => {
 
 .card-title {
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #000;
   margin: 0 0 2px 0;
 }

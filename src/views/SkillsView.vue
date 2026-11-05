@@ -1,50 +1,95 @@
 <template>
   <section class="viewport-section">
     <div class="content-wrapper">
-      <h1 class="page-title">Technical & Creative Skills</h1>
+      <h1 class="page-title">Technical Skills</h1>
+      <p class="page-description">
+        A showcase of programming languages, frontend frameworks, and backend technologies I utilize to build robust
+        digital applications.
+      </p>
 
-      <div class="skills-grid">
-        <div class="skill-column theme-purple">
-          <h2 class="pill-header">Programming & Backend</h2>
-          <ul class="skill-list">
-            <li>JavaScript & TypeScript</li>
-            <li>Dart</li>
-            <li>NestJS & Node.js</li>
+      <div class="skills-columns-container">
+        <!-- Front-end Knowledge Column -->
+        <div class="knowledge-column">
+          <h2 class="column-title">Front-end Knowledge</h2>
 
-            <li>Database</li>
-          </ul>
+          <!-- Initial 4 Skills Grid -->
+          <div class="skills-subgrid">
+            <div v-for="skill in initialFrontendSkills" :key="skill.name" class="skill-item">
+              <img :src="skill.logo" :alt="skill.name" class="skill-icon" />
+              <h3 class="skill-name">{{ skill.name }}</h3>
+              <p class="skill-desc">{{ skill.description }}</p>
+            </div>
+          </div>
+
+          <!-- Expandable Extra Skills with smooth height & slow fade animation -->
+          <div v-if="extraFrontendSkills.length > 0" class="expandable-wrapper"
+            :class="{ 'is-expanded': showMoreFrontend }">
+            <div class="expandable-inner">
+              <div class="skills-subgrid extra-skills-grid">
+                <div v-for="skill in extraFrontendSkills" :key="skill.name" class="skill-item">
+                  <img :src="skill.logo" :alt="skill.name" class="skill-icon" />
+                  <h3 class="skill-name">{{ skill.name }}</h3>
+                  <p class="skill-desc">{{ skill.description }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div v-if="frontendSkills.length > 4" class="more-toggle-row">
+            <button class="more-btn" type="button" @click="showMoreFrontend = !showMoreFrontend">
+              <Transition name="fade-text" mode="out-in">
+                <span :key="showMoreFrontend ? 'less' : 'more'" class="more-label">
+                  {{ showMoreFrontend ? 'less' : 'more' }}
+                </span>
+              </Transition>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="size-6 more-icon" :class="{ 'rotate-180': showMoreFrontend }">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <div class="skill-column theme-blue">
-          <h2 class="pill-header">Frontend & Mobile</h2>
-          <ul class="skill-list">
-            <li>Vue.js</li>
-            <li>Flutter</li>
-            <li>HTML5 / CSS3</li>
-            <li>Figma Design</li>
-          </ul>
-        </div>
+        <!-- Back-end Knowledge Column -->
+        <div class="knowledge-column">
+          <h2 class="column-title">Back-end Knowledge</h2>
 
-        <div class="skill-column theme-green">
-          <h2 class="pill-header">Creative Skills</h2>
-          <ul class="skill-list">
-            <li>Procreate</li>
-            <li>Procreate Dreams</li>
-            <li>Photomator & Pixelmator</li>
-            <li>Lumafusion</li>
-          </ul>
-        </div>
-      </div>
-      <div class="tools-section">
-        <div v-for="tool in dailyTools" :key="tool.id" class="tool-item">
-          <img
-            v-if="tool.logo"
-            :src="tool.logo"
-            :alt="tool.name"
-            class="tool-logo"
-          />
+          <!-- Initial 4 Skills Grid -->
+          <div class="skills-subgrid">
+            <div v-for="skill in initialBackendSkills" :key="skill.name" class="skill-item">
+              <img :src="skill.logo" :alt="skill.name" class="skill-icon" />
+              <h3 class="skill-name">{{ skill.name }}</h3>
+              <p class="skill-desc">{{ skill.description }}</p>
+            </div>
+          </div>
 
-          <div v-else class="tool-placeholder"></div>
+          <!-- Expandable Extra Skills with smooth height & slow fade animation -->
+          <div v-if="extraBackendSkills.length > 0" class="expandable-wrapper"
+            :class="{ 'is-expanded': showMoreBackend }">
+            <div class="expandable-inner">
+              <div class="skills-subgrid extra-skills-grid">
+                <div v-for="skill in extraBackendSkills" :key="skill.name" class="skill-item">
+                  <img :src="skill.logo" :alt="skill.name" class="skill-icon" />
+                  <h3 class="skill-name">{{ skill.name }}</h3>
+                  <p class="skill-desc">{{ skill.description }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div v-if="backendSkills.length > 4" class="more-toggle-row">
+            <button class="more-btn" type="button" @click="showMoreBackend = !showMoreBackend">
+              <Transition name="fade-text" mode="out-in">
+                <span :key="showMoreBackend ? 'less' : 'more'" class="more-label">
+                  {{ showMoreBackend ? 'less' : 'more' }}
+                </span>
+              </Transition>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="size-6 more-icon" :class="{ 'rotate-180': showMoreBackend }">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -52,241 +97,352 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 
-// Here are your 7 tool slots.
-// When you are ready, replace the empty string with your Vite image URL:
-// logo: new URL('@/assets/images/vscode-logo.png', import.meta.url).href
-const dailyTools = ref([
+// Front-end Skills
+const frontendSkills = ref([
   {
-    id: 1,
     name: 'JavaScript',
-    logo: new URL('@/assets/images/javascript.png', import.meta.url).href,
+    logo: new URL('@/assets/images/javascript.PNG', import.meta.url).href,
+    description:
+      'Core fundamentals, DOM manipulation, ES6+ features, and modern web apps.',
   },
   {
-    id: 2,
     name: 'TypeScript',
-    logo: new URL('@/assets/images/typescript.png', import.meta.url).href,
+    logo: new URL('@/assets/images/typescript.PNG', import.meta.url).href,
+    description:
+      'Type-safe frontend code, interfaces, generics, and scalable apps.',
   },
   {
-    id: 3,
-    name: 'Dart',
-    logo: new URL('@/assets/images/dart.png', import.meta.url).href,
+    name: 'HTML5',
+    logo: new URL('@/assets/images/html.PNG', import.meta.url).href,
+    description:
+      'Semantic markup, accessible web standards, modern APIs, and clean structure.',
   },
   {
-    id: 4,
-    name: 'Nest',
-    logo: new URL('@/assets/images/nestjs.png', import.meta.url).href,
+    name: 'CSS3',
+    logo: new URL('@/assets/images/css.PNG', import.meta.url).href,
+    description:
+      'Responsive layouts, Flexbox, CSS Grid, animations, and modern UI styling.',
   },
   {
-    id: 5,
-    name: 'Node.js',
-    logo: new URL('@/assets/images/nodejs.png', import.meta.url).href,
+    name: 'Vue.js',
+    logo: new URL('@/assets/images/vuejs.PNG', import.meta.url).href,
+    description:
+      'Single-file components, Composition API, reactive state management, and Vite.',
   },
   {
-    id: 6,
-    name: 'Vue',
-    logo: new URL('@/assets/images/vuejs.png', import.meta.url).href,
-  },
-  {
-    id: 7,
     name: 'Flutter',
-    logo: new URL('@/assets/images/flutter.png', import.meta.url).href,
-  },
-  {
-    id: 8,
-    name: 'HTML',
-    logo: new URL('@/assets/images/html.png', import.meta.url).href,
-  },
-  {
-    id: 9,
-    name: 'CSS',
-    logo: new URL('@/assets/images/css.png', import.meta.url).href,
-  },
-  {
-    id: 10,
-    name: 'Procreate',
-    logo: new URL('@/assets/images/procreate.png', import.meta.url).href,
-  },
-  {
-    id: 11,
-    name: 'Procreate Dream',
-    logo: new URL('@/assets/images/procreateDreams.png', import.meta.url).href,
-  },
-  {
-    id: 12,
-    name: 'Figma',
-    logo: new URL('@/assets/images/figma.png', import.meta.url).href,
-  },
-  {
-    id: 13,
-    name: 'Photomator',
-    logo: new URL('@/assets/images/photomator.png', import.meta.url).href,
-  },
-  {
-    id: 14,
-    name: 'Pixelmator',
-    logo: new URL('@/assets/images/pixelmator.png', import.meta.url).href,
-  },
-  {
-    id: 15,
-    name: 'LumaFusion',
-    logo: new URL('@/assets/images/lumafusion.png', import.meta.url).href,
+    logo: new URL('@/assets/images/flutter.PNG', import.meta.url).href,
+    description:
+      'Cross-platform mobile apps, widget architecture, and responsive UI layouts.',
   },
 ]);
+
+// Back-end Skills
+const backendSkills = ref([
+  {
+    name: 'Node.js',
+    logo: new URL('@/assets/images/nodejs.PNG', import.meta.url).href,
+    description:
+      'Server-side runtime, asynchronous event loops, and RESTful API endpoints.',
+  },
+  {
+    name: 'NestJS',
+    logo: new URL('@/assets/images/nestjs.PNG', import.meta.url).href,
+    description:
+      'Modular architecture, dependency injection, and scalable services.',
+  },
+  {
+    name: 'TypeScript',
+    logo: new URL('@/assets/images/typescript.PNG', import.meta.url).href,
+    description:
+      'Robust backend type safety, reusable interfaces, and clean design patterns.',
+  },
+  {
+    name: 'Dart',
+    logo: new URL('@/assets/images/dart.PNG', import.meta.url).href,
+    description:
+      'Object-oriented programming, async streams, and robust logic.',
+  },
+  {
+    name: 'JavaScript',
+    logo: new URL('@/assets/images/javascript.PNG', import.meta.url).href,
+    description:
+      'Event-driven backend scripting, promise pipelines, and API services.',
+  },
+]);
+
+// Toggle states for expandable "more" button
+const showMoreFrontend = ref(false);
+const showMoreBackend = ref(false);
+
+const initialFrontendSkills = computed(() => frontendSkills.value.slice(0, 4));
+const extraFrontendSkills = computed(() => frontendSkills.value.slice(4));
+
+const initialBackendSkills = computed(() => backendSkills.value.slice(0, 4));
+const extraBackendSkills = computed(() => backendSkills.value.slice(4));
 </script>
 
 <style scoped>
 .viewport-section {
   width: 100%;
-  min-height: 85vh;
+  scroll-margin-top: var(--navbar-height, 44px);
+  min-height: calc(100vh - var(--navbar-height, 44px));
+  min-height: calc(100dvh - var(--navbar-height, 44px));
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 25px 1.5rem 60px;
+  padding: 64px 0.75rem 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #e4cbff 0%, #FAF5FF 100%);
 }
 
 .content-wrapper {
-  max-width: 1000px;
+  margin: 0;
+  max-width: 1100px;
   width: 100%;
 }
 
 .page-title {
   font-size: 2.5rem;
-  font-weight: 700;
+  font-weight: 600;
   color: #000;
-  margin-bottom: 2rem;
-  text-align: center;
+  margin-bottom: 8px;
+  text-align: left;
   margin-top: 0;
 }
 
-.skills-grid {
+.page-description {
+  font-size: 1.05rem;
+  color: #4b5563;
+  line-height: 1.6;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  text-align: left;
+  max-width: 680px;
+}
+
+/* Two Column Layout */
+.skills-columns-container {
   display: grid;
-  gap: 2.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  margin-top: 1rem;
 }
 
-.skill-column {
-  flex: 1;
-  min-width: 250px;
-  padding: 3rem 2rem 2rem;
-  border-radius: 16px;
-  position: relative;
+.knowledge-column {
+  display: flex;
+  flex-direction: column;
 }
 
-.pill-header {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translate(-50%, -50%);
+.knowledge-column:first-child {
+  padding-right: 3.5rem;
+  border-right: 1.5px solid #d1d5db;
+}
 
-  color: #ffffff;
-  padding: 0.6rem 2.5rem;
-  border-radius: 50px;
-  font-size: 1.1rem;
+.knowledge-column:last-child {
+  padding-left: 3.5rem;
+}
+
+.column-title {
+  font-family: 'Google Sans Flex', sans-serif;
+  font-size: 1.7rem;
   font-weight: 600;
-  white-space: nowrap;
-  margin: 0;
+  color: #111827;
+  text-align: center;
+  margin: 0 0 2.8rem 0;
 }
 
-.skill-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  font-weight: 500;
+/* 2-column Grid of skills within each knowledge column */
+.skills-subgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2.2rem;
+  row-gap: 2.8rem;
+  align-items: start;
 }
 
-.skill-list li {
-  font-size: 1rem;
-  color: #333;
-  margin-bottom: 1rem;
-  line-height: 1.5;
-  border-left: 3px solid;
-  padding-left: 1rem;
-}
-
-.skill-list li:last-child {
-  margin-bottom: 0;
-}
-
-.theme-purple {
-  background-color: #fae8ff;
-}
-.theme-purple .pill-header {
-  background-color: #df9fff;
-}
-.theme-purple .skill-list li {
-  border-left-color: #df9fff;
-}
-
-.theme-blue {
-  background-color: #e3edff;
-}
-.theme-blue .pill-header {
-  background-color: #8fb4ff;
-}
-.theme-blue .skill-list li {
-  border-left-color: #8fb4ff;
-}
-
-.theme-green {
-  background-color: #dcffd9;
-}
-.theme-green .pill-header {
-  background-color: #88fa94;
-}
-.theme-green .skill-list li {
-  border-left-color: #88fa94;
-}
-
-.tools-section {
+.skill-item {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  /* gap: 3.3rem; */
-  margin-top: 28px;
-  flex-wrap: wrap;
-  row-gap: 2rem;
-  column-gap: 3.3rem;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
 }
 
-.tool-item {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* The grey rounded boxes from your design */
-.tool-placeholder {
-  width: 55px;
-  height: 55px;
-  background-color: #e4e4e4;
+.skill-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-bottom: 0.75rem;
   border-radius: 8px;
 }
 
-/* Styling for when you actually put the real logos in */
-.tool-logo {
-  width: 55px;
-  height: 55px;
-  object-fit: contain;
-  border-radius: 14px;
-  transition: transform 0.2s ease;
+.skill-name {
+  font-family: 'Google Sans Flex', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.4rem 0;
 }
 
-.tool-logo:hover {
-  transform: translateY(-5px); /* Adds a nice little hover bounce */
+.skill-desc {
+  font-family: 'Google Sans Flex', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #4b5563;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Smooth Expandable Wrapper using CSS Grid */
+.expandable-wrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  transition:
+    grid-template-rows 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    margin-top 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.expandable-wrapper.is-expanded {
+  grid-template-rows: 1fr;
+  margin-top: 2.8rem;
+}
+
+.expandable-wrapper:not(.is-expanded) {
+  transition:
+    grid-template-rows 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    margin-top 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.expandable-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Extra skills fade in / out smoothly with the expanding / collapsing height */
+.expandable-inner .skill-item {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.expandable-wrapper.is-expanded .expandable-inner .skill-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.expandable-wrapper:not(.is-expanded) .expandable-inner .skill-item {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* More / Less Toggle Row: moves slowly and smoothly with height */
+.more-toggle-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2.5rem;
+}
+
+.more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-family: 'Google Sans Flex', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #1f2937;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.more-btn:hover {
+  color: #000;
+  transform: translateY(1px);
+}
+
+/* Text transition for "more" / "less" */
+.fade-text-enter-active,
+.fade-text-leave-active {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.fade-text-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.fade-text-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.more-icon,
+.size-6 {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: middle;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.more-icon.rotate-180 {
+  transform: rotate(180deg);
 }
 
 /* Responsive Stacking */
-@media (max-width: 768px) {
-  .skills-grid {
-    gap: 3.5rem; /* More gap on mobile so stacked pills don't hit the card above them */
+@media (max-width: 860px) {
+  .skills-columns-container {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
   }
-  .tools-section {
-    column-gap: 1.5rem;
-    row-gap: 1.5rem;
+
+  .knowledge-column:first-child {
+    padding-right: 0;
+    border-right: none;
+    border-bottom: 1.5px solid #d1d5db;
+    padding-bottom: 3.5rem;
+  }
+
+  .knowledge-column:last-child {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-subgrid {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+  }
+
+  .expandable-wrapper.is-expanded {
+    margin-top: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .expandable-wrapper,
+  .expandable-inner .skill-item,
+  .more-icon,
+  .fade-text-enter-active,
+  .fade-text-leave-active {
+    transition: none !important;
   }
 }
 </style>

@@ -2,6 +2,9 @@
   <section class="viewport-section">
     <div class="content-wrapper">
       <h1 class="page-title">Entertainment</h1>
+      <p class="page-description">
+        Favorite movies, music, and interactive games that inspire my creativity and keep me motivated.
+      </p>
 
       <div class="creative-grid">
         <div class="creative-column">
@@ -29,26 +32,39 @@ import Games from '../components/entertainment/games.vue';
 <style scoped>
 .viewport-section {
   width: 100%;
-  min-height: 85vh;
+  scroll-margin-top: var(--navbar-height, 44px);
+  min-height: calc(100vh - var(--navbar-height, 44px));
+  min-height: calc(100dvh - var(--navbar-height, 44px));
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 25px 1.5rem 60px;
+  padding: 64px 0.75rem 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #fdf1c0 0%, #FFFBEB 100%);
 }
 
 .content-wrapper {
-  max-width: 1000px;
+  margin: 0;
+  max-width: 1100px;
   width: 100%;
 }
 
 .page-title {
   font-size: 40px;
-  font-weight: 700;
-  text-align: center;
+  font-weight: 600;
+  text-align: left;
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.page-description {
+  font-size: 1.05rem;
+  color: #4b5563;
+  line-height: 1.6;
   margin-top: 0;
   margin-bottom: 24px;
+  text-align: left;
+  max-width: 100%;
 }
 
 .creative-grid {

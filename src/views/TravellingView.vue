@@ -14,11 +14,13 @@
 <style scoped>
 .viewport-section {
   width: 100%;
-  min-height: 85vh;
+  scroll-margin-top: var(--navbar-height, 44px);
+  min-height: calc(100vh - var(--navbar-height, 44px));
+  min-height: calc(100dvh - var(--navbar-height, 44px));
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 25px 1.5rem 60px;
+  padding: 64px 0.75rem 60px;
   box-sizing: border-box;
   background-image: url('../assets/travelling/landscape/green-tree.PNG');
   background-size: cover;
@@ -39,7 +41,8 @@
 }
 
 .content-wrapper {
-  max-width: 1000px;
+  margin: 0;
+  max-width: 1100px;
   width: 100%;
   display: flex;
   justify-content: center;
@@ -65,8 +68,8 @@
 
 .page-title {
   font-size: 3rem;
-  font-weight: 700;
-  text-align: center;
+  font-weight: 600;
+  text-align: left;
   margin: 0;
   color: #ffffff;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);

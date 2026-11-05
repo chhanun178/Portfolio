@@ -1,40 +1,24 @@
 <template>
   <section class="viewport-section">
     <div class="contact-container">
-      <h1 class="page-title">Get In Touch</h1>
-      <p class="description">
+      <h1 class="page-title">Consider Hiring Meeeeeee!</h1>
+      <p class="description page-description">
         Please hire me! I need part-time jobs because I want the money.<br />
         I have subscriptions to pay.
       </p>
 
       <form class="contact-form" @submit.prevent="submitForm">
-        <input
-          v-model="form.name"
-          type="text"
-          placeholder="Name"
-          class="form-input"
-          required
-        />
-        <input
-          v-model="form.email"
-          type="email"
-          placeholder="Email"
-          class="form-input"
-          required
-        />
-        <textarea
-          v-model="form.message"
-          placeholder="Message"
-          rows="5"
-          class="form-input"
-          required
-        ></textarea>
+        <!-- Anti-bot honeypot field (hidden from legitimate users) -->
+        <div style="display: none;" aria-hidden="true">
+          <input v-model="honeypot" type="text" name="company_title" tabindex="-1" autocomplete="off" />
+        </div>
 
-        <button
-          type="submit"
-          class="btn-green full-width"
-          :disabled="isSubmitting"
-        >
+        <input v-model="form.name" type="text" placeholder="Name" class="form-input" maxlength="100" required />
+        <input v-model="form.email" type="email" placeholder="Email" class="form-input" maxlength="150" required />
+        <textarea v-model="form.message" placeholder="Message" rows="5" class="form-input" maxlength="2000"
+          required></textarea>
+
+        <button type="submit" class="btn-green full-width" :disabled="isSubmitting">
           {{ isSubmitting ? 'Sending...' : 'Send Message' }}
         </button>
       </form>
@@ -55,19 +39,53 @@ const form = ref({
   message: '',
 });
 
+const honeypot = ref('');
 const isSubmitting = ref(false);
 const showModal = ref(false);
+let lastSubmitTime = 0;
 
 const submitForm = async () => {
+  // 1. Bot check: if honeypot is populated, silently reject
+  if (honeypot.value) {
+    showModal.value = true;
+    return;
+  }
+
+  // 2. Client-side rate-limit: 3 seconds cooldown between submissions
+  const now = Date.now();
+  if (now - lastSubmitTime < 3000) {
+    return;
+  }
+  lastSubmitTime = now;
+
+  // 3. Input sanitation & validation
+  const sanitizedName = form.value.name.trim().slice(0, 100);
+  const sanitizedEmail = form.value.email.trim().slice(0, 150);
+  const sanitizedMessage = form.value.message.trim().slice(0, 2000);
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!sanitizedName || !sanitizedEmail || !sanitizedMessage || !emailRegex.test(sanitizedEmail)) {
+    alert('Please enter a valid name, email, and message.');
+    return;
+  }
+
   isSubmitting.value = true;
 
   try {
-    const response = await fetch('http://localhost:3000/contact', {
+    const apiUrl =
+      import.meta.env.VITE_API_URL ||
+      (import.meta.env.DEV ? 'http://localhost:3000/contact' : '/api/contact');
+
+    const response = await fetch(apiUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(form.value),
+      body: JSON.stringify({
+        name: sanitizedName,
+        email: sanitizedEmail,
+        message: sanitizedMessage,
+      }),
     });
 
     if (!response.ok) {
@@ -93,36 +111,41 @@ const submitForm = async () => {
 <style scoped>
 .viewport-section {
   width: 100%;
-  min-height: 85vh;
+  scroll-margin-top: var(--navbar-height, 44px);
+  min-height: calc(100vh - var(--navbar-height, 44px));
+  min-height: calc(100dvh - var(--navbar-height, 44px));
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  padding: 25px 1.5rem 60px;
+  align-items: center;
+  padding: 64px 0.75rem 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #efafff 0%, #FDF4FF 100%);
 }
 
 .contact-container {
-  max-width: 1000px;
+  margin: 0;
+  max-width: 1100px;
   width: 100%;
   text-align: center;
 }
 
 .page-title {
   font-size: 2.5rem;
-  font-weight: 700;
+  font-weight: 600;
+  text-align: center;
   color: #000;
   margin-bottom: 1rem;
   margin-top: 0;
 }
 
+.page-description,
 .description {
-  font-size: 1rem;
+  font-size: 1.05rem;
   text-align: center;
-  width: 620px;
   line-height: 1.6;
-  color: #000;
-  margin: 0 auto 2rem;
+  color: #4b5563;
+  margin: 8px auto 2rem;
+  max-width: 640px;
 }
 
 .contact-form {
@@ -134,18 +157,19 @@ const submitForm = async () => {
 
 .form-input {
   width: 520px;
+  max-width: 100%;
   padding: 0.5rem;
-  border: 1px solid #ccc;
+  border: none;
   border-radius: 8px;
   font-family: inherit;
   font-size: 1rem;
   background-color: #f9f9f9;
   box-sizing: border-box;
+  resize: none;
 }
 
 .form-input:focus {
   outline: none;
-  border-color: #eac5ff;
 }
 
 .btn-green {
