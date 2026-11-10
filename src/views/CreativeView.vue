@@ -3,8 +3,7 @@
     <div class="content-wrapper">
       <h1 class="page-title">Creative Work</h1>
       <p class="page-description">
-        A visual showcase of photography, videography, and digital designs created with dedicated creative and editing
-        software.
+        Photography and digital design proving I care about aesthetics and user experience just as much as clean code.
       </p>
 
       <div class="creative-grid">
@@ -186,7 +185,7 @@ onUnmounted(() => {
   margin-top: 0;
   margin-bottom: 24px;
   text-align: left;
-  max-width: 680px;
+  max-width: 100%;
 }
 
 .creative-grid {

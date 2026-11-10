@@ -1,19 +1,10 @@
 <template>
   <div class="entertainment-block">
     <!-- Section 1: Stacked Photos with Outside Navigation Arrows -->
-    <div
-      class="stack-outer-wrapper"
-      @mouseenter="onCardHover"
-      @mousemove="onCardHover"
-      @mouseleave="onCardLeave"
-    >
+    <div class="stack-outer-wrapper" @mouseenter="onCardHover" @mousemove="onCardHover" @mouseleave="onCardLeave">
       <!-- Left Navigation Arrow (Outside Card) -->
-      <button
-        class="nav-btn left-btn"
-        :class="{ visible: showArrows }"
-        @click.stop="prevItem"
-        aria-label="Previous game"
-      >
+      <button class="nav-btn left-btn" :class="{ visible: showArrows }" @click.stop="prevItem"
+        aria-label="Previous game">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
         </svg>
@@ -23,23 +14,13 @@
       <div class="stack-container" @click="nextItem">
         <div v-if="games.length > 0" class="stack-card active-card">
           <Transition :name="slideDirection">
-            <img
-              :key="games[0].id"
-              :src="games[0].image"
-              :alt="games[0].title"
-              class="images slide-img"
-            />
+            <img :key="games[0].id" :src="games[0].image" :alt="games[0].title" class="images slide-img" />
           </Transition>
         </div>
       </div>
 
       <!-- Right Navigation Arrow (Outside Card) -->
-      <button
-        class="nav-btn right-btn"
-        :class="{ visible: showArrows }"
-        @click.stop="nextItem"
-        aria-label="Next game"
-      >
+      <button class="nav-btn right-btn" :class="{ visible: showArrows }" @click.stop="nextItem" aria-label="Next game">
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
         </svg>
@@ -230,6 +211,7 @@ onUnmounted(() => {
   transform: translateX(100%);
   opacity: 0.7;
 }
+
 .slide-left-leave-to {
   transform: translateX(-100%);
   opacity: 0.3;
@@ -240,6 +222,7 @@ onUnmounted(() => {
   transform: translateX(-100%);
   opacity: 0.7;
 }
+
 .slide-right-leave-to {
   transform: translateX(100%);
   opacity: 0.3;
@@ -305,6 +288,7 @@ onUnmounted(() => {
   .nav-btn.left-btn {
     left: 4px;
   }
+
   .nav-btn.right-btn {
     right: 4px;
   }
@@ -330,10 +314,12 @@ onUnmounted(() => {
 .fade-title-leave-active {
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
+
 .fade-title-enter-from {
   opacity: 0;
   transform: translateY(4px);
 }
+
 .fade-title-leave-to {
   opacity: 0;
   transform: translateY(-4px);
@@ -342,7 +328,7 @@ onUnmounted(() => {
 .item-title {
   font-size: 20px;
   font-weight: 600;
-  margin: 8px 0 4px 0;
+  margin: 0 0 4px 0;
   color: #111827;
 }
 

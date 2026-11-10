@@ -3,8 +3,7 @@
     <div class="content-wrapper">
       <h1 class="page-title">Technical Skills</h1>
       <p class="page-description">
-        A showcase of programming languages, frontend frameworks, and backend technologies I utilize to build robust
-        digital applications.
+        The actual tech stack I use to build robust apps, clean APIs, and code your senior engineers will enjoy reviewing.
       </p>
 
       <div class="skills-columns-container">
@@ -220,7 +219,7 @@ const extraBackendSkills = computed(() => backendSkills.value.slice(4));
   margin-top: 0;
   margin-bottom: 2rem;
   text-align: left;
-  max-width: 680px;
+  max-width: 100%;
 }
 
 /* Two Column Layout */

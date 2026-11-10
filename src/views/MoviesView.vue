@@ -3,7 +3,7 @@
     <div class="content-wrapper">
       <h1 class="page-title">Movies</h1>
       <p class="page-description">
-        Cinema journeys and film memories through the years that inspire visual storytelling and aesthetic compositions.
+        Cinematic stories that inspire my visual composition, pacing, and detail—essential ingredients for great UI.
       </p>
 
       <div class="projects-grid">

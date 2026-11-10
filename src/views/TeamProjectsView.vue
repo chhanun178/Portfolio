@@ -3,8 +3,7 @@
     <div class="content-wrapper">
       <h1 class="page-title">Team Projects</h1>
       <p class="page-description">
-        Collaborative applications developed with diverse teams, focusing on scalability, clean architecture, and modern
-        development workflows.
+        Proof that I thrive in team environments, communicate like a pro, and resolve git merge conflicts peacefully.
       </p>
 
       <div class="projects-grid">
@@ -26,7 +25,8 @@ const teamProjects = ref([
   {
     id: 1,
     title: 'Gift Souvenirs Store (Mobile Application)',
-    description: 'A mobile app for browsing souvenirs as gift.',
+    description:
+      'A mobile app designed for browsing and purchasing unique souvenirs, handcrafted gifts, and local treasures.',
     tags: ['Flutter', 'Dart', 'NestJS', 'MongoDB', 'MongoDB Compass'],
     githubLink: 'https://github.com/mocha2222/Gift-Store', // <-- Add your link here
     image: new URL('@/assets/images/gift-souvenirs-store.png', import.meta.url)
@@ -45,7 +45,7 @@ const teamProjects = ref([
     id: 3,
     title: 'Internship Management System (Web Application)',
     description:
-      'A web application for managing student internship at university.',
+      'A web application designed for universities to manage student internships, mentor evaluations, and progress reports.',
     tags: ['Spring Boot', 'MySQL', 'Java'],
     githubLink: 'https://github.com/GitheTrunk/SIMS', // <-- Add your link here
   },
@@ -87,7 +87,7 @@ const teamProjects = ref([
   margin-top: 0;
   margin-bottom: 24px;
   text-align: left;
-  max-width: 680px;
+  max-width: 100%;
 }
 
 .projects-grid {

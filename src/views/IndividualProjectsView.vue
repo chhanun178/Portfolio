@@ -3,80 +3,33 @@
     <div class="content-wrapper">
       <h1 class="page-title">Individual Projects</h1>
       <p class="page-description">
-        A collection of personal projects and applications exploring modern frontend techniques, responsive design,
-        and interactive web experiences.
+        Solo builds where I acted as developer, designer, and QA tester—and everyone surprisingly agreed on the
+        deadlines.
       </p>
 
-      <div
-        ref="carouselContainerRef"
-        class="carousel-viewport"
-        @touchstart="handleTouchStart"
-        @touchend="handleTouchEnd"
-      >
-        <div
-          ref="carouselTrackRef"
-          class="carousel-track"
-          :style="{ transform: `translateX(-${translateX}px)` }"
-        >
-          <a
-            v-for="project in teamProjects"
-            :key="project.id"
-            :href="project.githubLink"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="project-card-link"
-          >
-            <ProjectCard
-              :title="project.title"
-              :description="project.description"
-              :tags="project.tags"
-              :image="project.image"
-            />
+      <div ref="carouselContainerRef" class="carousel-viewport" @touchstart="handleTouchStart"
+        @touchend="handleTouchEnd">
+        <div ref="carouselTrackRef" class="carousel-track" :style="{ transform: `translateX(-${translateX}px)` }">
+          <a v-for="project in teamProjects" :key="project.id" :href="project.githubLink" target="_blank"
+            rel="noopener noreferrer" class="project-card-link">
+            <ProjectCard :title="project.title" :description="project.description" :tags="project.tags"
+              :image="project.image" />
           </a>
         </div>
       </div>
 
       <div class="carousel-nav-buttons">
-        <button
-          class="nav-circle-btn"
-          :disabled="currentIndex === 0"
-          @click="prevSlide"
-          aria-label="Previous project"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="2.5"
-            stroke="currentColor"
-            class="nav-icon"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M15.75 19.5L8.25 12l7.5-7.5"
-            />
+        <button class="nav-circle-btn" :disabled="currentIndex === 0" @click="prevSlide" aria-label="Previous project">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+            stroke="currentColor" class="nav-icon">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
           </svg>
         </button>
-        <button
-          class="nav-circle-btn"
-          :disabled="currentIndex >= maxIndex"
-          @click="nextSlide"
-          aria-label="Next project"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="2.5"
-            stroke="currentColor"
-            class="nav-icon"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M8.25 4.5l7.5 7.5-7.5 7.5"
-            />
+        <button class="nav-circle-btn" :disabled="currentIndex >= maxIndex" @click="nextSlide"
+          aria-label="Next project">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+            stroke="currentColor" class="nav-icon">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
           </svg>
         </button>
       </div>
@@ -92,16 +45,36 @@ const teamProjects = ref([
   {
     id: 1,
     title: 'Omnifood',
-    description: 'The meal app designed for selling healthy foods.',
+    description:
+      'An automated food subscription website dedicated to delivering healthy, personalized meals every single day.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     githubLink: 'https://github.com/chhanun178/Omnifood-Project',
     image: new URL('@/assets/images/omnifood-project.png', import.meta.url)
       .href,
   },
   {
+    id: 5,
+    title: 'Guess My Number',
+    description:
+      'A classic logic-based browser game challenging players to deduce a secret mystery number with real-time score tracking.',
+    tags: ['JavaScript', 'HTML', 'CSS'],
+    githubLink: 'https://github.com/chhanun178/Guess-My-Number-Game',
+    image: new URL('@/assets/images/guess-my-number.jpg', import.meta.url).href,
+  },
+  {
+    id: 6,
+    title: 'Dice Rolling',
+    description:
+      'A dynamic two-player dice rolling game featuring interactive score tracking, turn switching, and responsive controls.',
+    tags: ['JavaScript', 'HTML', 'CSS'],
+    githubLink: 'https://github.com/chhanun178/Dice-Rolling-Game',
+    image: new URL('@/assets/images/dice-rolling.png', import.meta.url).href,
+  },
+  {
     id: 2,
     title: 'Learning Resource App',
-    description: 'An application for sharing learning resource online.',
+    description:
+      'A web application designed for students and educators to organize, store, and share learning resources online.',
     tags: ['Vue.js', 'JavaScript', 'CSS', 'HTML'],
     githubLink: 'https://github.com/chhanun178/Learning-Resource-App',
     image: new URL('@/assets/images/learning-resource-app.png', import.meta.url)
@@ -111,7 +84,7 @@ const teamProjects = ref([
     id: 3,
     title: 'Coach Finder',
     description:
-      'A web application built for helping tutors and students for a perfect class.',
+      'A web application built to connect expert tutors with students seeking personalized one-on-one learning sessions.',
     tags: ['Vue.js', 'JavaScript', 'Vuex', 'Vue Router', 'Firebase'],
     githubLink: 'https://github.com/chhanun178/coach-finder',
     image: new URL('@/assets/images/coach-finder.png', import.meta.url).href,
@@ -119,31 +92,17 @@ const teamProjects = ref([
   {
     id: 4,
     title: 'Monster Slayer',
-    description: 'Player fights with the monster.',
+    description:
+      'An interactive browser game where players engage in turn-based combat against a formidable virtual monster.',
     tags: ['JavaScript', 'HTML', 'CSS'],
     githubLink: 'https://github.com/chhanun178/Monster-Slayer-Game',
     image: new URL('@/assets/images/monster-slayer.png', import.meta.url).href,
   },
   {
-    id: 5,
-    title: 'Guess My Number',
-    description: 'This is a game.',
-    tags: ['JavaScript', 'HTML', 'CSS'],
-    githubLink: 'https://github.com/chhanun178/Guess-My-Number-Game',
-    image: new URL('@/assets/images/guess-my-number.jpg', import.meta.url).href,
-  },
-  {
-    id: 6,
-    title: 'Dice Rolling',
-    description: 'This is a dice rolling game. It is fun to play. Invite you friend to paly it with you.',
-    tags: ['JavaScript', 'HTML', 'CSS'],
-    githubLink: 'https://github.com/chhanun178/Dice-Rolling-Game',
-    image: new URL('@/assets/images/dice-rolling.png', import.meta.url).href,
-  },
-  {
     id: 7,
     title: 'Apple Store (Building)',
-    description: 'The best place to buy Apple devices in Cambodia',
+    description:
+      'An e-commerce storefront prototype designed for browsing and exploring official Apple devices with a sleek interface.',
     tags: ['Vue.js', 'Firebase', 'HTML', 'CSS'],
     githubLink: '#', // <-- Add your link here
     image: new URL('@/assets/images/apple-store.png', import.meta.url).href,
@@ -152,7 +111,7 @@ const teamProjects = ref([
     id: 8,
     title: 'Bankist App',
     description:
-      'Frontend implementation for a campus event management system focusing on user accessibility.',
+      'A modern banking application interface featuring simulated fund transfers, loan requests, and account activity tracking.',
     tags: ['JavaScript', 'CSS', 'HTML', 'Vue.js'],
     githubLink: '#', // <-- Add your link here
   },
@@ -282,13 +241,13 @@ onUnmounted(() => {
   margin-top: 0;
   margin-bottom: 24px;
   text-align: left;
-  max-width: 680px;
+  max-width: 100%;
 }
 
 .carousel-viewport {
   width: 100%;
   overflow: hidden;
-  padding: 14px 4px;
+  padding: 14px 4px 64px 4px;
   margin: -14px -4px;
 }
 

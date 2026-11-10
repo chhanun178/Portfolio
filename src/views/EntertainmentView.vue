@@ -3,7 +3,7 @@
     <div class="content-wrapper">
       <h1 class="page-title">Entertainment</h1>
       <p class="page-description">
-        Favorite movies, music, and interactive games that inspire my creativity and keep me motivated.
+        The movies, music, and games that recharge my creativity—because well-rested developers write noticeably fewer bugs.
       </p>
 
       <div class="creative-grid">

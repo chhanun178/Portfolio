@@ -3,8 +3,7 @@
     <div class="contact-container">
       <h1 class="page-title">Consider Hiring Meeeeeee!</h1>
       <p class="description page-description">
-        Please hire me! My subscriptions are due, my wallet is on life support,<br />
-        and my bank account is currently crying in lowercase.
+        Looking for a motivated developer who writes clean code, learns fast, and has subscriptions to pay? Let's talk!
       </p>
 
       <form class="contact-form" @submit.prevent="submitForm">
@@ -145,7 +144,7 @@ const submitForm = async () => {
   line-height: 1.6;
   color: #4b5563;
   margin: 8px auto 2rem;
-  max-width: 640px;
+  max-width: 100%;
 }
 
 .contact-form {

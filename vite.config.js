@@ -10,6 +10,19 @@ export default defineConfig({
     vue(),
     // vueDevTools(),
   ],
+  server: {
+    proxy: {
+      '/contact': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
+      },
+      '/api': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      },
+    },
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url))
