@@ -3,91 +3,88 @@
     <div class="content-wrapper">
       <h1 class="page-title">Technical Skills</h1>
       <p class="page-description">
-        The actual tech stack I use to build robust apps, clean APIs, and code your senior engineers will enjoy reviewing.
+        The actual tech stack I use to build robust apps, clean APIs, and code your senior engineers will enjoy
+        reviewing.
       </p>
 
-      <div class="skills-columns-container">
-        <!-- Front-end Knowledge Column -->
-        <div class="knowledge-column">
-          <h2 class="column-title">Front-end Knowledge</h2>
+      <!-- Section 1: Top Feature Carousel Cards (Apple Style) -->
+      <div class="carousel-container">
+        <div ref="carouselRef" class="carousel-viewport" @mousedown="handleMouseDown" @mousemove="handleMouseMove"
+          @mouseup="handleMouseUp" @mouseleave="handleMouseLeave" @touchstart="handleTouchStart"
+          @touchmove="handleTouchMove" @touchend="handleTouchEnd" @scroll="onCarouselScroll">
+          <div class="carousel-track">
+            <div v-for="card in skillCards" :key="card.id" class="showcase-card">
+              <!-- Card Visual Preview Area -->
+              <div class="card-visual-frame" :style="{ background: card.bgGradient }">
+                <component :is="card.visual" />
+              </div>
 
-          <!-- Initial 4 Skills Grid -->
-          <div class="skills-subgrid">
-            <div v-for="skill in initialFrontendSkills" :key="skill.name" class="skill-item">
-              <img :src="skill.logo" :alt="skill.name" class="skill-icon" />
-              <h3 class="skill-name">{{ skill.name }}</h3>
-              <p class="skill-desc">{{ skill.description }}</p>
-            </div>
-          </div>
-
-          <!-- Expandable Extra Skills with smooth height & slow fade animation -->
-          <div v-if="extraFrontendSkills.length > 0" class="expandable-wrapper"
-            :class="{ 'is-expanded': showMoreFrontend }">
-            <div class="expandable-inner">
-              <div class="skills-subgrid extra-skills-grid">
-                <div v-for="skill in extraFrontendSkills" :key="skill.name" class="skill-item">
-                  <img :src="skill.logo" :alt="skill.name" class="skill-icon" />
-                  <h3 class="skill-name">{{ skill.name }}</h3>
-                  <p class="skill-desc">{{ skill.description }}</p>
-                </div>
+              <!-- Card Caption Matching Apple Reference Image -->
+              <div class="card-caption">
+                <span class="caption-title">{{ card.title }}</span>
+                <span class="caption-desc">{{ card.description }}</span>
               </div>
             </div>
-          </div>
-
-          <div v-if="frontendSkills.length > 4" class="more-toggle-row">
-            <button class="more-btn" type="button" @click="showMoreFrontend = !showMoreFrontend">
-              <Transition name="fade-text" mode="out-in">
-                <span :key="showMoreFrontend ? 'less' : 'more'" class="more-label">
-                  {{ showMoreFrontend ? 'less' : 'more' }}
-                </span>
-              </Transition>
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                stroke="currentColor" class="size-6 more-icon" :class="{ 'rotate-180': showMoreFrontend }">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-              </svg>
-            </button>
           </div>
         </div>
 
-        <!-- Back-end Knowledge Column -->
-        <div class="knowledge-column">
-          <h2 class="column-title">Back-end Knowledge</h2>
+        <!-- Carousel Navigation Controls -->
+        <div class="carousel-nav-row">
+          <button class="nav-circle-btn" :disabled="isAtStart" @click="scrollPrev" aria-label="Previous skill card">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+              stroke="currentColor" class="nav-icon">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+          <button class="nav-circle-btn" :disabled="isAtEnd" @click="scrollNext" aria-label="Next skill card">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+              stroke="currentColor" class="nav-icon">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
 
-          <!-- Initial 4 Skills Grid -->
-          <div class="skills-subgrid">
-            <div v-for="skill in initialBackendSkills" :key="skill.name" class="skill-item">
-              <img :src="skill.logo" :alt="skill.name" class="skill-icon" />
-              <h3 class="skill-name">{{ skill.name }}</h3>
-              <p class="skill-desc">{{ skill.description }}</p>
-            </div>
-          </div>
+      <!-- Section 2: Seamless Infinite Marquee of All Programming Languages & Frameworks -->
+      <div class="marquee-section">
+        <div class="marquee-header">
+          <span class="marquee-title">Core Languages & Frameworks</span>
+        </div>
 
-          <!-- Expandable Extra Skills with smooth height & slow fade animation -->
-          <div v-if="extraBackendSkills.length > 0" class="expandable-wrapper"
-            :class="{ 'is-expanded': showMoreBackend }">
-            <div class="expandable-inner">
-              <div class="skills-subgrid extra-skills-grid">
-                <div v-for="skill in extraBackendSkills" :key="skill.name" class="skill-item">
-                  <img :src="skill.logo" :alt="skill.name" class="skill-icon" />
-                  <h3 class="skill-name">{{ skill.name }}</h3>
-                  <p class="skill-desc">{{ skill.description }}</p>
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            <!-- Group 1 -->
+            <div class="marquee-group">
+              <div v-for="tech in techStack" :key="tech.name" class="tech-pill">
+                <img :src="tech.logo" :alt="tech.name" class="tech-logo" />
+                <div class="tech-text">
+                  <span class="tech-name">{{ tech.name }}</span>
+                  <span class="tech-role">{{ tech.role }}</span>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div v-if="backendSkills.length > 4" class="more-toggle-row">
-            <button class="more-btn" type="button" @click="showMoreBackend = !showMoreBackend">
-              <Transition name="fade-text" mode="out-in">
-                <span :key="showMoreBackend ? 'less' : 'more'" class="more-label">
-                  {{ showMoreBackend ? 'less' : 'more' }}
-                </span>
-              </Transition>
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                stroke="currentColor" class="size-6 more-icon" :class="{ 'rotate-180': showMoreBackend }">
-                <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-              </svg>
-            </button>
+            <!-- Group 2 (Duplicate for Seamless Infinite Loop) -->
+            <div class="marquee-group" aria-hidden="true">
+              <div v-for="tech in techStack" :key="tech.name + '-dup1'" class="tech-pill">
+                <img :src="tech.logo" :alt="tech.name" class="tech-logo" />
+                <div class="tech-text">
+                  <span class="tech-name">{{ tech.name }}</span>
+                  <span class="tech-role">{{ tech.role }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group 3 (Duplicate for Wide Screens) -->
+            <div class="marquee-group" aria-hidden="true">
+              <div v-for="tech in techStack" :key="tech.name + '-dup2'" class="tech-pill">
+                <img :src="tech.logo" :alt="tech.name" class="tech-logo" />
+                <div class="tech-text">
+                  <span class="tech-name">{{ tech.name }}</span>
+                  <span class="tech-role">{{ tech.role }}</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -96,91 +93,181 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, onMounted, markRaw } from 'vue';
 
-// Front-end Skills
-const frontendSkills = ref([
+import WebVisual from '../components/skills/WebVisual.vue';
+import MobileVisual from '../components/skills/MobileVisual.vue';
+import DesignVisual from '../components/skills/DesignVisual.vue';
+import DatabaseVisual from '../components/skills/DatabaseVisual.vue';
+import ApiVisual from '../components/skills/ApiVisual.vue';
+
+import javascriptLogo from '@/assets/images/javascript.PNG';
+import typescriptLogo from '@/assets/images/typescript.PNG';
+import vuejsLogo from '@/assets/images/vuejs.PNG';
+import nodejsLogo from '@/assets/images/nodejs.PNG';
+import nestjsLogo from '@/assets/images/nestjs.PNG';
+import flutterLogo from '@/assets/images/flutter.PNG';
+import dartLogo from '@/assets/images/dart.PNG';
+import htmlLogo from '@/assets/images/html.PNG';
+import cssLogo from '@/assets/images/css.PNG';
+import figmaLogo from '@/assets/images/figma.PNG';
+
+// 5 Specified Skill Fields as Apple-style Showcase Cards
+const skillCards = ref([
   {
-    name: 'JavaScript',
-    logo: new URL('@/assets/images/javascript.PNG', import.meta.url).href,
-    description:
-      'Core fundamentals, DOM manipulation, ES6+ features, and modern web apps.',
+    id: 'web',
+    title: 'Full-Stack Web Applications.',
+    description: 'Building web apps with Vue.js, Node.js, and TypeScript, featuring reactive state and clean architecture.',
+    bgGradient: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #0f172a 100%)',
+    visual: markRaw(WebVisual),
   },
   {
-    name: 'TypeScript',
-    logo: new URL('@/assets/images/typescript.PNG', import.meta.url).href,
-    description:
-      'Type-safe frontend code, interfaces, generics, and scalable apps.',
+    id: 'mobile',
+    title: 'Full-Stack Mobile Applications.',
+    description: 'Creating fluid iOS and Android apps with Flutter and Dart, with 60fps animations and offline sync.',
+    bgGradient: 'linear-gradient(135deg, #0f172a 0%, #0369a1 50%, #0284c7 100%)',
+    visual: markRaw(MobileVisual),
   },
   {
-    name: 'HTML5',
-    logo: new URL('@/assets/images/html.PNG', import.meta.url).href,
-    description:
-      'Semantic markup, accessible web standards, modern APIs, and clean structure.',
+    id: 'design',
+    title: 'UI/UX Design & Implementation.',
+    description: 'Crafting intuitive interfaces with Figma design systems, scalable tokens, and responsive layouts.',
+    bgGradient: 'linear-gradient(135deg, #2e1065 0%, #6b21a8 50%, #9333ea 100%)',
+    visual: markRaw(DesignVisual),
   },
   {
-    name: 'CSS3',
-    logo: new URL('@/assets/images/css.PNG', import.meta.url).href,
-    description:
-      'Responsive layouts, Flexbox, CSS Grid, animations, and modern UI styling.',
+    id: 'database',
+    title: 'Database Design & Management.',
+    description: 'Designing normalized schemas with PostgreSQL and MongoDB, optimized for fast indexing and integrity.',
+    bgGradient: 'linear-gradient(135deg, #064e3b 0%, #047857 50%, #0f766e 100%)',
+    visual: markRaw(DatabaseVisual),
   },
   {
-    name: 'Vue.js',
-    logo: new URL('@/assets/images/vuejs.PNG', import.meta.url).href,
-    description:
-      'Single-file components, Composition API, reactive state management, and Vite.',
-  },
-  {
-    name: 'Flutter',
-    logo: new URL('@/assets/images/flutter.PNG', import.meta.url).href,
-    description:
-      'Cross-platform mobile apps, widget architecture, and responsive UI layouts.',
+    id: 'api',
+    title: 'API Development & Integration.',
+    description: 'Engineering secure RESTful APIs with NestJS and Node.js, with JWT auth guards and webhooks.',
+    bgGradient: 'linear-gradient(135deg, #451a03 0%, #78350f 50%, #9a3412 100%)',
+    visual: markRaw(ApiVisual),
   },
 ]);
 
-// Back-end Skills
-const backendSkills = ref([
-  {
-    name: 'Node.js',
-    logo: new URL('@/assets/images/nodejs.PNG', import.meta.url).href,
-    description:
-      'Server-side runtime, asynchronous event loops, and RESTful API endpoints.',
-  },
-  {
-    name: 'NestJS',
-    logo: new URL('@/assets/images/nestjs.PNG', import.meta.url).href,
-    description:
-      'Modular architecture, dependency injection, and scalable services.',
-  },
-  {
-    name: 'TypeScript',
-    logo: new URL('@/assets/images/typescript.PNG', import.meta.url).href,
-    description:
-      'Robust backend type safety, reusable interfaces, and clean design patterns.',
-  },
-  {
-    name: 'Dart',
-    logo: new URL('@/assets/images/dart.PNG', import.meta.url).href,
-    description:
-      'Object-oriented programming, async streams, and robust logic.',
-  },
-  {
-    name: 'JavaScript',
-    logo: new URL('@/assets/images/javascript.PNG', import.meta.url).href,
-    description:
-      'Event-driven backend scripting, promise pipelines, and API services.',
-  },
+// All Programming Languages and Frameworks (All Same Size)
+const techStack = ref([
+  { name: 'JavaScript', role: 'Language', logo: javascriptLogo },
+  { name: 'TypeScript', role: 'Language', logo: typescriptLogo },
+  { name: 'Vue.js', role: 'Frontend', logo: vuejsLogo },
+  { name: 'Node.js', role: 'Runtime', logo: nodejsLogo },
+  { name: 'NestJS', role: 'Backend', logo: nestjsLogo },
+  { name: 'Flutter', role: 'Mobile', logo: flutterLogo },
+  { name: 'Dart', role: 'Language', logo: dartLogo },
+  { name: 'HTML5', role: 'Markup', logo: htmlLogo },
+  { name: 'CSS3', role: 'Styling', logo: cssLogo },
+  { name: 'Figma', role: 'UI/UX Design', logo: figmaLogo },
 ]);
 
-// Toggle states for expandable "more" button
-const showMoreFrontend = ref(false);
-const showMoreBackend = ref(false);
+// Carousel State & Methods
+const carouselRef = ref(null);
+const isAtStart = ref(true);
+const isAtEnd = ref(false);
 
-const initialFrontendSkills = computed(() => frontendSkills.value.slice(0, 4));
-const extraFrontendSkills = computed(() => frontendSkills.value.slice(4));
+const updateScrollState = () => {
+  if (!carouselRef.value) return;
+  const { scrollLeft, scrollWidth, clientWidth } = carouselRef.value;
+  isAtStart.value = scrollLeft <= 10;
+  isAtEnd.value = scrollLeft + clientWidth >= scrollWidth - 15;
+};
 
-const initialBackendSkills = computed(() => backendSkills.value.slice(0, 4));
-const extraBackendSkills = computed(() => backendSkills.value.slice(4));
+const onCarouselScroll = () => {
+  updateScrollState();
+};
+
+const scrollPrev = () => {
+  if (!carouselRef.value) return;
+  const cardWidth = 460;
+  carouselRef.value.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+};
+
+const scrollNext = () => {
+  if (!carouselRef.value) return;
+  const cardWidth = 460;
+  carouselRef.value.scrollBy({ left: cardWidth, behavior: 'smooth' });
+};
+
+// Drag / Swipe to Scroll Handlers
+let isDown = false;
+let startX = 0;
+let scrollStartLeft = 0;
+let hasDragged = false;
+
+const handleMouseDown = (e) => {
+  if (!carouselRef.value) return;
+  isDown = true;
+  hasDragged = false;
+  startX = e.pageX - carouselRef.value.offsetLeft;
+  scrollStartLeft = carouselRef.value.scrollLeft;
+  carouselRef.value.style.scrollBehavior = 'auto';
+};
+
+const handleMouseMove = (e) => {
+  if (!isDown || !carouselRef.value) return;
+  e.preventDefault();
+  const x = e.pageX - carouselRef.value.offsetLeft;
+  const walk = (x - startX) * 1.4;
+  if (Math.abs(walk) > 5) {
+    hasDragged = true;
+  }
+  carouselRef.value.scrollLeft = scrollStartLeft - walk;
+};
+
+const handleMouseUp = () => {
+  if (!isDown || !carouselRef.value) return;
+  isDown = false;
+  carouselRef.value.style.scrollBehavior = 'smooth';
+  updateScrollState();
+};
+
+const handleMouseLeave = () => {
+  if (!isDown || !carouselRef.value) return;
+  isDown = false;
+  carouselRef.value.style.scrollBehavior = 'smooth';
+  updateScrollState();
+};
+
+// Touch Handlers for Mobile Devices
+let touchStartX = 0;
+let touchStartY = 0;
+let touchScrollLeft = 0;
+
+const handleTouchStart = (e) => {
+  if (!carouselRef.value) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+  touchScrollLeft = carouselRef.value.scrollLeft;
+  carouselRef.value.style.scrollBehavior = 'auto';
+};
+
+const handleTouchMove = (e) => {
+  if (!carouselRef.value) return;
+  const touchCurrentX = e.touches[0].clientX;
+  const touchCurrentY = e.touches[0].clientY;
+  const diffX = touchStartX - touchCurrentX;
+  const diffY = touchStartY - touchCurrentY;
+
+  // Prioritize horizontal scrolling
+  if (Math.abs(diffX) > Math.abs(diffY)) {
+    carouselRef.value.scrollLeft = touchScrollLeft + diffX;
+  }
+};
+
+const handleTouchEnd = () => {
+  if (!carouselRef.value) return;
+  carouselRef.value.style.scrollBehavior = 'smooth';
+  updateScrollState();
+};
+
+onMounted(() => {
+  updateScrollState();
+});
 </script>
 
 <style scoped>
@@ -192,9 +279,10 @@ const extraBackendSkills = computed(() => backendSkills.value.slice(4));
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 64px 0.75rem 60px;
+  padding: var(--section-padding-top, 32px) 0.75rem 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #e4cbff 0%, #FAF5FF 100%);
+  overflow-x: clip;
 }
 
 .content-wrapper {
@@ -217,243 +305,254 @@ const extraBackendSkills = computed(() => backendSkills.value.slice(4));
   color: #4b5563;
   line-height: 1.6;
   margin-top: 0;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   text-align: left;
   max-width: 100%;
 }
 
-/* Two Column Layout */
-.skills-columns-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+/* =========================================================
+   Section 1: Apple-style Showcase Carousel Cards
+   ========================================================= */
+.carousel-container {
   width: 100%;
-  margin-top: 1rem;
+  position: relative;
 }
 
-.knowledge-column {
+.carousel-viewport {
+  width: calc(100% + 40px);
+  margin: 0 -20px;
+  padding: 10px 20px 2px 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 20px;
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  box-sizing: border-box;
+}
+
+.carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-viewport:active {
+  cursor: grabbing;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  box-sizing: border-box;
+}
+
+/* Individual Feature Card */
+.showcase-card {
+  width: 440px;
+  max-width: 85vw;
+  flex-shrink: 0;
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
 }
 
-.knowledge-column:first-child {
-  padding-right: 3.5rem;
-  border-right: 1.5px solid #d1d5db;
+/* Visual Card Preview Container */
+.card-visual-frame {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
-.knowledge-column:last-child {
-  padding-left: 3.5rem;
+/* Apple-style Caption Area */
+.card-caption {
+  margin-top: 14px;
+  line-height: 1.5;
+  font-size: 0.95rem;
 }
 
-.column-title {
-  font-family: 'Google Sans', sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-  font-variation-settings: "GRAD" 0;
-  font-size: 1.7rem;
+.caption-title {
   font-weight: 600;
   color: #111827;
-  text-align: center;
-  margin: 0 0 2.8rem 0;
+  margin-right: 4px;
 }
 
-/* 2-column Grid of skills within each knowledge column */
-.skills-subgrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 2.2rem;
-  row-gap: 2.8rem;
-  align-items: start;
+.caption-desc {
+  font-weight: 400;
+  color: #4b5563;
 }
 
-.skill-item {
+/* Carousel Navigation Row */
+.carousel-nav-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.nav-circle-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  color: #1f2937;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-circle-btn:hover:not(:disabled) {
+  background: #ffffff;
+  transform: scale(1.08);
+}
+
+.nav-circle-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.nav-circle-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.nav-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* =========================================================
+   Section 2: Moving Marquee of Languages & Frameworks
+   ========================================================= */
+.marquee-section {
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.marquee-header {
+  margin-bottom: 12px;
+}
+
+.marquee-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #6b7280;
+}
+
+.marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 4px 0 10px 0;
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 50s linear infinite;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+/* Continuous smooth right-to-left animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-33.333333%);
+  }
+}
+
+/* Uniform Size Tech Pill / Card */
+.tech-pill {
+  width: 180px;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.tech-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.tech-text {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
+  gap: 3px;
+  min-width: 0;
 }
 
-.skill-icon {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  margin-bottom: 0.75rem;
-  border-radius: 8px;
-}
-
-.skill-name {
-  font-family: 'Google Sans', sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-  font-variation-settings: "GRAD" 0;
-  font-size: 1.2rem;
-  font-weight: 700;
+.tech-name {
+  font-size: 0.92rem;
+  font-weight: 600;
   color: #111827;
-  margin: 0 0 0.4rem 0;
-}
-
-.skill-desc {
-  font-family: 'Google Sans', sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-  font-variation-settings: "GRAD" 0;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: #4b5563;
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
+  line-height: 1.2;
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Smooth Expandable Wrapper using CSS Grid */
-.expandable-wrapper {
-  display: grid;
-  grid-template-rows: 0fr;
-  margin-top: 0;
-  transition:
-    grid-template-rows 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-    margin-top 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.expandable-wrapper.is-expanded {
-  grid-template-rows: 1fr;
-  margin-top: 2.8rem;
-}
-
-.expandable-wrapper:not(.is-expanded) {
-  transition:
-    grid-template-rows 0.6s cubic-bezier(0.25, 1, 0.5, 1),
-    margin-top 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.expandable-inner {
-  overflow: hidden;
-  min-height: 0;
-}
-
-/* Extra skills fade in / out smoothly with the expanding / collapsing height */
-.expandable-inner .skill-item {
-  opacity: 0;
-  transform: translateY(-10px);
-  transition:
-    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.expandable-wrapper.is-expanded .expandable-inner .skill-item {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.expandable-wrapper:not(.is-expanded) .expandable-inner .skill-item {
-  opacity: 0;
-  transform: translateY(-10px);
-  transition:
-    opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1),
-    transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-/* More / Less Toggle Row: moves slowly and smoothly with height */
-.more-toggle-row {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 2.5rem;
-}
-
-.more-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: none;
-  border: none;
-  padding: 4px 8px;
-  cursor: pointer;
-  font-family: 'Google Sans', sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-  font-variation-settings: "GRAD" 0;
-  font-size: 0.95rem;
+.tech-role {
+  font-size: 0.72rem;
+  color: #6b7280;
   font-weight: 500;
-  color: #1f2937;
-  transition: color 0.2s ease, transform 0.2s ease;
+  line-height: 1.2;
 }
 
-.more-btn:hover {
-  color: #000;
-  transform: translateY(1px);
-}
-
-/* Text transition for "more" / "less" */
-.fade-text-enter-active,
-.fade-text-leave-active {
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.fade-text-enter-from {
-  opacity: 0;
-  transform: translateY(4px);
-}
-
-.fade-text-leave-to {
-  opacity: 0;
-  transform: translateY(-4px);
-}
-
-.more-icon,
-.size-6 {
-  width: 18px;
-  height: 18px;
-  display: inline-block;
-  vertical-align: middle;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.more-icon.rotate-180 {
-  transform: rotate(180deg);
-}
-
-/* Responsive Stacking */
-@media (max-width: 860px) {
-  .skills-columns-container {
-    grid-template-columns: 1fr;
-    gap: 3.5rem;
+@media (max-width: 768px) {
+  .showcase-card {
+    width: 320px;
   }
 
-  .knowledge-column:first-child {
-    padding-right: 0;
-    border-right: none;
-    border-bottom: 1.5px solid #d1d5db;
-    padding-bottom: 3.5rem;
+  .tech-pill {
+    width: 160px;
+    height: 54px;
+    padding: 6px 10px;
   }
 
-  .knowledge-column:last-child {
-    padding-left: 0;
-  }
-}
-
-@media (max-width: 480px) {
-  .skills-subgrid {
-    grid-template-columns: 1fr;
-    row-gap: 2rem;
+  .tech-logo {
+    width: 32px;
+    height: 32px;
   }
 
-  .expandable-wrapper.is-expanded {
-    margin-top: 2rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  .expandable-wrapper,
-  .expandable-inner .skill-item,
-  .more-icon,
-  .fade-text-enter-active,
-  .fade-text-leave-active {
-    transition: none !important;
+  .tech-name {
+    font-size: 0.85rem;
   }
 }
 </style>

@@ -94,12 +94,24 @@ const onScrollEnd = () => {
   }
 };
 
-let lastIsFullscreen =
-  typeof window !== 'undefined'
-    ? !!document.fullscreenElement ||
-      window.matchMedia('(display-mode: fullscreen)').matches ||
-      window.innerHeight === screen.height
-    : false;
+const checkIsFullscreen = () => {
+  if (typeof window === 'undefined') return false;
+  return (
+    !!document.fullscreenElement ||
+    window.matchMedia('(display-mode: fullscreen)').matches ||
+    Math.abs(window.innerHeight - screen.height) <= 3
+  );
+};
+
+const updateFullscreenState = () => {
+  const isFs = checkIsFullscreen();
+  if (typeof document !== 'undefined') {
+    document.documentElement.classList.toggle('is-fullscreen', isFs);
+  }
+  return isFs;
+};
+
+let lastIsFullscreen = checkIsFullscreen();
 
 const updateNavbarHeight = () => {
   if (typeof document === 'undefined') return;
@@ -114,10 +126,7 @@ const updateNavbarHeight = () => {
 
 const handleFullscreenChange = () => {
   updateNavbarHeight();
-  const isFs =
-    !!document.fullscreenElement ||
-    window.matchMedia('(display-mode: fullscreen)').matches ||
-    window.innerHeight === screen.height;
+  const isFs = updateFullscreenState();
 
   if (isFs !== lastIsFullscreen) {
     lastIsFullscreen = isFs;
@@ -187,6 +196,7 @@ onMounted(async () => {
   };
 
   updateNavbarHeight();
+  updateFullscreenState();
 
   // Always bind scroll, resize and manual interaction listeners
   window.addEventListener('scroll', scrollHandler, { passive: true });

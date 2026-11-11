@@ -1,11 +1,31 @@
 :root {
   --navbar-height: 44px;
+  --section-padding-top: 32px; /* 50% reduced when leaving/outside fullscreen */
+  --hero-padding-top: 1.5rem;
 }
 
 @media (max-width: 900px) {
   :root {
     --navbar-height: 52px;
   }
+}
+
+/* On full screen mode page: keep section starts at top as the same as it is (64px) */
+@media (display-mode: fullscreen) {
+  :root {
+    --section-padding-top: 64px;
+    --hero-padding-top: 3rem;
+  }
+}
+
+:root:fullscreen {
+  --section-padding-top: 64px;
+  --hero-padding-top: 3rem;
+}
+
+:root.is-fullscreen {
+  --section-padding-top: 64px;
+  --hero-padding-top: 3rem;
 }
 
 *,
@@ -129,5 +149,6 @@ body {
   scroll-snap-align: start;
   min-height: calc(100vh - var(--navbar-height, 44px));
   min-height: calc(100dvh - var(--navbar-height, 44px));
+  padding: var(--section-padding-top, 32px) 0.75rem 60px;
   box-sizing: border-box;
 }

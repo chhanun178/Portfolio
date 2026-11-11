@@ -5,20 +5,25 @@
         class="card-image-area"
         @touchstart="handleTouchStart"
         @touchend="handleTouchEnd"
+        @mousedown="handleMouseDown"
+        @mouseup="handleMouseUp"
       >
-        <img
-          v-if="image"
-          :src="image"
-          alt=""
-          class="ambient-reflection"
-          aria-hidden="true"
-        />
+        <Transition name="fade-ambient">
+          <img
+            v-if="image"
+            :key="image"
+            :src="image"
+            alt=""
+            class="ambient-reflection"
+            aria-hidden="true"
+          />
+        </Transition>
 
         <div class="side-space left-side">
           <button
             class="nav-btn left-btn"
             @click.stop="prevImage"
-            aria-label="Previous image"
+            aria-label="Previous movie"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -30,20 +35,30 @@
               <path
                 stroke-linecap="round"
                 stroke-linejoin="round"
-                d="M15.75 19.5 8.25 12l7.5-7.5"
+                d="M15.75 19.5L8.25 12l7.5-7.5"
               />
             </svg>
           </button>
         </div>
 
-        <img v-if="image" :src="image" :alt="title" class="project-image" />
-        <div v-else class="image-placeholder">No Image</div>
+        <div class="image-stage">
+          <Transition :name="slideDirection">
+            <img
+              v-if="image"
+              :key="image"
+              :src="image"
+              :alt="title"
+              class="project-image"
+            />
+            <div v-else :key="'placeholder'" class="image-placeholder">No Image</div>
+          </Transition>
+        </div>
 
         <div class="side-space right-side">
           <button
             class="nav-btn right-btn"
             @click.stop="nextImage"
-            aria-label="Next image"
+            aria-label="Next movie"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -63,15 +78,21 @@
       </div>
 
       <div class="card-content">
-        <h3 class="card-title">{{ title }}</h3>
-        <p class="card-detail">{{ date }}</p>
-        <p class="card-detail">{{ location }}</p>
+        <Transition name="fade-title" mode="out-in">
+          <div :key="title" class="details-inner">
+            <h3 class="card-title">{{ title }}</h3>
+            <p class="card-detail">{{ date }}</p>
+            <p class="card-detail">{{ location }}</p>
+          </div>
+        </Transition>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
+import { ref } from 'vue';
+
 defineProps({
   year: {
     type: String,
@@ -97,12 +118,27 @@ defineProps({
 
 const emit = defineEmits(['prev', 'next']);
 
+const slideDirection = ref('slide-left');
+let isTransitioning = false;
+
 const prevImage = () => {
+  if (isTransitioning) return;
+  isTransitioning = true;
+  slideDirection.value = 'slide-right';
   emit('prev');
+  setTimeout(() => {
+    isTransitioning = false;
+  }, 430);
 };
 
 const nextImage = () => {
+  if (isTransitioning) return;
+  isTransitioning = true;
+  slideDirection.value = 'slide-left';
   emit('next');
+  setTimeout(() => {
+    isTransitioning = false;
+  }, 430);
 };
 
 let touchStartX = 0;
@@ -116,7 +152,32 @@ const handleTouchStart = (e) => {
 const handleTouchEnd = (e) => {
   const diffX = touchStartX - e.changedTouches[0].clientX;
   const diffY = touchStartY - e.changedTouches[0].clientY;
-  if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
+  if (Math.abs(diffX) > 35 && Math.abs(diffX) > Math.abs(diffY)) {
+    if (diffX > 0) {
+      nextImage();
+    } else {
+      prevImage();
+    }
+  }
+};
+
+let mouseStartX = 0;
+let mouseStartY = 0;
+let isMouseDown = false;
+
+const handleMouseDown = (e) => {
+  if (e.button !== 0) return;
+  isMouseDown = true;
+  mouseStartX = e.clientX;
+  mouseStartY = e.clientY;
+};
+
+const handleMouseUp = (e) => {
+  if (!isMouseDown) return;
+  isMouseDown = false;
+  const diffX = mouseStartX - e.clientX;
+  const diffY = mouseStartY - e.clientY;
+  if (Math.abs(diffX) > 35 && Math.abs(diffX) > Math.abs(diffY)) {
     if (diffX > 0) {
       nextImage();
     } else {
@@ -160,6 +221,11 @@ const handleTouchEnd = (e) => {
   justify-content: center;
   position: relative;
   overflow: hidden;
+  cursor: grab;
+}
+
+.card-image-area:active {
+  cursor: grabbing;
 }
 
 .ambient-reflection {
@@ -183,8 +249,20 @@ const handleTouchEnd = (e) => {
   align-items: center;
   justify-content: center;
   position: relative;
-  z-index: 2;
+  z-index: 3;
   pointer-events: none;
+}
+
+.image-stage {
+  height: 100%;
+  aspect-ratio: 2 / 3;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 1;
 }
 
 .image-placeholder {
@@ -197,15 +275,62 @@ const handleTouchEnd = (e) => {
 }
 
 .project-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
   height: 100%;
-  width: auto;
-  aspect-ratio: 2 / 3;
-  max-width: 100%;
   object-fit: contain;
   flex-shrink: 0;
-  position: relative;
-  z-index: 1;
   filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Horizontal slide transition for switching images (matches Entertainment) */
+.slide-left-enter-active,
+.slide-left-leave-active,
+.slide-right-enter-active,
+.slide-right-leave-active {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.42s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.42s ease;
+}
+
+/* Slide Left (Next movie: new enters from right, old leaves to left) */
+.slide-left-enter-from {
+  transform: translateX(100%);
+  opacity: 0.7;
+}
+
+.slide-left-leave-to {
+  transform: translateX(-100%);
+  opacity: 0.3;
+}
+
+/* Slide Right (Prev movie: new enters from left, old leaves to right) */
+.slide-right-enter-from {
+  transform: translateX(-100%);
+  opacity: 0.7;
+}
+
+.slide-right-leave-to {
+  transform: translateX(100%);
+  opacity: 0.3;
+}
+
+/* Ambient reflection fade */
+.fade-ambient-enter-active,
+.fade-ambient-leave-active {
+  transition: opacity 0.42s ease;
+}
+
+.fade-ambient-enter-from,
+.fade-ambient-leave-to {
+  opacity: 0;
 }
 
 .nav-btn {
@@ -219,12 +344,12 @@ const handleTouchEnd = (e) => {
   border: none;
   border-radius: 50%;
 
-  background: rgba(0, 0, 0, 0.192);
-  color: rgba(255, 255, 255, 0.815);
+  background: rgba(0, 0, 0, 0.28);
+  color: rgba(255, 255, 255, 0.9);
 
   cursor: pointer;
   pointer-events: auto;
-  z-index: 2;
+  z-index: 3;
   opacity: 0;
 
   transition:
@@ -253,6 +378,31 @@ const handleTouchEnd = (e) => {
   flex-direction: column;
   align-items: center;
   text-align: center;
+  min-height: 72px;
+  justify-content: center;
+}
+
+.details-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.fade-title-enter-active,
+.fade-title-leave-active {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.fade-title-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.fade-title-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 
 .card-title {

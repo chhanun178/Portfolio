@@ -38,7 +38,7 @@ import Games from '../components/entertainment/games.vue';
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 64px 0.75rem 60px;
+  padding: var(--section-padding-top, 32px) 0.75rem 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #fdf1c0 0%, #FFFBEB 100%);
 }

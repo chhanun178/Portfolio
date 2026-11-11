@@ -116,7 +116,7 @@ const submitForm = async () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 64px 0.75rem 60px;
+  padding: var(--section-padding-top, 32px) 0.75rem 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #efafff 0%, #FDF4FF 100%);
 }

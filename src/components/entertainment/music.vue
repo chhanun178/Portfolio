@@ -323,13 +323,13 @@ onUnmounted(() => {
     transform 0.25s ease;
 }
 
-/* Positioned outside the 270px card boundaries */
+/* Positioned outside the 270px card boundaries with comfortable spacing */
 .nav-btn.left-btn {
-  left: calc(50% - 135px - 36px);
+  left: calc(50% - 135px - 48px);
 }
 
 .nav-btn.right-btn {
-  right: calc(50% - 135px - 36px);
+  right: calc(50% - 135px - 48px);
 }
 
 @media (max-width: 600px) {

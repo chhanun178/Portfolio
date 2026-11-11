@@ -278,7 +278,7 @@ onUnmounted(() => {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 64px 0.75rem 60px;
+  padding: var(--section-padding-top, 32px) 0.75rem 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #ddd7ff 0%, #F8FAFC 100%);
   overflow-x: clip;
@@ -310,8 +310,8 @@ onUnmounted(() => {
 
 .carousel-viewport {
   width: calc(100% + 80px);
-  margin: -24px -40px 0 -40px;
-  padding: 24px 0 64px 0;
+  margin: -24px -40px -16px -40px;
+  padding: 24px 0 36px 0;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
@@ -394,7 +394,7 @@ onUnmounted(() => {
   justify-content: flex-end;
   align-items: center;
   gap: 16px;
-  margin-top: 0.5rem;
+  margin-top: 0;
 }
 
 .nav-circle-btn {
@@ -434,7 +434,7 @@ onUnmounted(() => {
 @media (max-width: 768px) {
   .carousel-viewport {
     width: calc(100% + 1.5rem);
-    margin: -24px -0.75rem 0 -0.75rem;
+    margin: -24px -0.75rem -16px -0.75rem;
     scroll-padding: 0 0.75rem;
   }
 

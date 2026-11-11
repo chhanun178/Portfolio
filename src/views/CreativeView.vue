@@ -109,18 +109,36 @@ const photoTools = creativeTools;
 const currentPhotoIndex = ref(0);
 const currentVideoIndex = ref(0);
 
+const INTERVAL_MS = 3000;
+let startTime = Date.now();
+let worker = null;
+let fallbackInterval = null;
+
+const syncPhotoToTime = () => {
+  const total = photographyImages.value.length;
+  if (!total) return;
+  const elapsed = Date.now() - startTime;
+  currentPhotoIndex.value = Math.floor(elapsed / INTERVAL_MS) % total;
+};
+
 const prevPhoto = () => {
+  const total = photographyImages.value.length;
+  if (!total) return;
   currentPhotoIndex.value =
     currentPhotoIndex.value === 0
-      ? photographyImages.value.length - 1
+      ? total - 1
       : currentPhotoIndex.value - 1;
+  startTime = Date.now() - currentPhotoIndex.value * INTERVAL_MS;
 };
 
 const nextPhoto = () => {
+  const total = photographyImages.value.length;
+  if (!total) return;
   currentPhotoIndex.value =
-    currentPhotoIndex.value === photographyImages.value.length - 1
+    currentPhotoIndex.value === total - 1
       ? 0
       : currentPhotoIndex.value + 1;
+  startTime = Date.now() - currentPhotoIndex.value * INTERVAL_MS;
 };
 
 const prevVideo = () => {
@@ -137,16 +155,72 @@ const nextVideo = () => {
       : currentVideoIndex.value + 1;
 };
 
-let photoInterval;
+const startAutoScroll = () => {
+  // Use a dedicated Web Worker timer so background tab throttling doesn't freeze the auto-scroll
+  try {
+    const workerScript = `
+      let timer = null;
+      self.onmessage = function(e) {
+        if (e.data === 'start') {
+          clearInterval(timer);
+          timer = setInterval(() => {
+            self.postMessage('tick');
+          }, ${INTERVAL_MS});
+        } else if (e.data === 'stop') {
+          clearInterval(timer);
+        }
+      };
+    `;
+    const blob = new Blob([workerScript], { type: 'application/javascript' });
+    const workerUrl = URL.createObjectURL(blob);
+    worker = new Worker(workerUrl);
+
+    worker.onmessage = () => {
+      syncPhotoToTime();
+    };
+
+    worker.postMessage('start');
+  } catch (err) {
+    fallbackInterval = setInterval(syncPhotoToTime, INTERVAL_MS);
+  }
+};
+
+const stopAutoScroll = () => {
+  if (worker) {
+    worker.postMessage('stop');
+    worker.terminate();
+    worker = null;
+  }
+  if (fallbackInterval) {
+    clearInterval(fallbackInterval);
+    fallbackInterval = null;
+  }
+};
+
+const handleVisibilityChange = () => {
+  syncPhotoToTime();
+};
+
+const preloadImages = () => {
+  photographyImages.value.forEach((src) => {
+    const img = new Image();
+    img.src = src;
+  });
+};
 
 onMounted(() => {
-  photoInterval = setInterval(() => {
-    nextPhoto();
-  }, 3000);
+  preloadImages();
+  startAutoScroll();
+  document.addEventListener('visibilitychange', handleVisibilityChange);
+  window.addEventListener('pageshow', handleVisibilityChange);
+  window.addEventListener('focus', handleVisibilityChange);
 });
 
 onUnmounted(() => {
-  clearInterval(photoInterval);
+  stopAutoScroll();
+  document.removeEventListener('visibilitychange', handleVisibilityChange);
+  window.removeEventListener('pageshow', handleVisibilityChange);
+  window.removeEventListener('focus', handleVisibilityChange);
 });
 </script>
 
@@ -159,7 +233,7 @@ onUnmounted(() => {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 64px 0.75rem 60px;
+  padding: var(--section-padding-top, 32px) 0.75rem 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #fdcde8 0%, #FAF5FF 100%);
 }
@@ -246,7 +320,7 @@ onUnmounted(() => {
   grid-template-columns: repeat(3, 1fr);
   column-gap: 2.2rem;
   row-gap: 2.8rem;
-  margin-top: 3.5rem;
+  margin-top: 5.5rem;
   width: 100%;
 }
 

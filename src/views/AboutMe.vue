@@ -49,7 +49,7 @@ onMounted(() => {
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  padding: calc(var(--navbar-height, 44px) + 3rem) 0.75rem 2rem;
+  padding: calc(var(--navbar-height, 44px) + var(--hero-padding-top, 1.5rem)) 0.75rem 2rem;
 
   /* Sky color gradient that matches the exact blue sky in the image */
   background:
@@ -76,6 +76,8 @@ onMounted(() => {
   text-align: left;
   max-width: 580px;
   width: 100%;
+  margin-top: 1.75rem;
+  margin-left: 2rem;
 }
 
 .title {
@@ -162,6 +164,8 @@ onMounted(() => {
 
   .hero-content {
     max-width: 100%;
+    margin-top: 0.5rem;
+    margin-left: 0;
   }
 
   .hero-image-wrapper {

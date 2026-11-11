@@ -61,7 +61,7 @@ const teamProjects = ref([
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 64px 0.75rem 60px;
+  padding: var(--section-padding-top, 32px) 0.75rem 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #d3e6ff 0%, #F8FAFC 100%);
 }

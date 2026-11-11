@@ -52,7 +52,6 @@ import primeTargetImg from '@/assets/entertainment/movies/prime-target.PNG';
 import monarchImg from '@/assets/entertainment/movies/monarch.PNG';
 
 import primeCineplexLogo from '@/assets/images/prime-cineplex.png';
-import legendCinemaLogo from '@/assets/images/legend-cinema.png';
 import appleTvLogo from '@/assets/images/apple-tv.png';
 
 const showArrows = ref(false);
@@ -104,10 +103,6 @@ const cinemaLogos = ref([
   {
     name: 'Prime Cineplex',
     src: primeCineplexLogo,
-  },
-  {
-    name: 'Legend Cinema',
-    src: legendCinemaLogo,
   },
   {
     name: 'Apple TV',
@@ -281,13 +276,13 @@ onUnmounted(() => {
     transform 0.25s ease;
 }
 
-/* Positioned outside the 270px card boundaries */
+/* Positioned outside the 270px card boundaries with comfortable spacing */
 .nav-btn.left-btn {
-  left: calc(50% - 135px - 36px);
+  left: calc(50% - 135px - 48px);
 }
 
 .nav-btn.right-btn {
-  right: calc(50% - 135px - 36px);
+  right: calc(50% - 135px - 48px);
 }
 
 @media (max-width: 600px) {
