@@ -245,7 +245,10 @@ const extraBackendSkills = computed(() => backendSkills.value.slice(4));
 }
 
 .column-title {
-  font-family: 'Google Sans Flex', sans-serif;
+  font-family: 'Google Sans', sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "GRAD" 0;
   font-size: 1.7rem;
   font-weight: 600;
   color: #111827;
@@ -278,7 +281,10 @@ const extraBackendSkills = computed(() => backendSkills.value.slice(4));
 }
 
 .skill-name {
-  font-family: 'Google Sans Flex', sans-serif;
+  font-family: 'Google Sans', sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "GRAD" 0;
   font-size: 1.2rem;
   font-weight: 700;
   color: #111827;
@@ -286,7 +292,10 @@ const extraBackendSkills = computed(() => backendSkills.value.slice(4));
 }
 
 .skill-desc {
-  font-family: 'Google Sans Flex', sans-serif;
+  font-family: 'Google Sans', sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "GRAD" 0;
   font-size: 1.05rem;
   line-height: 1.6;
   color: #4b5563;
@@ -363,7 +372,10 @@ const extraBackendSkills = computed(() => backendSkills.value.slice(4));
   border: none;
   padding: 4px 8px;
   cursor: pointer;
-  font-family: 'Google Sans Flex', sans-serif;
+  font-family: 'Google Sans', sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "GRAD" 0;
   font-size: 0.95rem;
   font-weight: 500;
   color: #1f2937;

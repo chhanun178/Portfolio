@@ -7,28 +7,71 @@
         deadlines.
       </p>
 
-      <div ref="carouselContainerRef" class="carousel-viewport" @touchstart="handleTouchStart"
-        @touchend="handleTouchEnd">
-        <div ref="carouselTrackRef" class="carousel-track" :style="{ transform: `translateX(-${translateX}px)` }">
-          <a v-for="project in teamProjects" :key="project.id" :href="project.githubLink" target="_blank"
-            rel="noopener noreferrer" class="project-card-link">
-            <ProjectCard :title="project.title" :description="project.description" :tags="project.tags"
-              :image="project.image" />
-          </a>
+      <div
+        ref="carouselContainerRef"
+        class="carousel-viewport"
+        :class="{ 'is-dragging': isDragging }"
+        @mousedown="handleMouseDown"
+        @mousemove="handleMouseMove"
+        @mouseleave="handleMouseLeave"
+        @scroll.passive="updateScrollButtons"
+      >
+        <div ref="carouselTrackRef" class="carousel-track">
+          <div
+            v-for="project in teamProjects"
+            :key="project.id"
+            class="carousel-item"
+          >
+            <a
+              :href="project.githubLink"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-card-link"
+              @click="(e) => handleCardClick(e, project.githubLink)"
+            >
+              <ProjectCard
+                :title="project.title"
+                :description="project.description"
+                :tags="project.tags"
+                :image="project.image"
+              />
+            </a>
+          </div>
         </div>
       </div>
 
       <div class="carousel-nav-buttons">
-        <button class="nav-circle-btn" :disabled="currentIndex === 0" @click="prevSlide" aria-label="Previous project">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
-            stroke="currentColor" class="nav-icon">
+        <button
+          class="nav-circle-btn"
+          :disabled="!canScrollLeft"
+          @click="prevSlide"
+          aria-label="Previous project"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="2.5"
+            stroke="currentColor"
+            class="nav-icon"
+          >
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
           </svg>
         </button>
-        <button class="nav-circle-btn" :disabled="currentIndex >= maxIndex" @click="nextSlide"
-          aria-label="Next project">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
-            stroke="currentColor" class="nav-icon">
+        <button
+          class="nav-circle-btn"
+          :disabled="!canScrollRight"
+          @click="nextSlide"
+          aria-label="Next project"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="2.5"
+            stroke="currentColor"
+            class="nav-icon"
+          >
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
           </svg>
         </button>
@@ -117,68 +160,86 @@ const teamProjects = ref([
   },
 ]);
 
-const currentIndex = ref(0);
-const maxIndex = ref(0);
-const translateX = ref(0);
 const carouselContainerRef = ref(null);
+const canScrollLeft = ref(false);
+const canScrollRight = ref(true);
+
+const isMouseDown = ref(false);
+const isDragging = ref(false);
+const hasDragged = ref(false);
+let startX = 0;
+let startScrollLeft = 0;
 
 const CARD_WIDTH = 280;
 const CARD_GAP = 32; // 2rem gap
 
-const updateMaxIndex = () => {
-  if (!carouselContainerRef.value) return;
-  const containerWidth = carouselContainerRef.value.clientWidth;
-  const totalCards = teamProjects.value.length;
-  const totalWidth = totalCards * CARD_WIDTH + (totalCards - 1) * CARD_GAP;
-  const maxOffset = Math.max(0, totalWidth - containerWidth);
-  const step = CARD_WIDTH + CARD_GAP;
-  maxIndex.value = Math.ceil(maxOffset / step);
-  if (currentIndex.value > maxIndex.value) {
-    currentIndex.value = maxIndex.value;
-  }
-  calculateTranslate();
+const getScrollStep = () => {
+  return CARD_WIDTH + CARD_GAP;
 };
 
-const calculateTranslate = () => {
+const updateScrollButtons = () => {
   if (!carouselContainerRef.value) return;
-  const containerWidth = carouselContainerRef.value.clientWidth;
-  const totalCards = teamProjects.value.length;
-  const totalWidth = totalCards * CARD_WIDTH + (totalCards - 1) * CARD_GAP;
-  const maxOffset = Math.max(0, totalWidth - containerWidth);
-  const step = CARD_WIDTH + CARD_GAP;
-  const desiredOffset = currentIndex.value * step;
-  translateX.value = Math.min(desiredOffset, maxOffset);
+  const el = carouselContainerRef.value;
+  const maxScrollLeft = el.scrollWidth - el.clientWidth;
+  canScrollLeft.value = el.scrollLeft > 5;
+  canScrollRight.value = maxScrollLeft > 0 && el.scrollLeft < maxScrollLeft - 5;
 };
 
 const nextSlide = () => {
-  if (currentIndex.value < maxIndex.value) {
-    currentIndex.value++;
-    calculateTranslate();
-  }
+  if (!carouselContainerRef.value) return;
+  carouselContainerRef.value.scrollBy({
+    left: getScrollStep(),
+    behavior: 'smooth',
+  });
 };
 
 const prevSlide = () => {
-  if (currentIndex.value > 0) {
-    currentIndex.value--;
-    calculateTranslate();
+  if (!carouselContainerRef.value) return;
+  carouselContainerRef.value.scrollBy({
+    left: -getScrollStep(),
+    behavior: 'smooth',
+  });
+};
+
+const handleMouseDown = (e) => {
+  if (e.button !== 0 || !carouselContainerRef.value) return;
+  isMouseDown.value = true;
+  hasDragged.value = false;
+  startX = e.pageX - carouselContainerRef.value.offsetLeft;
+  startScrollLeft = carouselContainerRef.value.scrollLeft;
+};
+
+const handleMouseMove = (e) => {
+  if (!isMouseDown.value || !carouselContainerRef.value) return;
+  const x = e.pageX - carouselContainerRef.value.offsetLeft;
+  const walk = x - startX;
+  if (Math.abs(walk) > 5) {
+    isDragging.value = true;
+    hasDragged.value = true;
+    carouselContainerRef.value.scrollLeft = startScrollLeft - walk;
   }
 };
 
-let touchStartX = 0;
-let touchEndX = 0;
-
-const handleTouchStart = (e) => {
-  touchStartX = e.changedTouches[0].screenX;
+const handleMouseUp = () => {
+  if (!isMouseDown.value) return;
+  isMouseDown.value = false;
+  setTimeout(() => {
+    isDragging.value = false;
+    hasDragged.value = false;
+  }, 60);
 };
 
-const handleTouchEnd = (e) => {
-  touchEndX = e.changedTouches[0].screenX;
-  const diff = touchStartX - touchEndX;
-  if (Math.abs(diff) > 40) {
-    if (diff > 0) {
-      nextSlide();
-    } else {
-      prevSlide();
+const handleMouseLeave = () => {
+  if (isMouseDown.value) {
+    handleMouseUp();
+  }
+};
+
+const handleCardClick = (e, link) => {
+  if (hasDragged.value || link === '#' || !link) {
+    e.preventDefault();
+    if (hasDragged.value) {
+      e.stopPropagation();
     }
   }
 };
@@ -187,19 +248,21 @@ let resizeObserver = null;
 
 onMounted(() => {
   nextTick(() => {
-    updateMaxIndex();
+    updateScrollButtons();
     if (typeof ResizeObserver !== 'undefined' && carouselContainerRef.value) {
       resizeObserver = new ResizeObserver(() => {
-        updateMaxIndex();
+        updateScrollButtons();
       });
       resizeObserver.observe(carouselContainerRef.value);
     }
   });
-  window.addEventListener('resize', updateMaxIndex);
+  window.addEventListener('mouseup', handleMouseUp);
+  window.addEventListener('resize', updateScrollButtons);
 });
 
 onUnmounted(() => {
-  window.removeEventListener('resize', updateMaxIndex);
+  window.removeEventListener('mouseup', handleMouseUp);
+  window.removeEventListener('resize', updateScrollButtons);
   if (resizeObserver) {
     resizeObserver.disconnect();
   }
@@ -218,6 +281,7 @@ onUnmounted(() => {
   padding: 64px 0.75rem 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #ddd7ff 0%, #F8FAFC 100%);
+  overflow-x: clip;
 }
 
 .content-wrapper {
@@ -245,10 +309,29 @@ onUnmounted(() => {
 }
 
 .carousel-viewport {
-  width: 100%;
-  overflow: hidden;
-  padding: 14px 4px 64px 4px;
-  margin: -14px -4px;
+  width: calc(100% + 80px);
+  margin: -24px -40px 0 -40px;
+  padding: 24px 0 64px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 40px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+
+.carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-viewport.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  user-select: none;
 }
 
 .carousel-track {
@@ -256,8 +339,17 @@ onUnmounted(() => {
   flex-direction: row;
   flex-wrap: nowrap;
   gap: 2rem;
-  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
-  will-change: transform;
+  width: max-content;
+  padding: 0 40px;
+}
+
+.carousel-item {
+  flex-shrink: 0;
+  width: 280px;
+  max-width: 100%;
+  aspect-ratio: 3 / 4;
+  scroll-snap-align: start;
+  position: relative;
 }
 
 /* --- Card Link & Apple Hover Styles --- */
@@ -267,14 +359,26 @@ onUnmounted(() => {
   display: block;
   position: relative;
   border-radius: 20px;
-  width: 280px;
-  max-width: 100%;
-  aspect-ratio: 3 / 4;
-  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
   transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
   will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
+.project-card-link img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.carousel-viewport.is-dragging .project-card-link {
+  pointer-events: none;
+  cursor: grabbing;
+}
+
+/* Smooth Apple-style popup hover */
 .project-card-link:hover {
   z-index: 10;
   transform: scale(1.03);
@@ -290,7 +394,7 @@ onUnmounted(() => {
   justify-content: flex-end;
   align-items: center;
   gap: 16px;
-  margin-top: 1.5rem;
+  margin-top: 0.5rem;
 }
 
 .nav-circle-btn {
@@ -325,6 +429,18 @@ onUnmounted(() => {
 .nav-icon {
   width: 18px;
   height: 18px;
+}
+
+@media (max-width: 768px) {
+  .carousel-viewport {
+    width: calc(100% + 1.5rem);
+    margin: -24px -0.75rem 0 -0.75rem;
+    scroll-padding: 0 0.75rem;
+  }
+
+  .carousel-track {
+    padding: 0 0.75rem;
+  }
 }
 
 @media (max-width: 640px) {

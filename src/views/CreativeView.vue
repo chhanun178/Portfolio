@@ -266,7 +266,10 @@ onUnmounted(() => {
 }
 
 .tool-name {
-  font-family: 'Google Sans Flex', sans-serif;
+  font-family: 'Google Sans', sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "GRAD" 0;
   font-size: 1.2rem;
   font-weight: 700;
   color: #111827;
@@ -274,7 +277,10 @@ onUnmounted(() => {
 }
 
 .tool-desc {
-  font-family: 'Google Sans Flex', sans-serif;
+  font-family: 'Google Sans', sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "GRAD" 0;
   font-size: 1.05rem;
   line-height: 1.6;
   color: #4b5563;

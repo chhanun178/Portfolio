@@ -51,7 +51,8 @@ defineProps({
   width: 100%;
   height: 100%;
 
-  box-shadow: 0 8px 32px 4px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.28s ease;
 }
 
 .card-image-area {
@@ -114,7 +115,10 @@ defineProps({
 .tag {
   display: inline-flex;
   align-items: center;
-  font-family: 'Google Sans Flex', sans-serif;
+  font-family: 'Google Sans', sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "GRAD" 0;
   font-size: 0.9rem;
   font-weight: 500;
   color: #111827;

@@ -44,10 +44,13 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   font-family:
-    'Google Sans Flex',
+    'Google Sans',
     system-ui,
     -apple-system,
     sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "GRAD" 0;
   color: #333;
   background-color: #fff;
 }

@@ -79,7 +79,10 @@ onMounted(() => {
 }
 
 .title {
-  font-family: 'Google Sans Flex', sans-serif;
+  font-family: 'Google Sans', sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings: "GRAD" 0;
   font-size: clamp(2.8rem, 5.2vw, 4.8rem);
   font-weight: 700;
   line-height: 1.05;

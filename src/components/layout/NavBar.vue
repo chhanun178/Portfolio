@@ -36,7 +36,6 @@ const navItems = [
   { id: 'creative', label: 'Creative Work' },
   { id: 'entertainment', label: 'Entertainment' },
   { id: 'movie', label: 'Movies' },
-  { id: 'travelling', label: 'Travelling' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -270,7 +269,9 @@ onUnmounted(() => {
 }
 
 .nav-links a {
-  font-family: 'Google Sans Flex', sans-serif;
+  font-family: 'Google Sans', sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
   text-decoration: none;
   color: #555;
   font-weight: 400;
