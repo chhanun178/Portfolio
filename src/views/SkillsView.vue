@@ -15,8 +15,9 @@
           <div class="carousel-track">
             <div v-for="card in skillCards" :key="card.id" class="showcase-card">
               <!-- Card Visual Preview Area -->
-              <div class="card-visual-frame" :style="{ background: card.bgGradient }">
-                <component :is="card.visual" />
+              <div class="card-visual-frame" :style="{ background: card.bgGradient || '#ffffff' }">
+                <img v-if="card.image" :src="card.image" :alt="card.title" class="skill-card-image" />
+                <component v-else-if="card.visual" :is="card.visual" />
               </div>
 
               <!-- Card Caption Matching Apple Reference Image -->
@@ -95,11 +96,14 @@
 <script setup>
 import { ref, onMounted, markRaw } from 'vue';
 
-import WebVisual from '../components/skills/WebVisual.vue';
 import MobileVisual from '../components/skills/MobileVisual.vue';
-import DesignVisual from '../components/skills/DesignVisual.vue';
 import DatabaseVisual from '../components/skills/DatabaseVisual.vue';
 import ApiVisual from '../components/skills/ApiVisual.vue';
+
+import dashboardImg from '@/assets/skills/dashboard.png';
+import uxUiDesignImg from '@/assets/skills/ux_ui_design.png';
+
+// import dashboardImg from '@/assets/skills/dashboard.png';
 
 import javascriptLogo from '@/assets/images/javascript.PNG';
 import typescriptLogo from '@/assets/images/typescript.PNG';
@@ -118,8 +122,8 @@ const skillCards = ref([
     id: 'web',
     title: 'Full-Stack Web Applications.',
     description: 'Building web apps with Vue.js, Node.js, and TypeScript, featuring reactive state and clean architecture.',
-    bgGradient: 'linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #0f172a 100%)',
-    visual: markRaw(WebVisual),
+    bgGradient: '#ffffff',
+    image: dashboardImg,
   },
   {
     id: 'mobile',
@@ -132,8 +136,8 @@ const skillCards = ref([
     id: 'design',
     title: 'UI/UX Design & Implementation.',
     description: 'Crafting intuitive interfaces with Figma design systems, scalable tokens, and responsive layouts.',
-    bgGradient: 'linear-gradient(135deg, #2e1065 0%, #6b21a8 50%, #9333ea 100%)',
-    visual: markRaw(DesignVisual),
+    bgGradient: '#ffffff',
+    image: uxUiDesignImg,
   },
   {
     id: 'database',
@@ -369,6 +373,16 @@ onMounted(() => {
   border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
+.skill-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #ffffff;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 /* Apple-style Caption Area */
 .card-caption {
   margin-top: 14px;
@@ -487,17 +501,17 @@ onMounted(() => {
 
 /* Uniform Size Tech Pill / Card */
 .tech-pill {
-  width: 180px;
-  height: 58px;
+  width: 184px;
+  height: 66px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 14px;
+  padding: 14px;
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 14px;
+  border-radius: 16px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
   box-sizing: border-box;
   user-select: none;
@@ -543,7 +557,7 @@ onMounted(() => {
   .tech-pill {
     width: 160px;
     height: 54px;
-    padding: 6px 10px;
+    padding: 10px;
   }
 
   .tech-logo {

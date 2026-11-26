@@ -87,9 +87,9 @@ const creativeTools = ref([
     logo: new URL('@/assets/images/moment2.png', import.meta.url).href,
   },
   {
-    name: 'LumaFusion',
-    description: 'Multitrack mobile video editing, motion graphics, and audio mastering.',
-    logo: new URL('@/assets/images/lumafusion.png', import.meta.url).href,
+    name: 'Adobe Lightroom Desktop',
+    description: 'Comprehensive RAW photo cataloging, advanced masking, and high-volume batch processing.',
+    logo: new URL('@/assets/images/lightroom.png', import.meta.url).href,
   },
   {
     name: 'Procreate',
@@ -100,6 +100,11 @@ const creativeTools = ref([
     name: 'Procreate Dreams',
     description: '2D animation, motion graphics, and frame-by-frame visual storytelling.',
     logo: new URL('@/assets/images/procreateDreams.PNG', import.meta.url).href,
+  },
+  {
+    name: 'LumaFusion',
+    description: 'Multitrack mobile video editing, motion graphics, and audio mastering.',
+    logo: new URL('@/assets/images/lumafusion.png', import.meta.url).href,
   },
 ]);
 

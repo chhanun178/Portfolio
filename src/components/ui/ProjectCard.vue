@@ -2,7 +2,7 @@
   <div class="project-card">
     <div class="card-image-area">
       <img v-if="image" :src="image" :alt="title" class="project-image" />
-      <div v-else class="image-placeholder">demo unavailable</div>
+      <div v-else class="image-placeholder">{{ placeholderText || 'Developing' }}</div>
     </div>
 
     <div class="card-content">
@@ -38,6 +38,10 @@ defineProps({
     type: Array,
     default: () => [],
   },
+  placeholderText: {
+    type: String,
+    default: 'Developing',
+  },
 });
 </script>
 
@@ -67,8 +71,11 @@ defineProps({
 }
 
 .image-placeholder {
-  color: #000;
-  font-weight: 500;
+  color: #111827;
+  font-family: 'Google Sans', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
 }
 
 .project-image {

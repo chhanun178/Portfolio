@@ -202,13 +202,16 @@ const handleMouseUp = (e) => {
 }
 
 .project-card {
-  background-color: #f4f4f4;
-  border-radius: 10px;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   width: 100%;
   position: relative;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.03);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card-image-area {
@@ -373,13 +376,14 @@ const handleMouseUp = (e) => {
 }
 
 .card-content {
-  padding: 6px 8px;
+  padding: 8px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   min-height: 72px;
   justify-content: center;
+  background-color: #ffffff;
 }
 
 .details-inner {
