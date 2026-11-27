@@ -1,5 +1,5 @@
 <template>
-  <section class="viewport-section">
+  <section id="skills" class="viewport-section">
     <div class="content-wrapper">
       <h1 class="page-title">Technical Skills</h1>
       <p class="page-description">
@@ -94,16 +94,13 @@
 </template>
 
 <script setup>
-import { ref, onMounted, markRaw } from 'vue';
-
-import MobileVisual from '../components/skills/MobileVisual.vue';
-import DatabaseVisual from '../components/skills/DatabaseVisual.vue';
-import ApiVisual from '../components/skills/ApiVisual.vue';
+import { ref, onMounted } from 'vue';
 
 import dashboardImg from '@/assets/skills/dashboard.png';
+import mobileImg from '@/assets/skills/mobile.png';
 import uxUiDesignImg from '@/assets/skills/ux_ui_design.png';
-
-// import dashboardImg from '@/assets/skills/dashboard.png';
+import databaseImg from '@/assets/skills/database.png';
+import apiTestingImg from '@/assets/skills/api_testing.png';
 
 import javascriptLogo from '@/assets/images/javascript.PNG';
 import typescriptLogo from '@/assets/images/typescript.PNG';
@@ -129,8 +126,8 @@ const skillCards = ref([
     id: 'mobile',
     title: 'Full-Stack Mobile Applications.',
     description: 'Creating fluid iOS and Android apps with Flutter and Dart, with 60fps animations and offline sync.',
-    bgGradient: 'linear-gradient(135deg, #0f172a 0%, #0369a1 50%, #0284c7 100%)',
-    visual: markRaw(MobileVisual),
+    bgGradient: '#ffffff',
+    image: mobileImg,
   },
   {
     id: 'design',
@@ -143,15 +140,15 @@ const skillCards = ref([
     id: 'database',
     title: 'Database Design & Management.',
     description: 'Designing normalized schemas with PostgreSQL and MongoDB, optimized for fast indexing and integrity.',
-    bgGradient: 'linear-gradient(135deg, #064e3b 0%, #047857 50%, #0f766e 100%)',
-    visual: markRaw(DatabaseVisual),
+    bgGradient: '#ffffff',
+    image: databaseImg,
   },
   {
     id: 'api',
     title: 'API Development & Integration.',
     description: 'Engineering secure RESTful APIs with NestJS and Node.js, with JWT auth guards and webhooks.',
-    bgGradient: 'linear-gradient(135deg, #451a03 0%, #78350f 50%, #9a3412 100%)',
-    visual: markRaw(ApiVisual),
+    bgGradient: '#ffffff',
+    image: apiTestingImg,
   },
 ]);
 
