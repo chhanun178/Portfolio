@@ -116,7 +116,7 @@ const submitForm = async () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: var(--section-padding-top, 32px) 0.75rem 60px;
+  padding: var(--section-padding-top, 32px) 16px 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #efafff 0%, #FDF4FF 100%);
 }
@@ -190,5 +190,26 @@ const submitForm = async () => {
 
 .btn-green:hover {
   opacity: 0.9;
+}
+
+@media (max-width: 1024px) {
+  .viewport-section {
+    padding: var(--section-padding-top, 32px) 16px 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .viewport-section {
+    padding: var(--section-padding-top, 24px) 16px 44px;
+  }
+
+  .contact-form {
+    grid-template-columns: minmax(0, 520px);
+    width: 100%;
+  }
+
+  .form-input {
+    width: 100%;
+  }
 }
 </style>

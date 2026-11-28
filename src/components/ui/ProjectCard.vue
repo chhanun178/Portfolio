@@ -2,7 +2,7 @@
   <div class="project-card">
     <div class="card-image-area">
       <img v-if="image" :src="image" :alt="title" class="project-image" />
-      <div v-else class="image-placeholder">{{ placeholderText || 'Developing' }}</div>
+      <div v-else class="image-placeholder">{{ placeholderText || 'In Development' }}</div>
     </div>
 
     <div class="card-content">
@@ -40,7 +40,7 @@ defineProps({
   },
   placeholderText: {
     type: String,
-    default: 'Developing',
+    default: 'In Development',
   },
 });
 </script>
@@ -48,7 +48,7 @@ defineProps({
 <style scoped>
 .project-card {
   background-color: #ffffff;
-  border-radius: 20px;
+  border-radius: 15px;
   overflow: hidden;
   display: flex;
   flex-direction: column;

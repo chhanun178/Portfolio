@@ -38,7 +38,7 @@ import Games from '../components/entertainment/games.vue';
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: var(--section-padding-top, 32px) 0.75rem 60px;
+  padding: var(--section-padding-top, 32px) 16px 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #fdf1c0 0%, #FFFBEB 100%);
 }
@@ -79,10 +79,38 @@ import Games from '../components/entertainment/games.vue';
   gap: 0.5rem;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 1024px) {
+  .viewport-section {
+    padding: var(--section-padding-top, 32px) 16px 50px;
+  }
+
+  .creative-grid {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3rem 2rem;
+  }
+
+  .creative-column {
+    flex: 0 0 324px;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .viewport-section {
+    padding: var(--section-padding-top, 24px) 16px 44px;
+  }
+
   .creative-grid {
     flex-direction: column;
-    gap: 4rem;
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .creative-column {
+    flex: 0 0 auto;
+    width: 324px;
+    max-width: 100%;
   }
 }
 </style>

@@ -17,8 +17,8 @@ import ContactView from './ContactView.vue';
     <TeamProjectsView id="teamprojects" />
     <IndividualProjectsView id="individualprojects" />
     <CreativeView id="creative" />
-    <EntertainmentView id="entertainment" />
-    <MoviesView id="movie" />
+    <!-- <EntertainmentView id="entertainment" /> -->
+    <!-- <MoviesView id="movie" /> -->
     <!-- <TravellingView id="travelling" /> -->
     <ContactView id="contact" />
   </div>

@@ -1,14 +1,23 @@
 <template>
   <header>
     <nav class="navbar">
-      <div class="nav-links" :class="{ 'nav-links-mobile': isMenuOpen }">
+      <!-- Left Hamburger Button (Mobile & Tablet) -->
+      <button class="hamburger" @click="toggleMenu" aria-label="Open navigation menu">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75"
+          stroke="currentColor" class="icon">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+
+      <!-- Desktop Centered Navigation Links -->
+      <div class="nav-links">
         <a v-for="item in navItems" :key="item.id" :href="`#${item.id}`" :data-text="item.label"
           :class="{ active: activeSection === item.id }" @click="selectNav(item.id, $event)">
           <span class="nav-text">{{ item.label }}</span>
         </a>
       </div>
 
-      <!-- Top-Right Actions: Theme Switcher & Mobile Hamburger -->
+      <!-- Top-Right Action: Theme Switcher -->
       <div class="nav-actions">
         <!-- Visual Modern Capsule Theme Switch (Without Text) -->
         <button
@@ -31,19 +40,41 @@
             <span class="thumb-gradient"></span>
           </span>
         </button>
+      </div>
+    </nav>
 
-        <button class="hamburger" @click="toggleMenu" aria-label="Toggle navigation">
-          <svg v-if="!isMenuOpen" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-            stroke="currentColor" class="icon">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-          </svg>
-          <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-            stroke="currentColor" class="icon">
+    <!-- Mobile & Tablet Slide-Out Left Drawer + Blurred Backdrop -->
+    <div
+      class="drawer-backdrop"
+      :class="{ 'is-open': isMenuOpen }"
+      @click="closeMenu"
+      aria-hidden="true"
+    ></div>
+
+    <aside class="mobile-drawer" :class="{ 'is-open': isMenuOpen }" aria-label="Mobile Navigation">
+      <div class="drawer-header">
+        <span class="drawer-title">Noy Chhanun</span>
+        <button type="button" class="drawer-close-btn" @click="closeMenu" aria-label="Close navigation menu">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75"
+            stroke="currentColor" class="close-icon">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
-    </nav>
+
+      <div class="drawer-nav-list">
+        <a
+          v-for="item in navItems"
+          :key="item.id"
+          :href="`#${item.id}`"
+          class="drawer-nav-item"
+          :class="{ active: activeSection === item.id }"
+          @click="selectNav(item.id, $event)"
+        >
+          <span class="drawer-nav-label">{{ item.label }}</span>
+        </a>
+      </div>
+    </aside>
   </header>
 </template>
 
@@ -64,8 +95,8 @@ const navItems = [
   { id: 'teamprojects', label: 'Team Projects' },
   { id: 'individualprojects', label: 'Individual Projects' },
   { id: 'creative', label: 'Creative Work' },
-  { id: 'entertainment', label: 'Entertainment' },
-  { id: 'movie', label: 'Movies' },
+  // { id: 'entertainment', label: 'Entertainment' },
+  // { id: 'movie', label: 'Movies' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -73,8 +104,27 @@ const toggleMenu = () => {
   isMenuOpen.value = !isMenuOpen.value;
 };
 
+const closeMenu = () => {
+  isMenuOpen.value = false;
+};
+
 let isNavClicking = false;
 let navClickTimer = null;
+
+const scrollToSection = (id) => {
+  if (id === 'about') {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  const targetEl = document.getElementById(id);
+  if (targetEl) {
+    const navEl = document.querySelector('.navbar');
+    const navHeight = navEl ? navEl.offsetHeight : (window.innerWidth <= 1024 ? 48 : 44);
+    const targetTop =
+      targetEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - navHeight;
+    window.scrollTo({ top: Math.ceil(targetTop), behavior: 'smooth' });
+  }
+};
 
 const selectNav = (id, event) => {
   if (event) {
@@ -94,10 +144,7 @@ const selectNav = (id, event) => {
     window.location.hash = `#${id}`;
   }
 
-  const targetEl = document.getElementById(id);
-  if (targetEl) {
-    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+  scrollToSection(id);
 };
 
 let scrollHandler = null;
@@ -163,17 +210,14 @@ const handleFullscreenChange = () => {
   if (isFs !== lastIsFullscreen) {
     lastIsFullscreen = isFs;
     if (activeSection.value) {
-      const targetEl = document.getElementById(activeSection.value);
-      if (targetEl) {
-        isNavClicking = true;
-        clearTimeout(navClickTimer);
-        navClickTimer = setTimeout(() => {
-          isNavClicking = false;
-        }, 600);
-        setTimeout(() => {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 50);
-      }
+      isNavClicking = true;
+      clearTimeout(navClickTimer);
+      navClickTimer = setTimeout(() => {
+        isNavClicking = false;
+      }, 600);
+      setTimeout(() => {
+        scrollToSection(activeSection.value);
+      }, 50);
     }
   }
 };
@@ -288,9 +332,11 @@ onUnmounted(() => {
   justify-content: center;
   align-items: center;
   gap: 2rem;
-  padding: 0.7rem 1.5rem;
+  padding: 0 1.5rem;
+  height: var(--navbar-height, 44px);
   background-color: #f8f9fa;
   border-bottom: 1px solid #eee;
+  box-sizing: border-box;
 
   position: fixed;
   top: 0;
@@ -304,12 +350,25 @@ onUnmounted(() => {
   background: none;
   border: none;
   cursor: pointer;
-  color: #333;
+  color: #171717;
+  padding: 0;
+  margin: 0;
+  align-items: center;
+  justify-content: center;
 }
 
 .icon {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
+}
+
+/* Mobile & Tablet Slide-Out Drawer (Hidden on Desktop) */
+.drawer-backdrop {
+  display: none;
+}
+
+.mobile-drawer {
+  display: none;
 }
 
 .nav-links {
@@ -464,16 +523,26 @@ onUnmounted(() => {
 }
 
 /* Medium Desktop View - Adjust link gap so it never collides with top-right switcher */
-@media (max-width: 1180px) and (min-width: 901px) {
+@media (max-width: 1180px) and (min-width: 1025px) {
   .nav-links {
     gap: 1.25rem;
   }
 }
 
-@media (max-width: 900px) {
+/* Mobile & Tablet View (<= 1024px): Left Hamburger, Right Theme Switch, Slide-Out Left Drawer */
+@media (max-width: 1024px) {
   .navbar {
-    justify-content: flex-end;
-    padding: 0.7rem 1rem;
+    justify-content: space-between;
+    padding: 0 16px;
+    height: var(--navbar-height, 48px);
+  }
+
+  .hamburger {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
   }
 
   .nav-actions {
@@ -482,26 +551,119 @@ onUnmounted(() => {
     gap: 0.6rem;
   }
 
-  .hamburger {
+  .drawer-backdrop {
     display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 190;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .nav-links {
-    display: none;
-    flex-direction: column;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background-color: #f8f9fa;
-    padding: 1rem 0;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    gap: 1.5rem;
-    align-items: center;
+  .drawer-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
   }
 
-  .nav-links-mobile {
+  .mobile-drawer {
     display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 270px;
+    max-width: 80vw;
+    height: 100vh;
+    height: 100dvh;
+    background-color: #ffffff;
+    z-index: 200;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.08);
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mobile-drawer.is-open {
+    transform: translateX(0);
+  }
+
+  .drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .drawer-title {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #171717;
+    letter-spacing: -0.01em;
+  }
+
+  .drawer-close-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #171717;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+  }
+
+  .drawer-close-btn:hover {
+    background-color: #f5f5f5;
+  }
+
+  .close-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .drawer-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 12px;
+    overflow-y: auto;
+  }
+
+  .drawer-nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #171717;
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .drawer-nav-item:hover:not(.active) {
+    background-color: #f5f5f5;
+  }
+
+  .drawer-nav-item.active {
+    background-color: #0a0a0a;
+    color: #ffffff;
+    font-weight: 600;
   }
 }
 

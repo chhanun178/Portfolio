@@ -2,32 +2,13 @@
   <div class="movie-card-wrapper">
     <div class="project-card">
       <div class="card-image-area" @touchstart="handleTouchStart" @touchend="handleTouchEnd">
-        <img
-          v-if="image"
-          :src="image"
-          alt=""
-          class="ambient-reflection"
-          aria-hidden="true"
-        />
+        <img v-if="image" :src="image" alt="" class="ambient-reflection" aria-hidden="true" />
 
         <div class="side-space left-side">
-          <button
-            class="nav-btn left-btn"
-            @click.stop="prevImage"
-            aria-label="Previous image"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="2"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M15.75 19.5 8.25 12l7.5-7.5"
-              />
+          <button class="nav-btn left-btn" @click.stop="prevImage" aria-label="Previous image">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
             </svg>
           </button>
         </div>
@@ -36,23 +17,10 @@
         <div v-else class="image-placeholder">No Image</div>
 
         <div class="side-space right-side">
-          <button
-            class="nav-btn right-btn"
-            @click.stop="nextImage"
-            aria-label="Next image"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="2"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="m8.25 4.5 7.5 7.5-7.5 7.5"
-              />
+          <button class="nav-btn right-btn" @click.stop="nextImage" aria-label="Next image">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
             </svg>
           </button>
         </div>
@@ -138,7 +106,7 @@ const handleTouchEnd = (e) => {
 
 .project-card {
   background-color: #f4f4f4;
-  border-radius: 10px;
+  border-radius: 7.5px;
   overflow: hidden;
   display: flex;
   flex-direction: column;

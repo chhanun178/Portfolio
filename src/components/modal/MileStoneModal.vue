@@ -334,4 +334,10 @@ const closeModal = () => {
     scale(0);
   opacity: 0;
 }
+
+@media (max-width: 600px) {
+  .modal-content {
+    max-width: calc(100vw - 1.5rem);
+  }
+}
 </style>

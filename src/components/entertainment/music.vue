@@ -222,7 +222,7 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   background-color: #f3f4f6;
-  border-radius: 12px;
+  border-radius: 9px;
   overflow: hidden;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -332,13 +332,18 @@ onUnmounted(() => {
   right: calc(50% - 135px - 48px);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 1024px) {
+  .stack-container {
+    width: 270px;
+    max-width: 88vw;
+  }
+
   .nav-btn.left-btn {
-    left: 4px;
+    left: max(4px, calc(50% - 135px - 48px));
   }
 
   .nav-btn.right-btn {
-    right: 4px;
+    right: max(4px, calc(50% - 135px - 48px));
   }
 }
 

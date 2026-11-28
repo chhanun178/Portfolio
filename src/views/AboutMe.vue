@@ -49,7 +49,7 @@ onMounted(() => {
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  padding: calc(var(--navbar-height, 44px) + var(--hero-padding-top, 1.5rem)) 0.75rem 2rem;
+  padding: calc(var(--navbar-height, 44px) + var(--hero-padding-top, 1.5rem)) 16px 2rem;
 
   /* Sky color gradient that matches the exact blue sky in the image */
   background:
@@ -154,9 +154,9 @@ onMounted(() => {
 }
 
 /* Responsive adjustments */
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .hero-container {
-    padding: calc(var(--navbar-height, 52px) + 2rem) 0.75rem 1.5rem;
+    padding: calc(var(--navbar-height, 48px) + 2rem) 16px 1.5rem;
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
@@ -176,7 +176,7 @@ onMounted(() => {
 
 @media (max-width: 600px) {
   .hero-container {
-    padding: calc(var(--navbar-height, 52px) + 1.5rem) 0.75rem 1rem;
+    padding: calc(var(--navbar-height, 48px) + 1.5rem) 16px 1rem;
   }
 
   .title {

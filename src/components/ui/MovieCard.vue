@@ -1,77 +1,33 @@
 <template>
   <div class="movie-card-wrapper">
     <div class="project-card">
-      <div
-        class="card-image-area"
-        @touchstart="handleTouchStart"
-        @touchend="handleTouchEnd"
-        @mousedown="handleMouseDown"
-        @mouseup="handleMouseUp"
-      >
+      <div class="card-image-area" @touchstart="handleTouchStart" @touchend="handleTouchEnd"
+        @mousedown="handleMouseDown" @mouseup="handleMouseUp">
         <Transition name="fade-ambient">
-          <img
-            v-if="image"
-            :key="image"
-            :src="image"
-            alt=""
-            class="ambient-reflection"
-            aria-hidden="true"
-          />
+          <img v-if="image" :key="image" :src="image" alt="" class="ambient-reflection" aria-hidden="true" />
         </Transition>
 
         <div class="side-space left-side">
-          <button
-            class="nav-btn left-btn"
-            @click.stop="prevImage"
-            aria-label="Previous movie"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="2"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M15.75 19.5L8.25 12l7.5-7.5"
-              />
+          <button class="nav-btn left-btn" @click.stop="prevImage" aria-label="Previous movie">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
             </svg>
           </button>
         </div>
 
         <div class="image-stage">
           <Transition :name="slideDirection">
-            <img
-              v-if="image"
-              :key="image"
-              :src="image"
-              :alt="title"
-              class="project-image"
-            />
+            <img v-if="image" :key="image" :src="image" :alt="title" class="project-image" />
             <div v-else :key="'placeholder'" class="image-placeholder">No Image</div>
           </Transition>
         </div>
 
         <div class="side-space right-side">
-          <button
-            class="nav-btn right-btn"
-            @click.stop="nextImage"
-            aria-label="Next movie"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="2"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="m8.25 4.5 7.5 7.5-7.5 7.5"
-              />
+          <button class="nav-btn right-btn" @click.stop="nextImage" aria-label="Next movie">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
             </svg>
           </button>
         </div>
@@ -204,7 +160,7 @@ const handleMouseUp = (e) => {
 .project-card {
   background-color: #ffffff;
   border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 14px;
+  border-radius: 10.5px;
   overflow: hidden;
   display: flex;
   flex-direction: column;

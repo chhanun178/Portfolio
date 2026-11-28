@@ -12,7 +12,7 @@
         <div ref="carouselRef" class="carousel-viewport" @mousedown="handleMouseDown" @mousemove="handleMouseMove"
           @mouseup="handleMouseUp" @mouseleave="handleMouseLeave" @touchstart="handleTouchStart"
           @touchmove="handleTouchMove" @touchend="handleTouchEnd" @scroll="onCarouselScroll">
-          <div class="carousel-track">
+          <div ref="carouselTrackRef" class="carousel-track">
             <div v-for="card in skillCards" :key="card.id" class="showcase-card">
               <!-- Card Visual Preview Area -->
               <div class="card-visual-frame" :style="{ background: card.bgGradient || '#ffffff' }">
@@ -118,35 +118,35 @@ const skillCards = ref([
   {
     id: 'web',
     title: 'Full-Stack Web Applications.',
-    description: 'Building web apps with Vue.js, Node.js, and TypeScript, featuring reactive state and clean architecture.',
+    description: 'Developing web applications using Vue.js, Node.js, and TypeScript, connecting interactive user interfaces with organized backend logic and state management.',
     bgGradient: '#ffffff',
     image: dashboardImg,
   },
   {
     id: 'mobile',
     title: 'Full-Stack Mobile Applications.',
-    description: 'Creating fluid iOS and Android apps with Flutter and Dart, with 60fps animations and offline sync.',
+    description: 'Building cross-platform mobile applications for iOS and Android with Flutter and Dart, focusing on smooth navigation, responsive layouts, and local data storage.',
     bgGradient: '#ffffff',
     image: mobileImg,
   },
   {
     id: 'design',
     title: 'UI/UX Design & Implementation.',
-    description: 'Crafting intuitive interfaces with Figma design systems, scalable tokens, and responsive layouts.',
+    description: 'Designing user interfaces and prototypes in Figma, then translating wireframes and reusable components into responsive web and mobile layouts.',
     bgGradient: '#ffffff',
     image: uxUiDesignImg,
   },
   {
     id: 'database',
     title: 'Database Design & Management.',
-    description: 'Designing normalized schemas with PostgreSQL and MongoDB, optimized for fast indexing and integrity.',
+    description: 'Structuring and managing application data using relational and NoSQL databases like PostgreSQL and MongoDB to keep records organized and easy to query.',
     bgGradient: '#ffffff',
     image: databaseImg,
   },
   {
     id: 'api',
     title: 'API Development & Integration.',
-    description: 'Engineering secure RESTful APIs with NestJS and Node.js, with JWT auth guards and webhooks.',
+    description: 'Creating and connecting RESTful APIs with NestJS and Node.js to handle client-server communication, data validation, and user authentication.',
     bgGradient: '#ffffff',
     image: apiTestingImg,
   },
@@ -168,8 +168,51 @@ const techStack = ref([
 
 // Carousel State & Methods
 const carouselRef = ref(null);
+const carouselTrackRef = ref(null);
 const isAtStart = ref(true);
 const isAtEnd = ref(false);
+
+const getCards = () => {
+  if (!carouselTrackRef.value) return [];
+  return Array.from(carouselTrackRef.value.children);
+};
+
+const getCardOffset = (index) => {
+  const cards = getCards();
+  if (!cards.length) return 0;
+  const clamped = Math.max(0, Math.min(index, cards.length - 1));
+  return cards[clamped].offsetLeft - cards[0].offsetLeft;
+};
+
+const getCurrentCardIndex = (scrollPos) => {
+  const cards = getCards();
+  if (!cards.length) return 0;
+  const baseOffset = cards[0].offsetLeft;
+  let closestIndex = 0;
+  let minDiff = Infinity;
+  cards.forEach((card, idx) => {
+    const offset = card.offsetLeft - baseOffset;
+    const diff = Math.abs(scrollPos - offset);
+    if (diff < minDiff) {
+      minDiff = diff;
+      closestIndex = idx;
+    }
+  });
+  return closestIndex;
+};
+
+const scrollToCard = (index) => {
+  const container = carouselRef.value;
+  const cards = getCards();
+  if (!container || !cards.length) return;
+  const targetIndex = Math.max(0, Math.min(index, cards.length - 1));
+  const targetLeft = getCardOffset(targetIndex);
+  container.style.scrollBehavior = 'smooth';
+  container.scrollTo({
+    left: targetLeft,
+    behavior: 'smooth',
+  });
+};
 
 const updateScrollState = () => {
   if (!carouselRef.value) return;
@@ -184,28 +227,32 @@ const onCarouselScroll = () => {
 
 const scrollPrev = () => {
   if (!carouselRef.value) return;
-  const cardWidth = 460;
-  carouselRef.value.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+  const currentIndex = getCurrentCardIndex(carouselRef.value.scrollLeft);
+  scrollToCard(currentIndex - 1);
 };
 
 const scrollNext = () => {
   if (!carouselRef.value) return;
-  const cardWidth = 460;
-  carouselRef.value.scrollBy({ left: cardWidth, behavior: 'smooth' });
+  const currentIndex = getCurrentCardIndex(carouselRef.value.scrollLeft);
+  scrollToCard(currentIndex + 1);
 };
 
-// Drag / Swipe to Scroll Handlers
+// Drag / Swipe to Scroll Handlers (One scroll = One card only)
 let isDown = false;
 let startX = 0;
+let lastWalk = 0;
 let scrollStartLeft = 0;
+let dragStartIndex = 0;
 let hasDragged = false;
 
 const handleMouseDown = (e) => {
   if (!carouselRef.value) return;
   isDown = true;
   hasDragged = false;
+  lastWalk = 0;
   startX = e.pageX - carouselRef.value.offsetLeft;
   scrollStartLeft = carouselRef.value.scrollLeft;
+  dragStartIndex = getCurrentCardIndex(scrollStartLeft);
   carouselRef.value.style.scrollBehavior = 'auto';
 };
 
@@ -213,37 +260,54 @@ const handleMouseMove = (e) => {
   if (!isDown || !carouselRef.value) return;
   e.preventDefault();
   const x = e.pageX - carouselRef.value.offsetLeft;
-  const walk = (x - startX) * 1.4;
+  const walk = x - startX;
+  lastWalk = walk;
   if (Math.abs(walk) > 5) {
     hasDragged = true;
   }
-  carouselRef.value.scrollLeft = scrollStartLeft - walk;
+  const minScroll = getCardOffset(dragStartIndex - 1);
+  const maxScroll = getCardOffset(dragStartIndex + 1);
+  const nextScroll = Math.max(minScroll, Math.min(maxScroll, scrollStartLeft - walk));
+  carouselRef.value.scrollLeft = nextScroll;
+};
+
+const finishMouseDrag = () => {
+  if (!isDown || !carouselRef.value) return;
+  isDown = false;
+  if (lastWalk < -35) {
+    scrollToCard(dragStartIndex + 1);
+  } else if (lastWalk > 35) {
+    scrollToCard(dragStartIndex - 1);
+  } else {
+    scrollToCard(dragStartIndex);
+  }
+  updateScrollState();
 };
 
 const handleMouseUp = () => {
-  if (!isDown || !carouselRef.value) return;
-  isDown = false;
-  carouselRef.value.style.scrollBehavior = 'smooth';
-  updateScrollState();
+  finishMouseDrag();
 };
 
 const handleMouseLeave = () => {
-  if (!isDown || !carouselRef.value) return;
-  isDown = false;
-  carouselRef.value.style.scrollBehavior = 'smooth';
-  updateScrollState();
+  finishMouseDrag();
 };
 
-// Touch Handlers for Mobile Devices
+// Touch Handlers for Mobile Devices (One swipe = One card only)
 let touchStartX = 0;
 let touchStartY = 0;
 let touchScrollLeft = 0;
+let touchStartIndex = 0;
+let lastTouchDiffX = 0;
+let isHorizontalTouch = false;
 
 const handleTouchStart = (e) => {
   if (!carouselRef.value) return;
   touchStartX = e.touches[0].clientX;
   touchStartY = e.touches[0].clientY;
   touchScrollLeft = carouselRef.value.scrollLeft;
+  touchStartIndex = getCurrentCardIndex(touchScrollLeft);
+  lastTouchDiffX = 0;
+  isHorizontalTouch = false;
   carouselRef.value.style.scrollBehavior = 'auto';
 };
 
@@ -254,15 +318,37 @@ const handleTouchMove = (e) => {
   const diffX = touchStartX - touchCurrentX;
   const diffY = touchStartY - touchCurrentY;
 
-  // Prioritize horizontal scrolling
-  if (Math.abs(diffX) > Math.abs(diffY)) {
-    carouselRef.value.scrollLeft = touchScrollLeft + diffX;
+  if (!isHorizontalTouch && Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 6) {
+    isHorizontalTouch = true;
+  }
+
+  if (isHorizontalTouch) {
+    if (e.cancelable) {
+      e.preventDefault();
+    }
+    lastTouchDiffX = diffX;
+    const minScroll = getCardOffset(touchStartIndex - 1);
+    const maxScroll = getCardOffset(touchStartIndex + 1);
+    const nextScroll = Math.max(minScroll, Math.min(maxScroll, touchScrollLeft + diffX));
+    carouselRef.value.scrollLeft = nextScroll;
   }
 };
 
 const handleTouchEnd = () => {
   if (!carouselRef.value) return;
-  carouselRef.value.style.scrollBehavior = 'smooth';
+  if (isHorizontalTouch) {
+    if (lastTouchDiffX > 35) {
+      scrollToCard(touchStartIndex + 1);
+    } else if (lastTouchDiffX < -35) {
+      scrollToCard(touchStartIndex - 1);
+    } else {
+      scrollToCard(touchStartIndex);
+    }
+  } else {
+    carouselRef.value.style.scrollBehavior = 'smooth';
+  }
+  isHorizontalTouch = false;
+  lastTouchDiffX = 0;
   updateScrollState();
 };
 
@@ -280,7 +366,7 @@ onMounted(() => {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: var(--section-padding-top, 32px) 0.75rem 60px;
+  padding: var(--section-padding-top, 32px) 16px 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #e4cbff 0%, #FAF5FF 100%);
   overflow-x: clip;
@@ -326,7 +412,7 @@ onMounted(() => {
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
-  scroll-snap-type: x proximity;
+  scroll-snap-type: x mandatory;
   scroll-padding: 0 20px;
   cursor: grab;
   scrollbar-width: none;
@@ -355,6 +441,7 @@ onMounted(() => {
   max-width: 85vw;
   flex-shrink: 0;
   scroll-snap-align: start;
+  scroll-snap-stop: always;
   display: flex;
   flex-direction: column;
 }
@@ -363,7 +450,7 @@ onMounted(() => {
 .card-visual-frame {
   width: 100%;
   aspect-ratio: 3 / 2;
-  border-radius: 22px;
+  border-radius: 16.5px;
   overflow: hidden;
   position: relative;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
@@ -508,7 +595,7 @@ onMounted(() => {
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 16px;
+  border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
   box-sizing: border-box;
   user-select: none;
@@ -546,24 +633,29 @@ onMounted(() => {
   line-height: 1.2;
 }
 
+@media (max-width: 1024px) {
+  .viewport-section {
+    padding: var(--section-padding-top, 32px) 16px 50px;
+  }
+
+  .carousel-viewport {
+    width: calc(100% + 32px);
+    margin: 0 -16px;
+    padding: 10px 16px 2px 16px;
+    scroll-padding: 0 16px;
+  }
+}
+
 @media (max-width: 768px) {
-  .showcase-card {
-    width: 320px;
+  .viewport-section {
+    padding: var(--section-padding-top, 24px) 16px 44px;
   }
 
-  .tech-pill {
-    width: 160px;
-    height: 54px;
-    padding: 10px;
-  }
-
-  .tech-logo {
-    width: 32px;
-    height: 32px;
-  }
-
-  .tech-name {
-    font-size: 0.85rem;
+  .carousel-viewport {
+    width: calc(100% + 32px);
+    margin: 0 -16px;
+    padding: 10px 16px 2px 16px;
+    scroll-padding: 0 16px;
   }
 }
 </style>

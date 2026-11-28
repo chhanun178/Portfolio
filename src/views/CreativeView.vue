@@ -17,9 +17,18 @@
         </div>
 
         <div class="creative-column">
-          <div class="media-box">
+          <a
+            href="https://youtu.be/13k95eMOuak?si=hyOwNX_zslKrgd8b"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="media-box video-link-box"
+            aria-label="See Video"
+          >
             <img :src="videographyImages[currentVideoIndex]" class="images" alt="Videography Showcase" />
-          </div>
+            <div class="video-hover-overlay">
+              <span class="see-video-text">See Video</span>
+            </div>
+          </a>
         </div>
       </div>
 
@@ -238,7 +247,7 @@ onUnmounted(() => {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: var(--section-padding-top, 32px) 0.75rem 60px;
+  padding: var(--section-padding-top, 32px) 16px 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #fdcde8 0%, #FAF5FF 100%);
 }
@@ -283,7 +292,7 @@ onUnmounted(() => {
   width: 100%;
   aspect-ratio: 3 / 2;
   background-color: #f3f4f6;
-  border-radius: 10px;
+  border-radius: 7.5px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -296,6 +305,46 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.video-link-box {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.video-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.video-link-box:hover .video-hover-overlay,
+.video-link-box:focus-visible .video-hover-overlay {
+  opacity: 1;
+}
+
+.see-video-text {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(40, 40, 44, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 0.6rem 1.35rem;
+  border-radius: 9999px;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
 .slide-enter-active,
@@ -367,12 +416,19 @@ onUnmounted(() => {
 }
 
 @media (max-width: 992px) {
+  .viewport-section {
+    padding: var(--section-padding-top, 32px) 16px 50px;
+  }
+
   .creative-grid {
     flex-direction: column;
-    gap: 4rem;
+    align-items: center;
+    gap: 2.5rem;
   }
 
   .creative-column {
+    width: 518px;
+    max-width: 100%;
     align-items: center;
     text-align: center;
   }
@@ -381,13 +437,19 @@ onUnmounted(() => {
 @media (max-width: 860px) {
   .tools-grid {
     grid-template-columns: repeat(2, 1fr);
+    margin-top: 3.5rem;
   }
 }
 
 @media (max-width: 480px) {
+  .viewport-section {
+    padding: var(--section-padding-top, 24px) 16px 44px;
+  }
+
   .tools-grid {
     grid-template-columns: 1fr;
     row-gap: 2rem;
+    margin-top: 2.75rem;
   }
 }
 </style>

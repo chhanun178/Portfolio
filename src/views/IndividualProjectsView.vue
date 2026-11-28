@@ -14,6 +14,9 @@
         @mousedown="handleMouseDown"
         @mousemove="handleMouseMove"
         @mouseleave="handleMouseLeave"
+        @touchstart="handleTouchStart"
+        @touchmove="handleTouchMove"
+        @touchend="handleTouchEnd"
         @scroll.passive="updateScrollButtons"
       >
         <div ref="carouselTrackRef" class="carousel-track">
@@ -161,6 +164,7 @@ const teamProjects = ref([
 ]);
 
 const carouselContainerRef = ref(null);
+const carouselTrackRef = ref(null);
 const canScrollLeft = ref(false);
 const canScrollRight = ref(true);
 
@@ -168,13 +172,49 @@ const isMouseDown = ref(false);
 const isDragging = ref(false);
 const hasDragged = ref(false);
 let startX = 0;
+let lastWalk = 0;
 let startScrollLeft = 0;
+let dragStartIndex = 0;
 
-const CARD_WIDTH = 280;
-const CARD_GAP = 32; // 2rem gap
+const getCards = () => {
+  if (!carouselTrackRef.value) return [];
+  return Array.from(carouselTrackRef.value.children);
+};
 
-const getScrollStep = () => {
-  return CARD_WIDTH + CARD_GAP;
+const getCardOffset = (index) => {
+  const cards = getCards();
+  if (!cards.length) return 0;
+  const clamped = Math.max(0, Math.min(index, cards.length - 1));
+  return cards[clamped].offsetLeft - cards[0].offsetLeft;
+};
+
+const getCurrentCardIndex = (scrollPos) => {
+  const cards = getCards();
+  if (!cards.length) return 0;
+  const baseOffset = cards[0].offsetLeft;
+  let closestIndex = 0;
+  let minDiff = Infinity;
+  cards.forEach((card, idx) => {
+    const offset = card.offsetLeft - baseOffset;
+    const diff = Math.abs(scrollPos - offset);
+    if (diff < minDiff) {
+      minDiff = diff;
+      closestIndex = idx;
+    }
+  });
+  return closestIndex;
+};
+
+const scrollToCard = (index) => {
+  const container = carouselContainerRef.value;
+  const cards = getCards();
+  if (!container || !cards.length) return;
+  const targetIndex = Math.max(0, Math.min(index, cards.length - 1));
+  const targetLeft = getCardOffset(targetIndex);
+  container.scrollTo({
+    left: targetLeft,
+    behavior: 'smooth',
+  });
 };
 
 const updateScrollButtons = () => {
@@ -187,44 +227,58 @@ const updateScrollButtons = () => {
 
 const nextSlide = () => {
   if (!carouselContainerRef.value) return;
-  carouselContainerRef.value.scrollBy({
-    left: getScrollStep(),
-    behavior: 'smooth',
-  });
+  const currentIndex = getCurrentCardIndex(carouselContainerRef.value.scrollLeft);
+  scrollToCard(currentIndex + 1);
 };
 
 const prevSlide = () => {
   if (!carouselContainerRef.value) return;
-  carouselContainerRef.value.scrollBy({
-    left: -getScrollStep(),
-    behavior: 'smooth',
-  });
+  const currentIndex = getCurrentCardIndex(carouselContainerRef.value.scrollLeft);
+  scrollToCard(currentIndex - 1);
 };
 
 const handleMouseDown = (e) => {
   if (e.button !== 0 || !carouselContainerRef.value) return;
   isMouseDown.value = true;
   hasDragged.value = false;
+  lastWalk = 0;
   startX = e.pageX - carouselContainerRef.value.offsetLeft;
   startScrollLeft = carouselContainerRef.value.scrollLeft;
+  dragStartIndex = getCurrentCardIndex(startScrollLeft);
 };
 
 const handleMouseMove = (e) => {
   if (!isMouseDown.value || !carouselContainerRef.value) return;
   const x = e.pageX - carouselContainerRef.value.offsetLeft;
   const walk = x - startX;
+  lastWalk = walk;
   if (Math.abs(walk) > 5) {
     isDragging.value = true;
     hasDragged.value = true;
-    carouselContainerRef.value.scrollLeft = startScrollLeft - walk;
+    const minScroll = getCardOffset(dragStartIndex - 1);
+    const maxScroll = getCardOffset(dragStartIndex + 1);
+    const nextScroll = Math.max(minScroll, Math.min(maxScroll, startScrollLeft - walk));
+    carouselContainerRef.value.scrollLeft = nextScroll;
   }
 };
 
 const handleMouseUp = () => {
   if (!isMouseDown.value) return;
   isMouseDown.value = false;
+  const wasDragging = isDragging.value;
+  const walk = lastWalk;
+  isDragging.value = false;
+  lastWalk = 0;
+  if (wasDragging) {
+    if (walk < -35) {
+      scrollToCard(dragStartIndex + 1);
+    } else if (walk > 35) {
+      scrollToCard(dragStartIndex - 1);
+    } else {
+      scrollToCard(dragStartIndex);
+    }
+  }
   setTimeout(() => {
-    isDragging.value = false;
     hasDragged.value = false;
   }, 60);
 };
@@ -233,6 +287,67 @@ const handleMouseLeave = () => {
   if (isMouseDown.value) {
     handleMouseUp();
   }
+};
+
+// Touch Handlers (One swipe = One card only)
+let touchStartX = 0;
+let touchStartY = 0;
+let touchScrollLeft = 0;
+let touchStartIndex = 0;
+let lastTouchDiffX = 0;
+let isHorizontalTouch = false;
+
+const handleTouchStart = (e) => {
+  if (!carouselContainerRef.value) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+  touchScrollLeft = carouselContainerRef.value.scrollLeft;
+  touchStartIndex = getCurrentCardIndex(touchScrollLeft);
+  lastTouchDiffX = 0;
+  isHorizontalTouch = false;
+};
+
+const handleTouchMove = (e) => {
+  if (!carouselContainerRef.value) return;
+  const touchCurrentX = e.touches[0].clientX;
+  const touchCurrentY = e.touches[0].clientY;
+  const diffX = touchStartX - touchCurrentX;
+  const diffY = touchStartY - touchCurrentY;
+
+  if (!isHorizontalTouch && Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 6) {
+    isHorizontalTouch = true;
+    isDragging.value = true;
+  }
+
+  if (isHorizontalTouch) {
+    if (e.cancelable) {
+      e.preventDefault();
+    }
+    lastTouchDiffX = diffX;
+    const minScroll = getCardOffset(touchStartIndex - 1);
+    const maxScroll = getCardOffset(touchStartIndex + 1);
+    const nextScroll = Math.max(minScroll, Math.min(maxScroll, touchScrollLeft + diffX));
+    carouselContainerRef.value.scrollLeft = nextScroll;
+  }
+};
+
+const handleTouchEnd = () => {
+  if (!carouselContainerRef.value) return;
+  const wasHorizontal = isHorizontalTouch;
+  const diffX = lastTouchDiffX;
+  isDragging.value = false;
+  isHorizontalTouch = false;
+  lastTouchDiffX = 0;
+  if (wasHorizontal) {
+    if (diffX > 35) {
+      scrollToCard(touchStartIndex + 1);
+    } else if (diffX < -35) {
+      scrollToCard(touchStartIndex - 1);
+    } else {
+      scrollToCard(touchStartIndex);
+    }
+  }
+  updateScrollButtons();
 };
 
 const handleCardClick = (e, link) => {
@@ -278,7 +393,7 @@ onUnmounted(() => {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: var(--section-padding-top, 32px) 0.75rem 60px;
+  padding: var(--section-padding-top, 32px) 16px 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #ddd7ff 0%, #F8FAFC 100%);
   overflow-x: clip;
@@ -315,7 +430,7 @@ onUnmounted(() => {
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
-  scroll-snap-type: x proximity;
+  scroll-snap-type: x mandatory;
   scroll-padding: 0 40px;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -349,6 +464,7 @@ onUnmounted(() => {
   max-width: 100%;
   aspect-ratio: 3 / 4;
   scroll-snap-align: start;
+  scroll-snap-stop: always;
   position: relative;
 }
 
@@ -358,7 +474,7 @@ onUnmounted(() => {
   color: inherit;
   display: block;
   position: relative;
-  border-radius: 20px;
+  border-radius: 15px;
   width: 100%;
   height: 100%;
   transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
@@ -393,28 +509,30 @@ onUnmounted(() => {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   margin-top: 0;
 }
 
 .nav-circle-btn {
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: none;
-  background-color: #e5e7eb;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
   color: #1f2937;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
   user-select: none;
 }
 
 .nav-circle-btn:hover:not(:disabled) {
-  background-color: #d1d5db;
-  transform: scale(1.05);
+  background: #ffffff;
+  transform: scale(1.08);
 }
 
 .nav-circle-btn:active:not(:disabled) {
@@ -427,19 +545,39 @@ onUnmounted(() => {
 }
 
 .nav-icon {
-  width: 18px;
-  height: 18px;
+  width: 15px;
+  height: 15px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
+  .viewport-section {
+    padding: var(--section-padding-top, 32px) 16px 50px;
+  }
+
   .carousel-viewport {
-    width: calc(100% + 1.5rem);
-    margin: -24px -0.75rem -16px -0.75rem;
-    scroll-padding: 0 0.75rem;
+    width: calc(100% + 32px);
+    margin: -24px -16px -16px -16px;
+    scroll-padding: 0 16px;
   }
 
   .carousel-track {
-    padding: 0 0.75rem;
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .viewport-section {
+    padding: var(--section-padding-top, 24px) 16px 44px;
+  }
+
+  .carousel-viewport {
+    width: calc(100% + 32px);
+    margin: -24px -16px -16px -16px;
+    scroll-padding: 0 16px;
+  }
+
+  .carousel-track {
+    padding: 0 16px;
   }
 }
 

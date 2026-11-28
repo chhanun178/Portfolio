@@ -54,6 +54,16 @@ onUnmounted(() => {
 </template>
 
 <style>
+/* Smooth fade transition between light gray background and gradient colours */
+.hero-container,
+.viewport-section,
+.main-content section {
+  box-shadow: inset 0 0 0 5000px rgba(245, 245, 247, 0);
+  transition:
+    box-shadow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* Global theme-gray override for all section backgrounds */
 html.theme-gray .hero-container,
 html.theme-gray .viewport-section,
@@ -62,9 +72,7 @@ body.theme-gray .viewport-section,
 .main-content.theme-gray .hero-container,
 .main-content.theme-gray .viewport-section,
 .theme-gray section {
-  background: #f5f5f7 !important;
-  background-image: none !important;
-  background-color: #f5f5f7 !important;
+  box-shadow: inset 0 0 0 5000px rgba(245, 245, 247, 1) !important;
 }
 </style>
 
