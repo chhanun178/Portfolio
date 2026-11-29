@@ -8,6 +8,9 @@ import EntertainmentView from './EntertainmentView.vue';
 import MoviesView from './MoviesView.vue';
 import TravellingView from './TravellingView.vue';
 import ContactView from './ContactView.vue';
+import { useScrollReveal } from '@/composables/useScrollReveal';
+
+useScrollReveal();
 </script>
 
 <template>

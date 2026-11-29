@@ -17,13 +17,8 @@
         </div>
 
         <div class="creative-column">
-          <a
-            href="https://youtu.be/13k95eMOuak?si=hyOwNX_zslKrgd8b"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="media-box video-link-box"
-            aria-label="See Video"
-          >
+          <a href="https://youtu.be/13k95eMOuak?si=hyOwNX_zslKrgd8b" target="_blank" rel="noopener noreferrer"
+            class="media-box video-link-box" aria-label="See Video">
             <img :src="videographyImages[currentVideoIndex]" class="images" alt="Videography Showcase" />
             <div class="video-hover-overlay">
               <span class="see-video-text">See Video</span>
@@ -97,7 +92,7 @@ const creativeTools = ref([
   },
   {
     name: 'Adobe Lightroom Desktop',
-    description: 'Comprehensive RAW photo cataloging, advanced masking, and high-volume batch processing.',
+    description: 'Comprehensive RAW photo cataloging, advanced masking.',
     logo: new URL('@/assets/images/lightroom.png', import.meta.url).href,
   },
   {
