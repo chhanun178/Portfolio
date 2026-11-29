@@ -43,21 +43,21 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 
 const photographyImages = ref([
-  new URL('@/assets/photography/sunrise.png', import.meta.url).href,
-  new URL('@/assets/photography/water.png', import.meta.url).href,
-  new URL('@/assets/photography/small-flower.png', import.meta.url).href,
-  new URL('@/assets/photography/stars.png', import.meta.url).href,
-  new URL('@/assets/photography/royal-palace.png', import.meta.url).href,
-  new URL('@/assets/photography/dack.png', import.meta.url).href,
-  new URL('@/assets/photography/nature.png', import.meta.url).href,
-  new URL('@/assets/photography/sunset.png', import.meta.url).href,
-  new URL('@/assets/photography/speaker.png', import.meta.url).href,
-  new URL('@/assets/photography/flower.png', import.meta.url).href,
-  new URL('@/assets/photography/small-water.png', import.meta.url).href,
-  new URL('@/assets/photography/big-water.png', import.meta.url).href,
-  new URL('@/assets/photography/buffalo.png', import.meta.url).href,
-  new URL('@/assets/photography/boat.png', import.meta.url).href,
-  new URL('@/assets/photography/animal.png', import.meta.url).href,
+  new URL('../assets/photography/sunrise.png', import.meta.url).href,
+  new URL('../assets/photography/water.png', import.meta.url).href,
+  new URL('../assets/photography/small-flower.png', import.meta.url).href,
+  new URL('../assets/photography/stars.png', import.meta.url).href,
+  new URL('../assets/photography/royal-palace.png', import.meta.url).href,
+  new URL('../assets/photography/dack.png', import.meta.url).href,
+  new URL('../assets/photography/nature.png', import.meta.url).href,
+  new URL('../assets/photography/sunset.png', import.meta.url).href,
+  new URL('../assets/photography/speaker.png', import.meta.url).href,
+  new URL('../assets/photography/flower.png', import.meta.url).href,
+  new URL('../assets/photography/small-water.png', import.meta.url).href,
+  new URL('../assets/photography/big-water.png', import.meta.url).href,
+  new URL('../assets/photography/buffalo.png', import.meta.url).href,
+  new URL('../assets/photography/boat.png', import.meta.url).href,
+  new URL('../assets/photography/animal.png', import.meta.url).href,
 ]);
 
 const videographyImages = ref([
