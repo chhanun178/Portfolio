@@ -95,7 +95,7 @@ const teamProjects = ref([
       'An automated food subscription website dedicated to delivering healthy, personalized meals every single day.',
     tags: ['HTML', 'CSS', 'JavaScript'],
     githubLink: 'https://github.com/chhanun178/Omnifood-Project',
-    image: new URL('@/assets/images/omnifood-project.png', import.meta.url)
+    image: new URL('../assets/images/omnifood-project.png', import.meta.url)
       .href,
   },
   {
@@ -105,7 +105,7 @@ const teamProjects = ref([
       'A classic logic-based browser game challenging players to deduce a secret mystery number with real-time score tracking.',
     tags: ['JavaScript', 'HTML', 'CSS'],
     githubLink: 'https://github.com/chhanun178/Guess-My-Number-Game',
-    image: new URL('@/assets/images/guess-my-number.jpg', import.meta.url).href,
+    image: new URL('../assets/images/guess-my-number.jpg', import.meta.url).href,
   },
   {
     id: 6,
@@ -114,7 +114,7 @@ const teamProjects = ref([
       'A dynamic two-player dice rolling game featuring interactive score tracking, turn switching, and responsive controls.',
     tags: ['JavaScript', 'HTML', 'CSS'],
     githubLink: 'https://github.com/chhanun178/Dice-Rolling-Game',
-    image: new URL('@/assets/images/dice-rolling.png', import.meta.url).href,
+    image: new URL('../assets/images/dice-rolling.PNG', import.meta.url).href,
   },
   {
     id: 2,
@@ -123,7 +123,7 @@ const teamProjects = ref([
       'A web application designed for students and educators to organize, store, and share learning resources online.',
     tags: ['Vue.js', 'JavaScript', 'CSS', 'HTML'],
     githubLink: 'https://github.com/chhanun178/Learning-Resource-App',
-    image: new URL('@/assets/images/learning-resource-app.png', import.meta.url)
+    image: new URL('../assets/images/learning-resource-app.png', import.meta.url)
       .href,
   },
   {
@@ -133,7 +133,7 @@ const teamProjects = ref([
       'A web application built to connect expert tutors with students seeking personalized one-on-one learning sessions.',
     tags: ['Vue.js', 'JavaScript', 'Vuex', 'Vue Router', 'Firebase'],
     githubLink: 'https://github.com/chhanun178/coach-finder',
-    image: new URL('@/assets/images/coach-finder.png', import.meta.url).href,
+    image: new URL('../assets/images/coach-finder.PNG', import.meta.url).href,
   },
   {
     id: 4,
@@ -142,7 +142,7 @@ const teamProjects = ref([
       'An interactive browser game where players engage in turn-based combat against a formidable virtual monster.',
     tags: ['JavaScript', 'HTML', 'CSS'],
     githubLink: 'https://github.com/chhanun178/Monster-Slayer-Game',
-    image: new URL('@/assets/images/monster-slayer.png', import.meta.url).href,
+    image: new URL('../assets/images/monster-slayer.PNG', import.meta.url).href,
   },
   {
     id: 7,
@@ -151,7 +151,7 @@ const teamProjects = ref([
       'An e-commerce storefront prototype designed for browsing and exploring official Apple devices with a sleek interface.',
     tags: ['Vue.js', 'Firebase', 'HTML', 'CSS'],
     githubLink: '#', // <-- Add your link here
-    image: new URL('@/assets/images/apple-store.png', import.meta.url).href,
+    image: new URL('../assets/images/apple-store.png', import.meta.url).href,
   },
   {
     id: 8,

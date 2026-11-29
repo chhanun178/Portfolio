@@ -50,9 +50,9 @@ import haydayImg from '@/assets/entertainment/games/hayday.PNG';
 import subwaySurfersImg from '@/assets/entertainment/games/subway-surfers.PNG';
 import candyCrushImg from '@/assets/entertainment/games/candy-crush.PNG';
 
-import haydayLogo from '@/assets/images/hayday.png';
-import subwaySurfersLogo from '@/assets/images/subway-surfers.png';
-import candyCrushLogo from '@/assets/images/candy-crush.png';
+import haydayLogo from '@/assets/images/hayday.PNG';
+import subwaySurfersLogo from '@/assets/images/subway-surfers.PNG';
+import candyCrushLogo from '@/assets/images/candy-crush.PNG';
 
 const showArrows = ref(false);
 const slideDirection = ref('slide-left');

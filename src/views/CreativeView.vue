@@ -43,72 +43,72 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 
 const photographyImages = ref([
-  new URL('../assets/photography/sunrise.png', import.meta.url).href,
-  new URL('../assets/photography/water.png', import.meta.url).href,
-  new URL('../assets/photography/small-flower.png', import.meta.url).href,
-  new URL('../assets/photography/stars.png', import.meta.url).href,
-  new URL('../assets/photography/royal-palace.png', import.meta.url).href,
-  new URL('../assets/photography/dack.png', import.meta.url).href,
-  new URL('../assets/photography/nature.png', import.meta.url).href,
-  new URL('../assets/photography/sunset.png', import.meta.url).href,
-  new URL('../assets/photography/speaker.png', import.meta.url).href,
-  new URL('../assets/photography/flower.png', import.meta.url).href,
-  new URL('../assets/photography/small-water.png', import.meta.url).href,
-  new URL('../assets/photography/big-water.png', import.meta.url).href,
-  new URL('../assets/photography/buffalo.png', import.meta.url).href,
-  new URL('../assets/photography/boat.png', import.meta.url).href,
-  new URL('../assets/photography/animal.png', import.meta.url).href,
+  new URL('../assets/photography/sunrise.PNG', import.meta.url).href,
+  new URL('../assets/photography/water.PNG', import.meta.url).href,
+  new URL('../assets/photography/small-flower.PNG', import.meta.url).href,
+  new URL('../assets/photography/stars.PNG', import.meta.url).href,
+  new URL('../assets/photography/royal-palace.PNG', import.meta.url).href,
+  new URL('../assets/photography/dack.PNG', import.meta.url).href,
+  new URL('../assets/photography/nature.PNG', import.meta.url).href,
+  new URL('../assets/photography/sunset.PNG', import.meta.url).href,
+  new URL('../assets/photography/speaker.PNG', import.meta.url).href,
+  new URL('../assets/photography/flower.PNG', import.meta.url).href,
+  new URL('../assets/photography/small-water.PNG', import.meta.url).href,
+  new URL('../assets/photography/big-water.PNG', import.meta.url).href,
+  new URL('../assets/photography/buffalo.PNG', import.meta.url).href,
+  new URL('../assets/photography/boat.PNG', import.meta.url).href,
+  new URL('../assets/photography/animal.PNG', import.meta.url).href,
 ]);
 
 const videographyImages = ref([
-  new URL('@/assets/videography/editing1.png', import.meta.url).href,
+  new URL('../assets/videography/editing1.PNG', import.meta.url).href,
 ]);
 
 const creativeTools = ref([
   {
     name: 'Photomator',
     description: 'Advanced photo editing, machine-learning enhancements, and color grading.',
-    logo: new URL('@/assets/images/photomator.png', import.meta.url).href,
+    logo: new URL('../assets/images/photomator.PNG', import.meta.url).href,
   },
   {
     name: 'Pixelmator',
     description: 'Layer-based image editing, graphic design, and precise vector illustration.',
-    logo: new URL('@/assets/images/pixelmator.png', import.meta.url).href,
+    logo: new URL('../assets/images/pixelmator.PNG', import.meta.url).href,
   },
   {
     name: 'Adobe Lightroom for iPad',
     description: 'Professional RAW processing, tone curve management, and color calibration.',
-    logo: new URL('@/assets/images/lightroom.png', import.meta.url).href,
+    logo: new URL('../assets/images/lightroom.PNG', import.meta.url).href,
   },
   {
     name: 'Moment Camera',
     description: 'Manual camera controls, custom profiles, and computational photography.',
-    logo: new URL('@/assets/images/moment1.png', import.meta.url).href,
+    logo: new URL('../assets/images/moment1.PNG', import.meta.url).href,
   },
   {
     name: 'Moment Camera Pro 2',
     description: 'Pro cinematic video capture, bitrate control, and audio monitoring.',
-    logo: new URL('@/assets/images/moment2.png', import.meta.url).href,
+    logo: new URL('../assets/images/moment2.PNG', import.meta.url).href,
   },
   {
     name: 'Adobe Lightroom Desktop',
     description: 'Comprehensive RAW photo cataloging, advanced masking.',
-    logo: new URL('@/assets/images/lightroom.png', import.meta.url).href,
+    logo: new URL('../assets/images/lightroom.PNG', import.meta.url).href,
   },
   {
     name: 'Procreate',
     description: 'Digital illustration, concept sketching, and expressive digital painting.',
-    logo: new URL('@/assets/images/procreate.PNG', import.meta.url).href,
+    logo: new URL('../assets/images/procreate.PNG', import.meta.url).href,
   },
   {
     name: 'Procreate Dreams',
     description: '2D animation, motion graphics, and frame-by-frame visual storytelling.',
-    logo: new URL('@/assets/images/procreateDreams.PNG', import.meta.url).href,
+    logo: new URL('../assets/images/procreateDreams.PNG', import.meta.url).href,
   },
   {
     name: 'LumaFusion',
     description: 'Multitrack mobile video editing, motion graphics, and audio mastering.',
-    logo: new URL('@/assets/images/lumafusion.png', import.meta.url).href,
+    logo: new URL('../assets/images/lumafusion.PNG', import.meta.url).href,
   },
 ]);
 

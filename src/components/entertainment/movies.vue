@@ -51,8 +51,8 @@ import wondlaImg from '@/assets/entertainment/movies/wondla.PNG';
 import primeTargetImg from '@/assets/entertainment/movies/prime-target.PNG';
 import monarchImg from '@/assets/entertainment/movies/monarch.PNG';
 
-import primeCineplexLogo from '@/assets/images/prime-cineplex.png';
-import appleTvLogo from '@/assets/images/apple-tv.png';
+import primeCineplexLogo from '@/assets/images/prime-cineplex.PNG';
+import appleTvLogo from '@/assets/images/apple-tv.PNG';
 
 const showArrows = ref(false);
 const slideDirection = ref('slide-left');

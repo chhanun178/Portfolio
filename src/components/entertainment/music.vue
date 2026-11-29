@@ -63,7 +63,7 @@ import songs1000Img from '@/assets/entertainment/music/1000_songs.PNG';
 import artists100Img from '@/assets/entertainment/music/100_artists.PNG';
 import artists250Img from '@/assets/entertainment/music/250_artists.PNG';
 
-import musicLogo from '@/assets/images/music.png';
+import musicLogo from '@/assets/images/music.PNG';
 
 const showArrows = ref(false);
 const slideDirection = ref('slide-left');
