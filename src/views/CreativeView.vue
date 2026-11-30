@@ -411,7 +411,7 @@ onUnmounted(() => {
 
 @media (max-width: 992px) {
   .viewport-section {
-    padding: var(--section-padding-top, 32px) 16px 50px;
+    padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
   }
 
   .creative-grid {

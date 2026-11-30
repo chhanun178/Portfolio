@@ -155,7 +155,7 @@ onMounted(() => {
 /* Responsive adjustments */
 @media (max-width: 1024px) {
   .hero-container {
-    padding: calc(var(--navbar-height, 48px) + 2rem) 16px 1.5rem;
+    padding: calc(var(--navbar-height, 48px) + 2rem) var(--page-pad-x, 16px) 1.5rem;
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;

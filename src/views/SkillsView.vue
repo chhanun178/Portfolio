@@ -637,14 +637,14 @@ onMounted(() => {
 
 @media (max-width: 1024px) {
   .viewport-section {
-    padding: var(--section-padding-top, 32px) 16px 50px;
+    padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
   }
 
   .carousel-viewport {
-    width: calc(100% + 32px);
-    margin: 0 -16px;
-    padding: 10px 16px 2px 16px;
-    scroll-padding: 0 16px;
+    width: calc(100% + var(--page-pad-x, 16px) * 2);
+    margin: 0 calc(var(--page-pad-x, 16px) * -1);
+    padding: 10px var(--page-pad-x, 16px) 2px var(--page-pad-x, 16px);
+    scroll-padding: 0 var(--page-pad-x, 16px);
   }
 }
 

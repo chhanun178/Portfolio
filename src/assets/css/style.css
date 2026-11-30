@@ -13,6 +13,17 @@
   }
 }
 
+/* Horizontal page padding: 16px on mobile, 32px on tablet (769px – 1024px) */
+:root {
+  --page-pad-x: 16px;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  :root {
+    --page-pad-x: 32px;
+  }
+}
+
 /* On full screen mode page: keep section starts at top as the same as it is (64px) */
 @media (display-mode: fullscreen) {
   :root {

@@ -552,17 +552,17 @@ onUnmounted(() => {
 
 @media (max-width: 1024px) {
   .viewport-section {
-    padding: var(--section-padding-top, 32px) 16px 50px;
+    padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
   }
 
   .carousel-viewport {
-    width: calc(100% + 32px);
-    margin: -24px -16px -16px -16px;
-    scroll-padding: 0 16px;
+    width: calc(100% + var(--page-pad-x, 16px) * 2);
+    margin: -24px calc(var(--page-pad-x, 16px) * -1) -16px calc(var(--page-pad-x, 16px) * -1);
+    scroll-padding: 0 var(--page-pad-x, 16px);
   }
 
   .carousel-track {
-    padding: 0 16px;
+    padding: 0 var(--page-pad-x, 16px);
   }
 }
 
