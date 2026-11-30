@@ -71,20 +71,18 @@ const submitForm = async () => {
   isSubmitting.value = true;
 
   try {
-    const apiUrl =
-      import.meta.env.VITE_API_URL ||
-      (import.meta.env.DEV ? 'http://localhost:3000/contact' : '/api/contact');
+    const formData = {
+      name: sanitizedName,
+      email: sanitizedEmail,
+      message: sanitizedMessage,
+    };
 
-    const response = await fetch(apiUrl, {
+    const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
+    const response = await fetch(`${apiUrl}/contact`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        name: sanitizedName,
-        email: sanitizedEmail,
-        message: sanitizedMessage,
-      }),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(formData),
     });
 
     if (!response.ok) {
