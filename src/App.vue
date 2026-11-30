@@ -3,6 +3,7 @@ import { onMounted, onUnmounted, nextTick } from 'vue';
 import { RouterView } from 'vue-router';
 import NavBar from './components/layout/NavBar.vue';
 import { isGrayTheme } from './composables/useTheme';
+import { Analytics } from '@vercel/analytics/vue';
 
 let sectionObserver = null;
 
@@ -46,6 +47,7 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <Analytics />
   <NavBar />
 
   <main class="main-content" :class="{ 'theme-gray': isGrayTheme }">
