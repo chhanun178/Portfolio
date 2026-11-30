@@ -361,7 +361,6 @@ onMounted(() => {
 .viewport-section {
   width: 100%;
   scroll-margin-top: var(--navbar-height, 44px);
-  min-height: calc(100vh - var(--navbar-height, 44px));
   min-height: calc(100dvh - var(--navbar-height, 44px));
   display: flex;
   justify-content: center;
@@ -382,7 +381,8 @@ onMounted(() => {
   font-size: 2.5rem;
   font-weight: 600;
   color: #000;
-  margin-bottom: 8px;
+  margin-bottom: 0;
+  padding-bottom: 8px;
   text-align: left;
   margin-top: 0;
 }
@@ -392,7 +392,8 @@ onMounted(() => {
   color: #4b5563;
   line-height: 1.6;
   margin-top: 0;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
+  padding-bottom: 1.5rem;
   text-align: left;
   max-width: 100%;
 }
@@ -538,7 +539,8 @@ onMounted(() => {
 }
 
 .marquee-header {
-  margin-bottom: 12px;
+  margin-bottom: 0;
+  padding-bottom: 12px;
 }
 
 .marquee-title {

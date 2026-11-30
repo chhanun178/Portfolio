@@ -111,12 +111,13 @@ const submitForm = async () => {
 .viewport-section {
   width: 100%;
   scroll-margin-top: var(--navbar-height, 44px);
-  min-height: calc(100vh - var(--navbar-height, 44px));
   min-height: calc(100dvh - var(--navbar-height, 44px));
   display: flex;
   justify-content: center;
   align-items: center;
   padding: var(--section-padding-top, 32px) 16px 60px;
+  /* Bottom-most section: keep content clear of the iOS home indicator / Safari toolbar */
+  padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
   box-sizing: border-box;
   background: linear-gradient(180deg, #efafff 0%, #FDF4FF 100%);
 }
@@ -194,13 +195,13 @@ const submitForm = async () => {
 
 @media (max-width: 1024px) {
   .viewport-section {
-    padding: var(--section-padding-top, 32px) 16px 50px;
+    padding: var(--section-padding-top, 32px) 16px calc(50px + env(safe-area-inset-bottom, 0px));
   }
 }
 
 @media (max-width: 768px) {
   .viewport-section {
-    padding: var(--section-padding-top, 24px) 16px 44px;
+    padding: var(--section-padding-top, 24px) 16px calc(44px + env(safe-area-inset-bottom, 0px));
   }
 
   .contact-form {

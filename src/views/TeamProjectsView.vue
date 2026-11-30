@@ -320,7 +320,6 @@ onUnmounted(() => {
 .viewport-section {
   width: 100%;
   scroll-margin-top: var(--navbar-height, 44px);
-  min-height: calc(100vh - var(--navbar-height, 44px));
   min-height: calc(100dvh - var(--navbar-height, 44px));
   display: flex;
   justify-content: center;
@@ -426,15 +425,17 @@ onUnmounted(() => {
   cursor: grabbing;
 }
 
-/* Smooth Apple-style popup hover */
-.project-card-link:hover {
-  z-index: 10;
-  transform: scale(1.03);
-}
+/* Smooth Apple-style popup hover (desktop only; disabled on mobile & tablet) */
+@media (min-width: 1025px) and (hover: hover) {
+  .project-card-link:hover {
+    z-index: 10;
+    transform: scale(1.03);
+  }
 
-.project-card-link:active {
-  transform: scale(0.98);
-  transition-duration: 0.15s;
+  .project-card-link:active {
+    transform: scale(0.98);
+    transition-duration: 0.15s;
+  }
 }
 
 .carousel-nav-buttons {

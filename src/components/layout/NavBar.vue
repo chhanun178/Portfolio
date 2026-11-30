@@ -533,7 +533,7 @@ onUnmounted(() => {
 @media (max-width: 1024px) {
   .navbar {
     justify-content: space-between;
-    padding: 0 16px;
+    padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
     height: var(--navbar-height, 48px);
   }
 
@@ -578,7 +578,6 @@ onUnmounted(() => {
     bottom: 0;
     width: 270px;
     max-width: 80vw;
-    height: 100vh;
     height: 100dvh;
     background-color: #ffffff;
     z-index: 200;
