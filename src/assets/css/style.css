@@ -153,7 +153,8 @@ body {
 /* First section starts at top (scrollY = 0) and fills full viewport under fixed navbar */
 .hero-container {
   scroll-margin-top: 0;
-  min-height: 100svh;
+  min-height: 100vh;
+  min-height: 100dvh;
   box-sizing: border-box;
 }
 
