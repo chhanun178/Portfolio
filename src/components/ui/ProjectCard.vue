@@ -96,7 +96,7 @@ defineProps({
 }
 
 .card-title {
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   font-weight: 600;
   color: #000;
   margin: 0 0 0.5rem 0;

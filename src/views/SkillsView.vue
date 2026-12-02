@@ -574,14 +574,14 @@ onMounted(() => {
   padding-right: 16px;
 }
 
-/* Continuous smooth right-to-left animation */
+/* Continuous smooth left-to-right animation */
 @keyframes marquee-scroll {
   0% {
-    transform: translateX(0);
+    transform: translateX(-33.333333%);
   }
 
   100% {
-    transform: translateX(-33.333333%);
+    transform: translateX(0);
   }
 }
 

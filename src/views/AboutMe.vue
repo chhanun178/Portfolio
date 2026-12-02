@@ -4,12 +4,12 @@
     <div class="content-wrapper">
       <div class="hero-content">
         <!-- Name on top left -->
-        <h1 class="title hero-title" :class="{ 'animate-reveal': isVisible }">
+        <h1 class="title hero-title reveal" :class="{ 'is-revealed': isVisible && isImageLoaded }">
           NOY CHHANUN
         </h1>
 
         <!-- Description on top left -->
-        <p class="description hero-subtitle" :class="{ 'animate-reveal': isVisible }">
+        <p class="description hero-subtitle reveal" :class="{ 'is-revealed': isVisible && isImageLoaded }">
           I am a Computer Science student aspiring to build premium Full-Stack Web Applications,
           sleek Mobile Apps, and clean User Interfaces. I focus on writing maintainable code
           and creating delightful user experiences.
@@ -17,22 +17,41 @@
       </div>
     </div>
 
-    <!-- Profile image anchored to the bottom right -->
-    <div class="hero-image-wrapper">
-      <img :src="profileImg" alt="Noy Chhanun" class="hero-profile-image" />
+    <!-- Profile image aligned side-by-side on desktop, top-centered on mobile -->
+    <div class="hero-image-wrapper reveal" :class="{ 'is-revealed': isVisible && isImageLoaded }">
+      <img
+        ref="profileImgRef"
+        :src="profileImg"
+        alt="Noy Chhanun"
+        class="hero-profile-image"
+        width="1200"
+        height="800"
+        fetchpriority="high"
+        decoding="async"
+        @load="onImageLoad"
+      />
     </div>
   </section>
 </template>
 
 <script setup>
 import { ref, onMounted } from 'vue';
-import profileImg from '@/assets/images/Profile_New_NoBG.png';
+import profileImg from '@/assets/images/IMG_9650.AVIF';
 
 const isVisible = ref(false);
+const isImageLoaded = ref(false);
 const aboutSection = ref(null);
+const profileImgRef = ref(null);
+
+const onImageLoad = () => {
+  isImageLoaded.value = true;
+};
 
 onMounted(() => {
   isVisible.value = true;
+  if (profileImgRef.value?.complete) {
+    isImageLoaded.value = true;
+  }
 });
 </script>
 
@@ -45,10 +64,11 @@ onMounted(() => {
   overflow: hidden;
   box-sizing: border-box;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
+  flex-direction: row;
+  justify-content: center;
   align-items: center;
-  padding: calc(var(--navbar-height, 44px) + var(--hero-padding-top, 1.5rem)) 16px 2rem;
+  gap: clamp(2rem, 4vw, 4rem);
+  padding: calc(var(--navbar-height, 44px) + 2rem) 2rem 2rem;
 
   /* Sky color gradient that matches the exact blue sky in the image */
   background:
@@ -56,11 +76,12 @@ onMounted(() => {
     linear-gradient(135deg, #e4effc 0%, #bdd7f5 30%, #8bafe0 65%, #697aa6 100%);
 }
 
-/* Top-left text content aligned with the other sections */
+/* Left text content aligned side-by-side with profile image on desktop */
 .content-wrapper {
   margin: 0;
-  max-width: 1100px;
-  width: 100%;
+  flex: 1;
+  max-width: 560px;
+  width: auto;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -73,10 +94,10 @@ onMounted(() => {
   flex-direction: column;
   align-items: flex-start;
   text-align: left;
-  max-width: 580px;
+  max-width: 560px;
   width: 100%;
-  margin-top: 1.75rem;
-  margin-left: 2rem;
+  margin-top: 0;
+  margin-left: 0;
 }
 
 .title {
@@ -100,19 +121,21 @@ onMounted(() => {
   line-height: 1.7;
   margin: 0;
   text-align: left;
-  max-width: 520px;
+  max-width: 500px;
 }
 
-/* Profile image anchored to the bottom right */
+/* Profile image aligned side-by-side on the right on desktop */
 .hero-image-wrapper {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: min(74vw, 1150px);
-  max-height: 78vh;
+  position: relative;
+  right: auto;
+  bottom: auto;
+  flex: 1;
+  max-width: 500px;
+  width: auto;
+  max-height: 74dvh;
   display: flex;
-  justify-content: flex-end;
-  align-items: flex-end;
+  justify-content: center;
+  align-items: center;
   z-index: 2;
   pointer-events: none;
   line-height: 0;
@@ -122,43 +145,38 @@ onMounted(() => {
   position: relative;
   z-index: 2;
   display: block;
-  width: 100%;
-  height: 100%;
-  max-height: 78vh;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 74dvh;
   object-fit: contain;
-  object-position: right bottom;
+  object-position: center;
+  border-radius: 10px;
 }
 
-/* Smooth, clean text reveal */
-.hero-title {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.hero-title.animate-reveal {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.hero-subtitle {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
-}
-
-.hero-subtitle.animate-reveal {
-  opacity: 1;
-  transform: translateY(0);
-}
+/* Reveal animation is handled by global .reveal / .is-revealed in style.css */
 
 /* Responsive adjustments */
-@media (max-width: 1024px) {
+@media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
+  .hero-container {
+    padding: calc(var(--navbar-height, 48px) + 2rem) var(--page-pad-x, 32px) 2rem;
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 1024px) and (orientation: portrait), (max-width: 768px) {
   .hero-container {
     padding: calc(var(--navbar-height, 48px) + 2rem) var(--page-pad-x, 16px) 1.5rem;
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
+    gap: 0;
+  }
+
+  .content-wrapper {
+    flex: none;
+    width: 100%;
+    max-width: 1100px;
   }
 
   .hero-content {
@@ -168,19 +186,68 @@ onMounted(() => {
   }
 
   .hero-image-wrapper {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    flex: none;
     width: min(88vw, 560px);
+    max-width: 100%;
     max-height: 54vh;
+    margin-top: 2rem;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-profile-image {
+    object-position: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-container {
+    justify-content: center;
+    padding: calc(var(--navbar-height, 48px) + 1.5rem) 16px 1.5rem;
+  }
+
+  .hero-image-wrapper {
+    order: 1;
+    margin-top: 0;
+    margin-bottom: 2.75rem;
+  }
+
+  .content-wrapper {
+    order: 2;
+    align-items: center;
+  }
+
+  .hero-content {
+    align-items: center;
+    text-align: center;
+    margin-top: 0;
+  }
+
+  .title {
+    margin-bottom: 1.75rem;
+  }
+
+  .title,
+  .description {
+    text-align: center;
+  }
+
+  .description {
+    margin: 0 auto;
   }
 }
 
 @media (max-width: 600px) {
   .hero-container {
-    padding: calc(var(--navbar-height, 48px) + 1.5rem) 16px 1rem;
+    padding: calc(var(--navbar-height, 48px) + 1.5rem) 16px 1.5rem;
   }
 
   .title {
     font-size: 2.5rem;
-    margin-bottom: 0.85rem;
+    margin-bottom: 1.6rem;
   }
 
   .description {
@@ -189,8 +256,11 @@ onMounted(() => {
   }
 
   .hero-image-wrapper {
-    width: min(95vw, 420px);
+    width: 100%;
+    max-width: 420px;
     max-height: 48vh;
+    margin-top: 0;
+    margin-bottom: 2.5rem;
   }
 }
 </style>

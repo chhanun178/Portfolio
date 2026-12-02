@@ -14,25 +14,82 @@
                 alt="Photography Showcase" />
             </Transition>
           </div>
+          <p class="creative-card-desc">
+            I love capturing natural light, quiet landscapes, and everyday moments through a lens—turning fleeting scenes into lasting stories.
+          </p>
+          <a href="https://galleryalbum.noychhanun.site/" target="_blank" rel="noopener noreferrer"
+            class="see-more-link">
+            <span>See more images</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="see-more-icon" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+            </svg>
+          </a>
         </div>
 
         <div class="creative-column">
-          <a href="https://youtu.be/13k95eMOuak?si=hyOwNX_zslKrgd8b" target="_blank" rel="noopener noreferrer"
-            class="media-box video-link-box" aria-label="See Video">
+          <div class="media-box">
             <img :src="videographyImages[currentVideoIndex]" class="images" alt="Videography Showcase" />
-            <div class="video-hover-overlay">
-              <span class="see-video-text">See Video</span>
-            </div>
+          </div>
+          <p class="creative-card-desc">
+            I enjoy filming and editing short documentaries, blending pacing, sound, and color to bring travel memories to life.
+          </p>
+          <a href="https://youtu.be/13k95eMOuak?si=hyOwNX_zslKrgd8b" target="_blank" rel="noopener noreferrer"
+            class="see-more-link">
+            <span>See the video</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+              stroke="currentColor" class="see-more-icon" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112Z" />
+            </svg>
           </a>
         </div>
       </div>
 
       <!-- Creative Tools Section (styled identically to Technical Skills) -->
-      <div class="tools-grid">
-        <div v-for="tool in creativeTools" :key="tool.name" class="tool-item">
-          <img :src="tool.logo" :alt="tool.name" class="tool-icon" />
-          <h3 class="tool-name">{{ tool.name }}</h3>
-          <p class="tool-desc">{{ tool.description }}</p>
+      <div class="marquee-section">
+        <div class="marquee-header">
+          <span class="marquee-title">Creative Tools & Apps</span>
+        </div>
+
+        <div class="marquee-viewport">
+          <div class="marquee-track">
+            <!-- Group 1 -->
+            <div class="marquee-group">
+              <div v-for="tool in creativeTools" :key="tool.name" class="tech-pill">
+                <img :src="tool.logo" :alt="tool.name" class="tech-logo" />
+                <div class="tech-text">
+                  <span class="tech-name">{{ tool.name }}</span>
+                  <span class="tech-role">{{ tool.role }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group 2 (Duplicate for Seamless Infinite Loop) -->
+            <div class="marquee-group" aria-hidden="true">
+              <div v-for="tool in creativeTools" :key="tool.name + '-dup1'" class="tech-pill">
+                <img :src="tool.logo" :alt="tool.name" class="tech-logo" />
+                <div class="tech-text">
+                  <span class="tech-name">{{ tool.name }}</span>
+                  <span class="tech-role">{{ tool.role }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Group 3 (Duplicate for Wide Screens) -->
+            <div class="marquee-group" aria-hidden="true">
+              <div v-for="tool in creativeTools" :key="tool.name + '-dup2'" class="tech-pill">
+                <img :src="tool.logo" :alt="tool.name" class="tech-logo" />
+                <div class="tech-text">
+                  <span class="tech-name">{{ tool.name }}</span>
+                  <span class="tech-role">{{ tool.role }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -67,47 +124,47 @@ const videographyImages = ref([
 const creativeTools = ref([
   {
     name: 'Photomator',
-    description: 'Advanced photo editing, machine-learning enhancements, and color grading.',
+    role: 'Photo Editor',
     logo: new URL('../assets/images/photomator.PNG', import.meta.url).href,
   },
   {
     name: 'Pixelmator',
-    description: 'Layer-based image editing, graphic design, and precise vector illustration.',
+    role: 'Image & Vector',
     logo: new URL('../assets/images/pixelmator.PNG', import.meta.url).href,
   },
   {
-    name: 'Adobe Lightroom for iPad',
-    description: 'Professional RAW processing, tone curve management, and color calibration.',
+    name: 'Lightroom for iPad',
+    role: 'RAW Editor',
     logo: new URL('../assets/images/lightroom.PNG', import.meta.url).href,
   },
   {
     name: 'Moment Camera',
-    description: 'Manual camera controls, custom profiles, and computational photography.',
+    role: 'Photography',
     logo: new URL('../assets/images/moment1.PNG', import.meta.url).href,
   },
   {
     name: 'Moment Camera Pro 2',
-    description: 'Pro cinematic video capture, bitrate control, and audio monitoring.',
+    role: 'Cinema Video',
     logo: new URL('../assets/images/moment2.PNG', import.meta.url).href,
   },
   {
-    name: 'Adobe Lightroom Desktop',
-    description: 'Comprehensive RAW photo cataloging, advanced masking.',
+    name: 'Lightroom Desktop',
+    role: 'RAW Workflow',
     logo: new URL('../assets/images/lightroom.PNG', import.meta.url).href,
   },
   {
     name: 'Procreate',
-    description: 'Digital illustration, concept sketching, and expressive digital painting.',
+    role: 'Illustration',
     logo: new URL('../assets/images/procreate.PNG', import.meta.url).href,
   },
   {
     name: 'Procreate Dreams',
-    description: '2D animation, motion graphics, and frame-by-frame visual storytelling.',
+    role: '2D Animation',
     logo: new URL('../assets/images/procreateDreams.PNG', import.meta.url).href,
   },
   {
     name: 'LumaFusion',
-    description: 'Multitrack mobile video editing, motion graphics, and audio mastering.',
+    role: 'Video Editor',
     logo: new URL('../assets/images/lumafusion.PNG', import.meta.url).href,
   },
 ]);
@@ -301,44 +358,35 @@ onUnmounted(() => {
   object-fit: cover;
 }
 
-.video-link-box {
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.video-hover-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
-  display: flex;
+.see-more-link {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 2;
-  pointer-events: none;
-}
-
-.video-link-box:hover .video-hover-overlay,
-.video-link-box:focus-visible .video-hover-overlay {
-  opacity: 1;
-}
-
-.see-video-text {
+  gap: 0.4rem;
+  margin-top: 0.35rem;
   font-family: 'Google Sans', sans-serif;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  color: #ffffff;
-  background: rgba(40, 40, 44, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  padding: 0.6rem 1.35rem;
-  border-radius: 9999px;
-  letter-spacing: 0.01em;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  color: #111827;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.see-more-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.see-more-link:hover {
+  opacity: 0.7;
+  text-decoration: underline;
+}
+
+.creative-card-desc {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #4b5563;
+  margin: 0.75rem 0 0;
 }
 
 .slide-enter-active,
@@ -362,58 +410,116 @@ onUnmounted(() => {
   transform: translateX(-100%);
 }
 
-/* --- Creative Tools Grid (Styled Identically to Technical Skills) --- */
-.tools-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: 2.2rem;
-  row-gap: 2.8rem;
-  margin-top: 5.5rem;
+/* --- Creative Tools Marquee (Styled Identically to Technical Skills) --- */
+.marquee-section {
+  margin-top: 3rem;
   width: 100%;
 }
 
-.tool-item {
+.marquee-header {
+  margin-bottom: 0;
+  padding-bottom: 12px;
+}
+
+.marquee-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #6b7280;
+}
+
+.marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 4px 0 10px 0;
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 50s linear infinite;
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(-33.333333%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.tech-pill {
+  min-width: 184px;
+  height: 66px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.tech-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.tech-text {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
+  gap: 3px;
+  min-width: 0;
 }
 
-.tool-icon {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  margin-bottom: 0.75rem;
-  border-radius: 8px;
-}
-
-.tool-name {
-  font-family: 'Google Sans', sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-  font-variation-settings: "GRAD" 0;
-  font-size: 1.2rem;
-  font-weight: 700;
+.tech-name {
+  font-size: 0.92rem;
+  font-weight: 600;
   color: #111827;
-  margin: 0 0 0.4rem 0;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
-.tool-desc {
-  font-family: 'Google Sans', sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-  font-variation-settings: "GRAD" 0;
-  font-size: 1.05rem;
-  line-height: 1.6;
-  color: #4b5563;
-  margin: 0;
+.tech-role {
+  font-size: 0.72rem;
+  color: #6b7280;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 1024px) {
   .viewport-section {
     padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
   }
 
+  .creative-grid {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 640px) {
   .creative-grid {
     flex-direction: column;
     align-items: center;
@@ -428,22 +534,13 @@ onUnmounted(() => {
   }
 }
 
-@media (max-width: 860px) {
-  .tools-grid {
-    grid-template-columns: repeat(2, 1fr);
-    margin-top: 3.5rem;
-  }
-}
-
 @media (max-width: 480px) {
   .viewport-section {
     padding: var(--section-padding-top, 24px) 16px 44px;
   }
 
-  .tools-grid {
-    grid-template-columns: 1fr;
-    row-gap: 2rem;
-    margin-top: 2.75rem;
+  .marquee-section {
+    margin-top: 2.25rem;
   }
 }
 </style>

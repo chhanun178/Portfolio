@@ -334,8 +334,11 @@ onUnmounted(() => {
   gap: 2rem;
   padding: 0 1.5rem;
   height: var(--navbar-height, 44px);
-  background-color: #f8f9fa;
-  border-bottom: 1px solid #eee;
+  background-color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
   box-sizing: border-box;
 
   position: fixed;
@@ -529,16 +532,16 @@ onUnmounted(() => {
   }
 }
 
-/* Mobile & Tablet View (<= 1024px): Left Hamburger, Right Theme Switch, Slide-Out Left Drawer */
+/* Mobile & Tablet View (<= 1024px): Sidebar drawer and hamburger removed; right-aligned theme switch */
 @media (max-width: 1024px) {
   .navbar {
-    justify-content: space-between;
+    justify-content: flex-end;
     padding: 0 max(var(--page-pad-x, 16px), env(safe-area-inset-right, 0px)) 0 max(var(--page-pad-x, 16px), env(safe-area-inset-left, 0px));
     height: var(--navbar-height, 48px);
   }
 
   .hamburger {
-    display: inline-flex;
+    display: none;
   }
 
   .nav-links {
@@ -552,7 +555,7 @@ onUnmounted(() => {
   }
 
   .drawer-backdrop {
-    display: block;
+    display: none;
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.18);
@@ -570,7 +573,7 @@ onUnmounted(() => {
   }
 
   .mobile-drawer {
-    display: flex;
+    display: none;
     flex-direction: column;
     position: fixed;
     top: 0;

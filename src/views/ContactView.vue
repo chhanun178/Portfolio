@@ -171,7 +171,7 @@ const submitForm = async () => {
 }
 
 .btn-green {
-  background-color: #df9fff;
+  background-color: #f671ff;
   color: #ffffff;
   border: none;
   border-radius: 50px;
@@ -179,7 +179,7 @@ const submitForm = async () => {
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s;
+  transition: background-color 0.2s, opacity 0.2s;
 }
 
 .btn-green.full-width {
@@ -188,7 +188,7 @@ const submitForm = async () => {
 }
 
 .btn-green:hover {
-  opacity: 0.9;
+  background-color: #931280;
 }
 
 @media (max-width: 1024px) {

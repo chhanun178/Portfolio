@@ -14,7 +14,9 @@
 
       <!-- Subtitle Description -->
       <p class="hero-subtitle" :class="{ 'animate-reveal': isVisible }">
-        We are a values-driven, multi-faceted global enterprise dedicated to delivering transformative solutions across Leadership Development, Digital Innovation, Healthcare Technologies, and Veterinary Services for our partners worldwide.
+        We are a values-driven, multi-faceted global enterprise dedicated to delivering transformative solutions across
+        Leadership Development, Digital Innovation, Healthcare Technologies, and Veterinary Services for our partners
+        worldwide.
       </p>
 
       <!-- Hero Image / Visual -->
@@ -70,27 +72,23 @@ export default {
   font-weight: 700;
   color: #0f172a;
   line-height: 1.15;
-  margin-bottom: 20px;
+  margin-bottom: 32px;
   letter-spacing: -0.5px;
   display: inline-block;
 
   /* 135deg gradient mask creates the 45-degree angled wavefront from left to right */
-  -webkit-mask-image: linear-gradient(
-    135deg,
-    #000 0%,
-    #000 45%,
-    rgba(0, 0, 0, 0.4) 54%,
-    transparent 64%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    135deg,
-    #000 0%,
-    #000 45%,
-    rgba(0, 0, 0, 0.4) 54%,
-    transparent 64%,
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(135deg,
+      #000 0%,
+      #000 45%,
+      rgba(0, 0, 0, 0.4) 54%,
+      transparent 64%,
+      transparent 100%);
+  mask-image: linear-gradient(135deg,
+      #000 0%,
+      #000 45%,
+      rgba(0, 0, 0, 0.4) 54%,
+      transparent 64%,
+      transparent 100%);
   -webkit-mask-size: 320% 320%;
   mask-size: 320% 320%;
   -webkit-mask-position: 100% 100%;
@@ -112,9 +110,11 @@ export default {
     opacity: 0;
     transform: translateX(-18px);
   }
+
   12% {
     opacity: 1;
   }
+
   100% {
     -webkit-mask-position: 0% 0%;
     mask-position: 0% 0%;
@@ -135,22 +135,18 @@ export default {
   font-weight: 400;
 
   /* 45-degree angled mask */
-  -webkit-mask-image: linear-gradient(
-    135deg,
-    #000 0%,
-    #000 45%,
-    rgba(0, 0, 0, 0.4) 54%,
-    transparent 64%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    135deg,
-    #000 0%,
-    #000 45%,
-    rgba(0, 0, 0, 0.4) 54%,
-    transparent 64%,
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(135deg,
+      #000 0%,
+      #000 45%,
+      rgba(0, 0, 0, 0.4) 54%,
+      transparent 64%,
+      transparent 100%);
+  mask-image: linear-gradient(135deg,
+      #000 0%,
+      #000 45%,
+      rgba(0, 0, 0, 0.4) 54%,
+      transparent 64%,
+      transparent 100%);
   -webkit-mask-size: 320% 320%;
   mask-size: 320% 320%;
   -webkit-mask-position: 100% 100%;
@@ -172,9 +168,11 @@ export default {
     opacity: 0;
     transform: translateX(-14px);
   }
+
   12% {
     opacity: 1;
   }
+
   100% {
     -webkit-mask-position: 0% 0%;
     mask-position: 0% 0%;
@@ -195,22 +193,18 @@ export default {
   border-radius: 16px;
 
   /* 45-degree angled mask */
-  -webkit-mask-image: linear-gradient(
-    135deg,
-    #000 0%,
-    #000 45%,
-    rgba(0, 0, 0, 0.4) 54%,
-    transparent 64%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    135deg,
-    #000 0%,
-    #000 45%,
-    rgba(0, 0, 0, 0.4) 54%,
-    transparent 64%,
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(135deg,
+      #000 0%,
+      #000 45%,
+      rgba(0, 0, 0, 0.4) 54%,
+      transparent 64%,
+      transparent 100%);
+  mask-image: linear-gradient(135deg,
+      #000 0%,
+      #000 45%,
+      rgba(0, 0, 0, 0.4) 54%,
+      transparent 64%,
+      transparent 100%);
   -webkit-mask-size: 320% 320%;
   mask-size: 320% 320%;
   -webkit-mask-position: 100% 100%;
@@ -232,9 +226,11 @@ export default {
     opacity: 0;
     transform: translateX(-14px);
   }
+
   12% {
     opacity: 1;
   }
+
   100% {
     -webkit-mask-position: 0% 0%;
     mask-position: 0% 0%;
@@ -254,6 +250,7 @@ export default {
    ========================================================================== */
 /* Browsers without mask-image support */
 @supports not ((-webkit-mask-image: linear-gradient(135deg, black, transparent)) or (mask-image: linear-gradient(135deg, black, transparent))) {
+
   .hero-title,
   .hero-subtitle,
   .hero-image-container {
@@ -264,6 +261,7 @@ export default {
 
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
+
   .hero-title,
   .hero-subtitle,
   .hero-image-container {
