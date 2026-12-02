@@ -41,8 +41,8 @@ export function useScrollReveal() {
       const el = entry.target;
       if (entry.isIntersecting) {
         el.classList.add('is-revealed');
-      } else if (entry.boundingClientRect.top >= window.innerHeight) {
-        // Fully below the screen: reset invisibly so it animates again next time
+      } else if (entry.boundingClientRect.top > window.innerHeight + 100) {
+        // Well below the screen: reset invisibly so it animates again next time
         el.classList.remove('is-revealed');
       }
     });
