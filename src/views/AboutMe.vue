@@ -60,7 +60,7 @@ onMounted(() => {
   position: relative;
   width: 100%;
   scroll-margin-top: 0;
-  min-height: 100dvh;
+  min-height: 100svh;
   overflow: hidden;
   box-sizing: border-box;
   display: flex;

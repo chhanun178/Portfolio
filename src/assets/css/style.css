@@ -78,7 +78,7 @@ body {
   margin: 0;
   width: 100%;
   min-height: 100dvh;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family:
     'Google Sans',
     system-ui,
@@ -153,24 +153,26 @@ body {
 /* First section starts at top (scrollY = 0) and fills full viewport under fixed navbar */
 .hero-container {
   scroll-margin-top: 0;
-  min-height: 100dvh;
+  min-height: 100svh;
   box-sizing: border-box;
 }
 
 /* Sections align beneath fixed navbar, revealing top gradient/padding and spanning full viewport */
 .viewport-section {
   scroll-margin-top: var(--navbar-height, 44px);
-  min-height: calc(100dvh - var(--navbar-height, 44px));
+  min-height: calc(100svh - var(--navbar-height, 44px));
   padding: var(--section-padding-top, 32px) 16px 60px;
   box-sizing: border-box;
 }
 
 /* ==========================================================================
    Background Theme Switcher: Gray Background Mode
-   Preserves all original gradient code; overrides to clean gray when active.
+   Preserves all original gradient code; fades a lightweight pseudo-element
+   overlay instead of heavy inset box-shadows so scrolling stays 60/120fps.
    ========================================================================== */
 .hero-container,
-.viewport-section {
+.viewport-section,
+.main-content section {
   position: relative;
 }
 
@@ -193,26 +195,29 @@ body.theme-gray,
   background-color: var(--section-bg-gray, #f5f5f7);
 }
 
-/* Smooth background transition when switching between light gray and gradient colours */
-.hero-container,
-.viewport-section,
-.main-content section {
-  box-shadow: inset 0 0 0 5000px rgba(245, 245, 247, 0);
-  transition:
-    box-shadow 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+.hero-container::before,
+.viewport-section::before,
+.main-content section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--section-bg-gray, #f5f5f7);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html.theme-gray .hero-container,
-html.theme-gray .viewport-section,
-html.theme-gray section,
-body.theme-gray .hero-container,
-body.theme-gray .viewport-section,
-body.theme-gray section,
-.main-content.theme-gray .hero-container,
-.main-content.theme-gray .viewport-section,
-.main-content.theme-gray section {
-  box-shadow: inset 0 0 0 5000px rgba(245, 245, 247, 1) !important;
+html.theme-gray .hero-container::before,
+html.theme-gray .viewport-section::before,
+html.theme-gray section::before,
+body.theme-gray .hero-container::before,
+body.theme-gray .viewport-section::before,
+body.theme-gray section::before,
+.main-content.theme-gray .hero-container::before,
+.main-content.theme-gray .viewport-section::before,
+.main-content.theme-gray section::before {
+  opacity: 1;
 }
 
 /* Skills marquee track edge fades matching the gray background */

@@ -109,7 +109,7 @@ const submitForm = async () => {
 .viewport-section {
   width: 100%;
   scroll-margin-top: var(--navbar-height, 44px);
-  min-height: calc(100dvh - var(--navbar-height, 44px));
+  min-height: calc(100svh - var(--navbar-height, 44px));
   display: flex;
   justify-content: center;
   align-items: center;
