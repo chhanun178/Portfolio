@@ -509,6 +509,12 @@ onUnmounted(() => {
   line-height: 1.2;
 }
 
+@media (min-width: 768px) and (max-width: 1024px) {
+  .see-more-icon {
+    display: none;
+  }
+}
+
 @media (max-width: 1024px) {
   .viewport-section {
     padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
