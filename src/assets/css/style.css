@@ -252,7 +252,7 @@ body.theme-gray .marquee-track::after,
 
 @keyframes scroll-reveal-rise {
   from {
-    translate: 0 28px;
+    translate: 0 20px;
   }
 
   to {
@@ -263,15 +263,13 @@ body.theme-gray .marquee-track::after,
 .reveal,
 .reveal-group>* {
   opacity: 0;
-  backface-visibility: hidden;
 }
 
 .reveal.is-revealed,
 .reveal-group.is-revealed>* {
-  will-change: opacity, translate;
   animation:
-    scroll-reveal-fade 1.4s cubic-bezier(0.25, 0.1, 0.25, 1) both,
-    scroll-reveal-rise 1.8s cubic-bezier(0.19, 1, 0.22, 1) both;
+    scroll-reveal-fade 0.85s cubic-bezier(0.25, 0.1, 0.25, 1) both,
+    scroll-reveal-rise 1.05s cubic-bezier(0.19, 1, 0.22, 1) both;
   animation-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms);
 }
 
