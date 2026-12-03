@@ -3,7 +3,7 @@
     <div class="content-wrapper">
       <h1 class="page-title">Creative Work</h1>
       <p class="page-description">
-        Photography and digital design proving I care about aesthetics and user experience just as much as clean code.
+        Photography and video editing projects exploring natural light, visual storytelling, and digital design tools.
       </p>
 
       <div class="creative-grid">
@@ -383,7 +383,7 @@ onUnmounted(() => {
 }
 
 .creative-card-desc {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   line-height: 1.5;
   color: #4b5563;
   margin: 0.75rem 0 0;
@@ -425,7 +425,6 @@ onUnmounted(() => {
   font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
   color: #6b7280;
 }
 

@@ -118,11 +118,11 @@ const handleTouchEnd = (e) => {
 
 .project-card:hover {
   z-index: 10;
-  transform: scale(1.03);
+  transform: scale(1.015);
 }
 
 .project-card:active {
-  transform: scale(0.98);
+  transform: scale(0.99);
   transition-duration: 0.15s;
 }
 

@@ -2,19 +2,19 @@ import { ref } from 'vue';
 
 const THEME_STORAGE_KEY = 'portfolio_theme_mode';
 
-// Reactive state: false for 'gradient' (default), true for 'gray'
-export const isGrayTheme = ref(false);
+// Reactive state: true for 'gray' (default), false for 'gradient'
+export const isGrayTheme = ref(true);
 
 /**
- * Initialize theme from localStorage or fallback to default 'gradient'.
+ * Initialize theme from localStorage or fallback to default 'gray'.
  */
 export function initTheme() {
   if (typeof window === 'undefined') return;
   const saved = localStorage.getItem(THEME_STORAGE_KEY);
-  if (saved === 'gray') {
-    setTheme(true);
-  } else {
+  if (saved === 'gradient') {
     setTheme(false);
+  } else {
+    setTheme(true);
   }
 }
 

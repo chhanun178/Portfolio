@@ -337,8 +337,6 @@ onUnmounted(() => {
   background-color: rgba(255, 255, 255, 0.55);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
   box-sizing: border-box;
 
   position: fixed;
@@ -606,7 +604,6 @@ onUnmounted(() => {
     font-size: 0.92rem;
     font-weight: 600;
     color: #171717;
-    letter-spacing: -0.01em;
   }
 
   .drawer-close-btn {

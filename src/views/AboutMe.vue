@@ -111,7 +111,6 @@ onMounted(() => {
   line-height: 1.05;
   color: #0f172a;
   margin: 0 0 1.25rem 0;
-  letter-spacing: -0.02em;
   text-align: left;
 }
 

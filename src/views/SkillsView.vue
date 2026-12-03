@@ -3,15 +3,14 @@
     <div class="content-wrapper">
       <h1 class="page-title">Technical Skills</h1>
       <p class="page-description">
-        The actual tech stack I use to build robust apps, clean APIs, and code your senior engineers will enjoy
-        reviewing.
+        A practical overview of the languages, frameworks, and tools I use to build web applications, mobile apps, and APIs.
       </p>
 
       <!-- Section 1: Top Feature Carousel Cards (Apple Style) -->
       <div class="carousel-container">
-        <div ref="carouselRef" class="carousel-viewport" @mousedown="handleMouseDown" @mousemove="handleMouseMove"
-          @mouseup="handleMouseUp" @mouseleave="handleMouseLeave" @touchstart="handleTouchStart"
-          @touchmove="handleTouchMove" @touchend="handleTouchEnd" @scroll="onCarouselScroll">
+        <div ref="carouselRef" class="carousel-viewport" :class="{ 'is-dragging': isDragging }"
+          @mousedown="handleMouseDown" @mousemove="handleMouseMove" @mouseup="handleMouseUp"
+          @mouseleave="handleMouseLeave" @scroll.passive="onCarouselScroll">
           <div ref="carouselTrackRef" class="carousel-track">
             <div v-for="card in skillCards" :key="card.id" class="showcase-card">
               <!-- Card Visual Preview Area -->
@@ -31,13 +30,13 @@
 
         <!-- Carousel Navigation Controls -->
         <div class="carousel-nav-row">
-          <button class="nav-circle-btn" :disabled="isAtStart" @click="scrollPrev" aria-label="Previous skill card">
+          <button class="nav-circle-btn" :disabled="!canScrollLeft" @click="scrollPrev" aria-label="Previous skill card">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
               stroke="currentColor" class="nav-icon">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
             </svg>
           </button>
-          <button class="nav-circle-btn" :disabled="isAtEnd" @click="scrollNext" aria-label="Next skill card">
+          <button class="nav-circle-btn" :disabled="!canScrollRight" @click="scrollNext" aria-label="Next skill card">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
               stroke="currentColor" class="nav-icon">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -94,7 +93,8 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue';
+import { ref, computed } from 'vue';
+import { useCardCarousel } from '@/composables/useCardCarousel';
 
 import dashboardImg from '@/assets/skills/dashboard.png';
 import mobileImg from '@/assets/skills/mobile.png';
@@ -166,195 +166,24 @@ const techStack = ref([
   { name: 'Figma', role: 'UI/UX Design', logo: figmaLogo },
 ]);
 
-// Carousel State & Methods
-const carouselRef = ref(null);
-const carouselTrackRef = ref(null);
-const isAtStart = ref(true);
-const isAtEnd = ref(false);
+// Carousel State & Methods (Unified Apple-style 1-card-per-scroll)
+const {
+  containerRef: carouselRef,
+  trackRef: carouselTrackRef,
+  canScrollLeft,
+  canScrollRight,
+  isDragging,
+  updateScrollButtons: onCarouselScroll,
+  prevSlide: scrollPrev,
+  nextSlide: scrollNext,
+  handleMouseDown,
+  handleMouseMove,
+  handleMouseUp,
+  handleMouseLeave,
+} = useCardCarousel();
 
-const getCards = () => {
-  if (!carouselTrackRef.value) return [];
-  return Array.from(carouselTrackRef.value.children);
-};
-
-const getCardOffset = (index) => {
-  const cards = getCards();
-  if (!cards.length) return 0;
-  const clamped = Math.max(0, Math.min(index, cards.length - 1));
-  return cards[clamped].offsetLeft - cards[0].offsetLeft;
-};
-
-const getCurrentCardIndex = (scrollPos) => {
-  const cards = getCards();
-  if (!cards.length) return 0;
-  const baseOffset = cards[0].offsetLeft;
-  let closestIndex = 0;
-  let minDiff = Infinity;
-  cards.forEach((card, idx) => {
-    const offset = card.offsetLeft - baseOffset;
-    const diff = Math.abs(scrollPos - offset);
-    if (diff < minDiff) {
-      minDiff = diff;
-      closestIndex = idx;
-    }
-  });
-  return closestIndex;
-};
-
-const scrollToCard = (index) => {
-  const container = carouselRef.value;
-  const cards = getCards();
-  if (!container || !cards.length) return;
-  const targetIndex = Math.max(0, Math.min(index, cards.length - 1));
-  const targetLeft = getCardOffset(targetIndex);
-  container.style.scrollBehavior = 'smooth';
-  container.scrollTo({
-    left: targetLeft,
-    behavior: 'smooth',
-  });
-};
-
-const updateScrollState = () => {
-  if (!carouselRef.value) return;
-  const { scrollLeft, scrollWidth, clientWidth } = carouselRef.value;
-  isAtStart.value = scrollLeft <= 10;
-  isAtEnd.value = scrollLeft + clientWidth >= scrollWidth - 15;
-};
-
-const onCarouselScroll = () => {
-  updateScrollState();
-};
-
-const scrollPrev = () => {
-  if (!carouselRef.value) return;
-  const currentIndex = getCurrentCardIndex(carouselRef.value.scrollLeft);
-  scrollToCard(currentIndex - 1);
-};
-
-const scrollNext = () => {
-  if (!carouselRef.value) return;
-  const currentIndex = getCurrentCardIndex(carouselRef.value.scrollLeft);
-  scrollToCard(currentIndex + 1);
-};
-
-// Drag / Swipe to Scroll Handlers (One scroll = One card only)
-let isDown = false;
-let startX = 0;
-let lastWalk = 0;
-let scrollStartLeft = 0;
-let dragStartIndex = 0;
-let hasDragged = false;
-
-const handleMouseDown = (e) => {
-  if (!carouselRef.value) return;
-  isDown = true;
-  hasDragged = false;
-  lastWalk = 0;
-  startX = e.pageX - carouselRef.value.offsetLeft;
-  scrollStartLeft = carouselRef.value.scrollLeft;
-  dragStartIndex = getCurrentCardIndex(scrollStartLeft);
-  carouselRef.value.style.scrollBehavior = 'auto';
-};
-
-const handleMouseMove = (e) => {
-  if (!isDown || !carouselRef.value) return;
-  e.preventDefault();
-  const x = e.pageX - carouselRef.value.offsetLeft;
-  const walk = x - startX;
-  lastWalk = walk;
-  if (Math.abs(walk) > 5) {
-    hasDragged = true;
-  }
-  const minScroll = getCardOffset(dragStartIndex - 1);
-  const maxScroll = getCardOffset(dragStartIndex + 1);
-  const nextScroll = Math.max(minScroll, Math.min(maxScroll, scrollStartLeft - walk));
-  carouselRef.value.scrollLeft = nextScroll;
-};
-
-const finishMouseDrag = () => {
-  if (!isDown || !carouselRef.value) return;
-  isDown = false;
-  if (lastWalk < -35) {
-    scrollToCard(dragStartIndex + 1);
-  } else if (lastWalk > 35) {
-    scrollToCard(dragStartIndex - 1);
-  } else {
-    scrollToCard(dragStartIndex);
-  }
-  updateScrollState();
-};
-
-const handleMouseUp = () => {
-  finishMouseDrag();
-};
-
-const handleMouseLeave = () => {
-  finishMouseDrag();
-};
-
-// Touch Handlers for Mobile Devices (One swipe = One card only)
-let touchStartX = 0;
-let touchStartY = 0;
-let touchScrollLeft = 0;
-let touchStartIndex = 0;
-let lastTouchDiffX = 0;
-let isHorizontalTouch = false;
-
-const handleTouchStart = (e) => {
-  if (!carouselRef.value) return;
-  touchStartX = e.touches[0].clientX;
-  touchStartY = e.touches[0].clientY;
-  touchScrollLeft = carouselRef.value.scrollLeft;
-  touchStartIndex = getCurrentCardIndex(touchScrollLeft);
-  lastTouchDiffX = 0;
-  isHorizontalTouch = false;
-  carouselRef.value.style.scrollBehavior = 'auto';
-};
-
-const handleTouchMove = (e) => {
-  if (!carouselRef.value) return;
-  const touchCurrentX = e.touches[0].clientX;
-  const touchCurrentY = e.touches[0].clientY;
-  const diffX = touchStartX - touchCurrentX;
-  const diffY = touchStartY - touchCurrentY;
-
-  if (!isHorizontalTouch && Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 6) {
-    isHorizontalTouch = true;
-  }
-
-  if (isHorizontalTouch) {
-    if (e.cancelable) {
-      e.preventDefault();
-    }
-    lastTouchDiffX = diffX;
-    const minScroll = getCardOffset(touchStartIndex - 1);
-    const maxScroll = getCardOffset(touchStartIndex + 1);
-    const nextScroll = Math.max(minScroll, Math.min(maxScroll, touchScrollLeft + diffX));
-    carouselRef.value.scrollLeft = nextScroll;
-  }
-};
-
-const handleTouchEnd = () => {
-  if (!carouselRef.value) return;
-  if (isHorizontalTouch) {
-    if (lastTouchDiffX > 35) {
-      scrollToCard(touchStartIndex + 1);
-    } else if (lastTouchDiffX < -35) {
-      scrollToCard(touchStartIndex - 1);
-    } else {
-      scrollToCard(touchStartIndex);
-    }
-  } else {
-    carouselRef.value.style.scrollBehavior = 'smooth';
-  }
-  isHorizontalTouch = false;
-  lastTouchDiffX = 0;
-  updateScrollState();
-};
-
-onMounted(() => {
-  updateScrollState();
-});
+const isAtStart = computed(() => !canScrollLeft.value);
+const isAtEnd = computed(() => !canScrollRight.value);
 </script>
 
 <style scoped>
@@ -407,14 +236,14 @@ onMounted(() => {
 }
 
 .carousel-viewport {
-  width: calc(100% + 40px);
-  margin: 0 -20px;
-  padding: 10px 20px 2px 20px;
+  width: calc(100% + 80px);
+  margin: -10px -40px -16px -40px;
+  padding: 10px 0 18px 0;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
-  scroll-padding: 0 20px;
+  scroll-padding: 0 40px;
   cursor: grab;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -425,14 +254,19 @@ onMounted(() => {
   display: none;
 }
 
-.carousel-viewport:active {
+.carousel-viewport:active,
+.carousel-viewport.is-dragging {
   cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  user-select: none;
 }
 
 .carousel-track {
   display: flex;
   gap: 24px;
   width: max-content;
+  padding: 0 40px;
   box-sizing: border-box;
 }
 
@@ -547,7 +381,6 @@ onMounted(() => {
   font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
   color: #6b7280;
 }
 
@@ -642,9 +475,13 @@ onMounted(() => {
 
   .carousel-viewport {
     width: calc(100% + var(--page-pad-x, 16px) * 2);
-    margin: 0 calc(var(--page-pad-x, 16px) * -1);
-    padding: 10px var(--page-pad-x, 16px) 2px var(--page-pad-x, 16px);
+    margin: -10px calc(var(--page-pad-x, 16px) * -1) -16px calc(var(--page-pad-x, 16px) * -1);
+    padding: 10px 0 18px 0;
     scroll-padding: 0 var(--page-pad-x, 16px);
+  }
+
+  .carousel-track {
+    padding: 0 var(--page-pad-x, 16px);
   }
 }
 
@@ -655,9 +492,13 @@ onMounted(() => {
 
   .carousel-viewport {
     width: calc(100% + 32px);
-    margin: 0 -16px;
-    padding: 10px 16px 2px 16px;
+    margin: -10px -16px -16px -16px;
+    padding: 10px 0 18px 0;
     scroll-padding: 0 16px;
+  }
+
+  .carousel-track {
+    padding: 0 16px;
   }
 }
 </style>

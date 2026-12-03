@@ -61,7 +61,7 @@
 }
 
 .glass-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   background: rgba(255, 255, 255, 0.25);
 }
 
@@ -72,7 +72,6 @@
   margin: 0;
   color: #ffffff;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-  letter-spacing: 2px;
 }
 
 @media (max-width: 768px) {

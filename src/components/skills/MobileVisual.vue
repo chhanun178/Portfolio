@@ -169,7 +169,6 @@
 
 .app-category {
   font-size: 0.5rem;
-  letter-spacing: 0.5px;
   color: #38bdf8;
   font-weight: 700;
 }

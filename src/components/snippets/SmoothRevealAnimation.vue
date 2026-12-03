@@ -73,7 +73,6 @@ export default {
   color: #0f172a;
   line-height: 1.15;
   margin-bottom: 32px;
-  letter-spacing: -0.5px;
   display: inline-block;
 
   /* 135deg gradient mask creates the 45-degree angled wavefront from left to right */

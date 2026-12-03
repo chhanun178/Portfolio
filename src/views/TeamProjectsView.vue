@@ -3,22 +3,18 @@
     <div class="content-wrapper">
       <h1 class="page-title">Team Projects</h1>
       <p class="page-description">
-        Proof that I thrive in team environments, communicate like a pro, and resolve git merge conflicts peacefully.
+        Collaborative web and mobile applications built alongside teammates, focusing on shared architecture, clear workflows, and reliable delivery.
       </p>
 
       <div ref="carouselContainerRef" class="carousel-viewport" :class="{ 'is-dragging': isDragging }"
         @mousedown="handleMouseDown" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave"
-        @touchstart="handleTouchStart" @touchmove="handleTouchMove" @touchend="handleTouchEnd"
         @scroll.passive="updateScrollButtons">
         <div ref="carouselTrackRef" class="carousel-track">
           <div v-for="project in teamProjects" :key="project.id" class="carousel-item">
-            <a :href="project.githubLink && project.githubLink !== '#' ? project.githubLink : 'javascript:void(0)'"
-              :target="project.githubLink && project.githubLink !== '#' ? '_blank' : '_self'" rel="noopener noreferrer"
-              class="project-card-link" :class="{ 'in-development': !project.image }"
-              @click="(e) => handleCardClick(e, project.githubLink)">
+            <div class="project-card-link" :class="{ 'in-development': !project.image }">
               <ProjectCard :title="project.title" :description="project.description" :tags="project.tags"
                 :image="project.image" placeholderText="In Development" />
-            </a>
+            </div>
           </div>
         </div>
       </div>
@@ -42,8 +38,9 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, nextTick } from 'vue';
+import { ref } from 'vue';
 import ProjectCard from '../components/ui/ProjectCard.vue';
+import { useCardCarousel } from '@/composables/useCardCarousel';
 
 const teamProjects = ref([
   {
@@ -52,9 +49,8 @@ const teamProjects = ref([
     description:
       'A mobile app designed for browsing and purchasing unique souvenirs, handcrafted gifts, and local treasures.',
     tags: ['Flutter', 'Dart', 'NestJS', 'MongoDB', 'MongoDB Compass'],
-    githubLink: 'https://github.com/mocha2222/Gift-Store', // <-- Add your link here
-    image: new URL('@/assets/images/gift-souvenirs-store.png', import.meta.url)
-      .href,
+    githubLink: '#',
+    image: new URL('../assets/images/gift_souvenir.png', import.meta.url).href,
   },
   {
     id: 2,
@@ -62,8 +58,8 @@ const teamProjects = ref([
     description:
       'A web application built for people who love travelling for sharing experiences and tips.',
     tags: ['Vue.js', 'NestJS', 'PostgreSQL'],
-    githubLink: 'https://github.com/Smart-Travel-Discovery-Trip-Planner/', // <-- Add your link here
-    image: new URL('@/assets/images/trip-planner.png', import.meta.url).href,
+    githubLink: '#',
+    image: new URL('../assets/images/smart_travel.png', import.meta.url).href,
   },
   {
     id: 3,
@@ -71,7 +67,7 @@ const teamProjects = ref([
     description:
       'A web application designed for universities to manage student internships, mentor evaluations, and progress reports.',
     tags: ['Spring Boot', 'MySQL', 'Java'],
-    githubLink: 'https://github.com/GitheTrunk/SIMS', // <-- Add your link here
+    githubLink: '#',
     image: new URL(
       '@/assets/images/internship_management_system.png',
       import.meta.url,
@@ -95,225 +91,19 @@ const teamProjects = ref([
   },
 ]);
 
-const carouselContainerRef = ref(null);
-const carouselTrackRef = ref(null);
-const canScrollLeft = ref(false);
-const canScrollRight = ref(true);
-
-const isMouseDown = ref(false);
-const isDragging = ref(false);
-const hasDragged = ref(false);
-let startX = 0;
-let lastWalk = 0;
-let startScrollLeft = 0;
-let dragStartIndex = 0;
-
-const getCards = () => {
-  if (!carouselTrackRef.value) return [];
-  return Array.from(carouselTrackRef.value.children);
-};
-
-const getCardOffset = (index) => {
-  const cards = getCards();
-  if (!cards.length) return 0;
-  const clamped = Math.max(0, Math.min(index, cards.length - 1));
-  return cards[clamped].offsetLeft - cards[0].offsetLeft;
-};
-
-const getCurrentCardIndex = (scrollPos) => {
-  const cards = getCards();
-  if (!cards.length) return 0;
-  const baseOffset = cards[0].offsetLeft;
-  let closestIndex = 0;
-  let minDiff = Infinity;
-  cards.forEach((card, idx) => {
-    const offset = card.offsetLeft - baseOffset;
-    const diff = Math.abs(scrollPos - offset);
-    if (diff < minDiff) {
-      minDiff = diff;
-      closestIndex = idx;
-    }
-  });
-  return closestIndex;
-};
-
-const scrollToCard = (index) => {
-  const container = carouselContainerRef.value;
-  const cards = getCards();
-  if (!container || !cards.length) return;
-  const targetIndex = Math.max(0, Math.min(index, cards.length - 1));
-  const targetLeft = getCardOffset(targetIndex);
-  container.scrollTo({
-    left: targetLeft,
-    behavior: 'smooth',
-  });
-};
-
-const updateScrollButtons = () => {
-  if (!carouselContainerRef.value) return;
-  const el = carouselContainerRef.value;
-  const maxScrollLeft = el.scrollWidth - el.clientWidth;
-  canScrollLeft.value = el.scrollLeft > 5;
-  canScrollRight.value = maxScrollLeft > 0 && el.scrollLeft < maxScrollLeft - 5;
-};
-
-const nextSlide = () => {
-  if (!carouselContainerRef.value) return;
-  const currentIndex = getCurrentCardIndex(carouselContainerRef.value.scrollLeft);
-  scrollToCard(currentIndex + 1);
-};
-
-const prevSlide = () => {
-  if (!carouselContainerRef.value) return;
-  const currentIndex = getCurrentCardIndex(carouselContainerRef.value.scrollLeft);
-  scrollToCard(currentIndex - 1);
-};
-
-const handleMouseDown = (e) => {
-  if (e.button !== 0 || !carouselContainerRef.value) return;
-  isMouseDown.value = true;
-  hasDragged.value = false;
-  lastWalk = 0;
-  startX = e.pageX - carouselContainerRef.value.offsetLeft;
-  startScrollLeft = carouselContainerRef.value.scrollLeft;
-  dragStartIndex = getCurrentCardIndex(startScrollLeft);
-};
-
-const handleMouseMove = (e) => {
-  if (!isMouseDown.value || !carouselContainerRef.value) return;
-  const x = e.pageX - carouselContainerRef.value.offsetLeft;
-  const walk = x - startX;
-  lastWalk = walk;
-  if (Math.abs(walk) > 5) {
-    isDragging.value = true;
-    hasDragged.value = true;
-    const minScroll = getCardOffset(dragStartIndex - 1);
-    const maxScroll = getCardOffset(dragStartIndex + 1);
-    const nextScroll = Math.max(minScroll, Math.min(maxScroll, startScrollLeft - walk));
-    carouselContainerRef.value.scrollLeft = nextScroll;
-  }
-};
-
-const handleMouseUp = () => {
-  if (!isMouseDown.value) return;
-  isMouseDown.value = false;
-  const wasDragging = isDragging.value;
-  const walk = lastWalk;
-  isDragging.value = false;
-  lastWalk = 0;
-  if (wasDragging) {
-    if (walk < -35) {
-      scrollToCard(dragStartIndex + 1);
-    } else if (walk > 35) {
-      scrollToCard(dragStartIndex - 1);
-    } else {
-      scrollToCard(dragStartIndex);
-    }
-  }
-  setTimeout(() => {
-    hasDragged.value = false;
-  }, 60);
-};
-
-const handleMouseLeave = () => {
-  if (isMouseDown.value) {
-    handleMouseUp();
-  }
-};
-
-// Touch Handlers (One swipe = One card only)
-let touchStartX = 0;
-let touchStartY = 0;
-let touchScrollLeft = 0;
-let touchStartIndex = 0;
-let lastTouchDiffX = 0;
-let isHorizontalTouch = false;
-
-const handleTouchStart = (e) => {
-  if (!carouselContainerRef.value) return;
-  touchStartX = e.touches[0].clientX;
-  touchStartY = e.touches[0].clientY;
-  touchScrollLeft = carouselContainerRef.value.scrollLeft;
-  touchStartIndex = getCurrentCardIndex(touchScrollLeft);
-  lastTouchDiffX = 0;
-  isHorizontalTouch = false;
-};
-
-const handleTouchMove = (e) => {
-  if (!carouselContainerRef.value) return;
-  const touchCurrentX = e.touches[0].clientX;
-  const touchCurrentY = e.touches[0].clientY;
-  const diffX = touchStartX - touchCurrentX;
-  const diffY = touchStartY - touchCurrentY;
-
-  if (!isHorizontalTouch && Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 6) {
-    isHorizontalTouch = true;
-    isDragging.value = true;
-  }
-
-  if (isHorizontalTouch) {
-    if (e.cancelable) {
-      e.preventDefault();
-    }
-    lastTouchDiffX = diffX;
-    const minScroll = getCardOffset(touchStartIndex - 1);
-    const maxScroll = getCardOffset(touchStartIndex + 1);
-    const nextScroll = Math.max(minScroll, Math.min(maxScroll, touchScrollLeft + diffX));
-    carouselContainerRef.value.scrollLeft = nextScroll;
-  }
-};
-
-const handleTouchEnd = () => {
-  if (!carouselContainerRef.value) return;
-  const wasHorizontal = isHorizontalTouch;
-  const diffX = lastTouchDiffX;
-  isDragging.value = false;
-  isHorizontalTouch = false;
-  lastTouchDiffX = 0;
-  if (wasHorizontal) {
-    if (diffX > 35) {
-      scrollToCard(touchStartIndex + 1);
-    } else if (diffX < -35) {
-      scrollToCard(touchStartIndex - 1);
-    } else {
-      scrollToCard(touchStartIndex);
-    }
-  }
-  updateScrollButtons();
-};
-
-const handleCardClick = (e, link) => {
-  if (hasDragged.value || link === '#' || !link) {
-    e.preventDefault();
-    if (hasDragged.value) {
-      e.stopPropagation();
-    }
-  }
-};
-
-let resizeObserver = null;
-
-onMounted(() => {
-  nextTick(() => {
-    updateScrollButtons();
-    if (typeof ResizeObserver !== 'undefined' && carouselContainerRef.value) {
-      resizeObserver = new ResizeObserver(() => {
-        updateScrollButtons();
-      });
-      resizeObserver.observe(carouselContainerRef.value);
-    }
-  });
-  window.addEventListener('mouseup', handleMouseUp);
-  window.addEventListener('resize', updateScrollButtons);
-});
-
-onUnmounted(() => {
-  window.removeEventListener('mouseup', handleMouseUp);
-  window.removeEventListener('resize', updateScrollButtons);
-  if (resizeObserver) {
-    resizeObserver.disconnect();
-  }
-});
+const {
+  containerRef: carouselContainerRef,
+  trackRef: carouselTrackRef,
+  canScrollLeft,
+  canScrollRight,
+  isDragging,
+  updateScrollButtons,
+  prevSlide,
+  nextSlide,
+  handleMouseDown,
+  handleMouseMove,
+  handleMouseLeave,
+} = useCardCarousel();
 </script>
 
 <style scoped>
@@ -429,11 +219,11 @@ onUnmounted(() => {
 @media (min-width: 1025px) and (hover: hover) {
   .project-card-link:hover {
     z-index: 10;
-    transform: scale(1.03);
+    transform: scale(1.015);
   }
 
   .project-card-link:active {
-    transform: scale(0.98);
+    transform: scale(0.99);
     transition-duration: 0.15s;
   }
 }
@@ -484,6 +274,7 @@ onUnmounted(() => {
 
 @media (max-width: 1024px) {
   .viewport-section {
+    min-height: calc(100dvh - var(--navbar-height, 48px));
     padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
   }
 

@@ -3,7 +3,7 @@
     <div class="contact-container">
       <h1 class="page-title">Consider Hiring Meeeeeee!</h1>
       <p class="description page-description">
-        Looking for a motivated developer who writes clean code, learns fast, and has subscriptions to pay? Let's talk!
+        Feel free to reach out if you would like to discuss a project, collaboration, or developer opportunity.
       </p>
 
       <form class="contact-form" @submit.prevent="submitForm">
@@ -170,6 +170,16 @@ const submitForm = async () => {
   outline: none;
 }
 
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus,
+.form-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #e8f0fe inset;
+  box-shadow: 0 0 0 1000px #e8f0fe inset;
+  -webkit-text-fill-color: #111827;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
 .btn-green {
   background-color: #f671ff;
   color: #ffffff;
@@ -193,7 +203,7 @@ const submitForm = async () => {
 
 @media (max-width: 1024px) {
   .viewport-section {
-    min-height: calc(100svh - var(--navbar-height, 48px));
+    min-height: calc(100dvh - var(--navbar-height, 48px));
     padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) calc(50px + env(safe-area-inset-bottom, 0px));
   }
 }

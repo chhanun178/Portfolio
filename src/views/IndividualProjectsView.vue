@@ -3,78 +3,37 @@
     <div class="content-wrapper">
       <h1 class="page-title">Individual Projects</h1>
       <p class="page-description">
-        Solo builds where I acted as developer, designer, and QA tester—and everyone surprisingly agreed on the
-        deadlines.
+        Personal web applications and interactive projects built independently to practice interface design, application logic, and responsive layouts.
       </p>
 
-      <div
-        ref="carouselContainerRef"
-        class="carousel-viewport"
-        :class="{ 'is-dragging': isDragging }"
-        @mousedown="handleMouseDown"
-        @mousemove="handleMouseMove"
-        @mouseleave="handleMouseLeave"
-        @touchstart="handleTouchStart"
-        @touchmove="handleTouchMove"
-        @touchend="handleTouchEnd"
-        @scroll.passive="updateScrollButtons"
-      >
+      <div ref="carouselContainerRef" class="carousel-viewport" :class="{ 'is-dragging': isDragging }"
+        @mousedown="handleMouseDown" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave"
+        @scroll.passive="updateScrollButtons">
         <div ref="carouselTrackRef" class="carousel-track">
-          <div
-            v-for="project in teamProjects"
-            :key="project.id"
-            class="carousel-item"
-          >
-            <a
-              :href="project.githubLink"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="project-card-link"
-              @click="(e) => handleCardClick(e, project.githubLink)"
-            >
-              <ProjectCard
-                :title="project.title"
-                :description="project.description"
-                :tags="project.tags"
-                :image="project.image"
-              />
+          <div v-for="project in teamProjects" :key="project.id" class="carousel-item">
+            <div class="project-card-link">
+              <ProjectCard :title="project.title" :description="project.description" :tags="project.tags"
+                :image="project.image" />
+            </div>
+            <a v-if="project.appLink" :href="project.appLink" :target="project.appLink !== '#' ? '_blank' : '_self'"
+              rel="noopener noreferrer" class="see-app-link"
+              @click="(e) => project.appLink === '#' && e.preventDefault()">
+              <span>{{ project.appLinkLabel || 'See the app' }}</span>
             </a>
           </div>
         </div>
       </div>
 
       <div class="carousel-nav-buttons">
-        <button
-          class="nav-circle-btn"
-          :disabled="!canScrollLeft"
-          @click="prevSlide"
-          aria-label="Previous project"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="2.5"
-            stroke="currentColor"
-            class="nav-icon"
-          >
+        <button class="nav-circle-btn" :disabled="!canScrollLeft" @click="prevSlide" aria-label="Previous project">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+            stroke="currentColor" class="nav-icon">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
           </svg>
         </button>
-        <button
-          class="nav-circle-btn"
-          :disabled="!canScrollRight"
-          @click="nextSlide"
-          aria-label="Next project"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="2.5"
-            stroke="currentColor"
-            class="nav-icon"
-          >
+        <button class="nav-circle-btn" :disabled="!canScrollRight" @click="nextSlide" aria-label="Next project">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+            stroke="currentColor" class="nav-icon">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
           </svg>
         </button>
@@ -84,17 +43,28 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, nextTick } from 'vue';
+import { ref } from 'vue';
 import ProjectCard from '../components/ui/ProjectCard.vue';
+import { useCardCarousel } from '@/composables/useCardCarousel';
 
 const teamProjects = ref([
+  {
+    id: 10,
+    title: 'Gallery Album',
+    description:
+      'A curated photography gallery web app featuring themed albums, an interactive lightbox viewer, and camera EXIF metadata.',
+    tags: ['Vue.js', 'Nuxt', 'TypeScript', 'Tailwind CSS'],
+    githubLink: '#',
+    appLink: 'https://galleryalbum.noychhanun.site/album/golden-hour',
+    image: new URL('../assets/images/gallery_album.png', import.meta.url).href,
+  },
   {
     id: 1,
     title: 'Omnifood',
     description:
       'An automated food subscription website dedicated to delivering healthy, personalized meals every single day.',
-    tags: ['HTML', 'CSS', 'JavaScript'],
-    githubLink: 'https://github.com/chhanun178/Omnifood-Project',
+    tags: ['JavaScript', 'CSS', 'HTML'],
+    githubLink: '#',
     image: new URL('../assets/images/omnifood-project.png', import.meta.url)
       .href,
   },
@@ -104,7 +74,7 @@ const teamProjects = ref([
     description:
       'A classic logic-based browser game challenging players to deduce a secret mystery number with real-time score tracking.',
     tags: ['JavaScript', 'HTML', 'CSS'],
-    githubLink: 'https://github.com/chhanun178/Guess-My-Number-Game',
+    githubLink: '#',
     image: new URL('../assets/images/guess-my-number.jpg', import.meta.url).href,
   },
   {
@@ -113,18 +83,36 @@ const teamProjects = ref([
     description:
       'A dynamic two-player dice rolling game featuring interactive score tracking, turn switching, and responsive controls.',
     tags: ['JavaScript', 'HTML', 'CSS'],
-    githubLink: 'https://github.com/chhanun178/Dice-Rolling-Game',
+    githubLink: '#',
     image: new URL('../assets/images/dice-rolling.PNG', import.meta.url).href,
   },
   {
-    id: 2,
-    title: 'Learning Resource App',
+    id: 8,
+    title: 'Bankist Web',
     description:
-      'A web application designed for students and educators to organize, store, and share learning resources online.',
+      'A modern digital banking landing page featuring smooth scrolling, tabbed operations, lazy-loaded visuals, and interactive testimonials.',
+    tags: ['JavaScript', 'CSS', 'HTML'],
+    githubLink: '#', // <-- Add your link here
+    image: new URL('../assets/images/bankist_app.png', import.meta.url).href,
+  },
+  {
+    id: 11,
+    title: 'Bankist App',
+    description:
+      'An interactive banking dashboard featuring balance summaries, transaction history, money transfers, loan requests, and account login.',
+    tags: ['JavaScript', 'HTML', 'CSS'],
+    githubLink: '#',
+    image: new URL('../assets/images/bankist.png', import.meta.url).href,
+  },
+  {
+    id: 9,
+    title: 'Learning English',
+    description:
+      'An interactive English learning website featuring step-by-step grammar lessons, reading exercises, and dark mode support.',
     tags: ['Vue.js', 'JavaScript', 'CSS', 'HTML'],
-    githubLink: 'https://github.com/chhanun178/Learning-Resource-App',
-    image: new URL('../assets/images/learning-resource-app.png', import.meta.url)
-      .href,
+    githubLink: '#',
+    appLink: 'https://www.englishforfun.site/',
+    image: new URL('../assets/images/english_for_fun.png', import.meta.url).href,
   },
   {
     id: 3,
@@ -132,7 +120,7 @@ const teamProjects = ref([
     description:
       'A web application built to connect expert tutors with students seeking personalized one-on-one learning sessions.',
     tags: ['Vue.js', 'JavaScript', 'Vuex', 'Vue Router', 'Firebase'],
-    githubLink: 'https://github.com/chhanun178/coach-finder',
+    githubLink: '#',
     image: new URL('../assets/images/coach-finder.PNG', import.meta.url).href,
   },
   {
@@ -141,8 +129,20 @@ const teamProjects = ref([
     description:
       'An interactive browser game where players engage in turn-based combat against a formidable virtual monster.',
     tags: ['JavaScript', 'HTML', 'CSS'],
-    githubLink: 'https://github.com/chhanun178/Monster-Slayer-Game',
+    githubLink: '#',
+    appLink: 'https://monsterslayer.noychhanun.site/',
+    appLinkLabel: 'Play the game',
     image: new URL('../assets/images/monster-slayer.PNG', import.meta.url).href,
+  },
+  {
+    id: 2,
+    title: 'Learning Resource App',
+    description:
+      'A web application designed for students and educators to organize, store, and share learning resources online.',
+    tags: ['Vue.js', 'JavaScript', 'CSS', 'HTML'],
+    githubLink: '#',
+    image: new URL('../assets/images/learning-resource-app.png', import.meta.url)
+      .href,
   },
   {
     id: 7,
@@ -153,235 +153,22 @@ const teamProjects = ref([
     githubLink: '#', // <-- Add your link here
     image: new URL('../assets/images/apple-store.png', import.meta.url).href,
   },
-  {
-    id: 8,
-    title: 'Bankist App',
-    description:
-      'A modern banking application interface featuring simulated fund transfers, loan requests, and account activity tracking.',
-    tags: ['JavaScript', 'CSS', 'HTML', 'Vue.js'],
-    githubLink: '#', // <-- Add your link here
-  },
+
 ]);
 
-const carouselContainerRef = ref(null);
-const carouselTrackRef = ref(null);
-const canScrollLeft = ref(false);
-const canScrollRight = ref(true);
-
-const isMouseDown = ref(false);
-const isDragging = ref(false);
-const hasDragged = ref(false);
-let startX = 0;
-let lastWalk = 0;
-let startScrollLeft = 0;
-let dragStartIndex = 0;
-
-const getCards = () => {
-  if (!carouselTrackRef.value) return [];
-  return Array.from(carouselTrackRef.value.children);
-};
-
-const getCardOffset = (index) => {
-  const cards = getCards();
-  if (!cards.length) return 0;
-  const clamped = Math.max(0, Math.min(index, cards.length - 1));
-  return cards[clamped].offsetLeft - cards[0].offsetLeft;
-};
-
-const getCurrentCardIndex = (scrollPos) => {
-  const cards = getCards();
-  if (!cards.length) return 0;
-  const baseOffset = cards[0].offsetLeft;
-  let closestIndex = 0;
-  let minDiff = Infinity;
-  cards.forEach((card, idx) => {
-    const offset = card.offsetLeft - baseOffset;
-    const diff = Math.abs(scrollPos - offset);
-    if (diff < minDiff) {
-      minDiff = diff;
-      closestIndex = idx;
-    }
-  });
-  return closestIndex;
-};
-
-const scrollToCard = (index) => {
-  const container = carouselContainerRef.value;
-  const cards = getCards();
-  if (!container || !cards.length) return;
-  const targetIndex = Math.max(0, Math.min(index, cards.length - 1));
-  const targetLeft = getCardOffset(targetIndex);
-  container.scrollTo({
-    left: targetLeft,
-    behavior: 'smooth',
-  });
-};
-
-const updateScrollButtons = () => {
-  if (!carouselContainerRef.value) return;
-  const el = carouselContainerRef.value;
-  const maxScrollLeft = el.scrollWidth - el.clientWidth;
-  canScrollLeft.value = el.scrollLeft > 5;
-  canScrollRight.value = maxScrollLeft > 0 && el.scrollLeft < maxScrollLeft - 5;
-};
-
-const nextSlide = () => {
-  if (!carouselContainerRef.value) return;
-  const currentIndex = getCurrentCardIndex(carouselContainerRef.value.scrollLeft);
-  scrollToCard(currentIndex + 1);
-};
-
-const prevSlide = () => {
-  if (!carouselContainerRef.value) return;
-  const currentIndex = getCurrentCardIndex(carouselContainerRef.value.scrollLeft);
-  scrollToCard(currentIndex - 1);
-};
-
-const handleMouseDown = (e) => {
-  if (e.button !== 0 || !carouselContainerRef.value) return;
-  isMouseDown.value = true;
-  hasDragged.value = false;
-  lastWalk = 0;
-  startX = e.pageX - carouselContainerRef.value.offsetLeft;
-  startScrollLeft = carouselContainerRef.value.scrollLeft;
-  dragStartIndex = getCurrentCardIndex(startScrollLeft);
-};
-
-const handleMouseMove = (e) => {
-  if (!isMouseDown.value || !carouselContainerRef.value) return;
-  const x = e.pageX - carouselContainerRef.value.offsetLeft;
-  const walk = x - startX;
-  lastWalk = walk;
-  if (Math.abs(walk) > 5) {
-    isDragging.value = true;
-    hasDragged.value = true;
-    const minScroll = getCardOffset(dragStartIndex - 1);
-    const maxScroll = getCardOffset(dragStartIndex + 1);
-    const nextScroll = Math.max(minScroll, Math.min(maxScroll, startScrollLeft - walk));
-    carouselContainerRef.value.scrollLeft = nextScroll;
-  }
-};
-
-const handleMouseUp = () => {
-  if (!isMouseDown.value) return;
-  isMouseDown.value = false;
-  const wasDragging = isDragging.value;
-  const walk = lastWalk;
-  isDragging.value = false;
-  lastWalk = 0;
-  if (wasDragging) {
-    if (walk < -35) {
-      scrollToCard(dragStartIndex + 1);
-    } else if (walk > 35) {
-      scrollToCard(dragStartIndex - 1);
-    } else {
-      scrollToCard(dragStartIndex);
-    }
-  }
-  setTimeout(() => {
-    hasDragged.value = false;
-  }, 60);
-};
-
-const handleMouseLeave = () => {
-  if (isMouseDown.value) {
-    handleMouseUp();
-  }
-};
-
-// Touch Handlers (One swipe = One card only)
-let touchStartX = 0;
-let touchStartY = 0;
-let touchScrollLeft = 0;
-let touchStartIndex = 0;
-let lastTouchDiffX = 0;
-let isHorizontalTouch = false;
-
-const handleTouchStart = (e) => {
-  if (!carouselContainerRef.value) return;
-  touchStartX = e.touches[0].clientX;
-  touchStartY = e.touches[0].clientY;
-  touchScrollLeft = carouselContainerRef.value.scrollLeft;
-  touchStartIndex = getCurrentCardIndex(touchScrollLeft);
-  lastTouchDiffX = 0;
-  isHorizontalTouch = false;
-};
-
-const handleTouchMove = (e) => {
-  if (!carouselContainerRef.value) return;
-  const touchCurrentX = e.touches[0].clientX;
-  const touchCurrentY = e.touches[0].clientY;
-  const diffX = touchStartX - touchCurrentX;
-  const diffY = touchStartY - touchCurrentY;
-
-  if (!isHorizontalTouch && Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 6) {
-    isHorizontalTouch = true;
-    isDragging.value = true;
-  }
-
-  if (isHorizontalTouch) {
-    if (e.cancelable) {
-      e.preventDefault();
-    }
-    lastTouchDiffX = diffX;
-    const minScroll = getCardOffset(touchStartIndex - 1);
-    const maxScroll = getCardOffset(touchStartIndex + 1);
-    const nextScroll = Math.max(minScroll, Math.min(maxScroll, touchScrollLeft + diffX));
-    carouselContainerRef.value.scrollLeft = nextScroll;
-  }
-};
-
-const handleTouchEnd = () => {
-  if (!carouselContainerRef.value) return;
-  const wasHorizontal = isHorizontalTouch;
-  const diffX = lastTouchDiffX;
-  isDragging.value = false;
-  isHorizontalTouch = false;
-  lastTouchDiffX = 0;
-  if (wasHorizontal) {
-    if (diffX > 35) {
-      scrollToCard(touchStartIndex + 1);
-    } else if (diffX < -35) {
-      scrollToCard(touchStartIndex - 1);
-    } else {
-      scrollToCard(touchStartIndex);
-    }
-  }
-  updateScrollButtons();
-};
-
-const handleCardClick = (e, link) => {
-  if (hasDragged.value || link === '#' || !link) {
-    e.preventDefault();
-    if (hasDragged.value) {
-      e.stopPropagation();
-    }
-  }
-};
-
-let resizeObserver = null;
-
-onMounted(() => {
-  nextTick(() => {
-    updateScrollButtons();
-    if (typeof ResizeObserver !== 'undefined' && carouselContainerRef.value) {
-      resizeObserver = new ResizeObserver(() => {
-        updateScrollButtons();
-      });
-      resizeObserver.observe(carouselContainerRef.value);
-    }
-  });
-  window.addEventListener('mouseup', handleMouseUp);
-  window.addEventListener('resize', updateScrollButtons);
-});
-
-onUnmounted(() => {
-  window.removeEventListener('mouseup', handleMouseUp);
-  window.removeEventListener('resize', updateScrollButtons);
-  if (resizeObserver) {
-    resizeObserver.disconnect();
-  }
-});
+const {
+  containerRef: carouselContainerRef,
+  trackRef: carouselTrackRef,
+  canScrollLeft,
+  canScrollRight,
+  isDragging,
+  updateScrollButtons,
+  prevSlide,
+  nextSlide,
+  handleMouseDown,
+  handleMouseMove,
+  handleMouseLeave,
+} = useCardCarousel();
 </script>
 
 <style scoped>
@@ -461,7 +248,9 @@ onUnmounted(() => {
   flex-shrink: 0;
   width: 280px;
   max-width: 100%;
-  aspect-ratio: 3 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   position: relative;
@@ -475,11 +264,30 @@ onUnmounted(() => {
   position: relative;
   border-radius: 15px;
   width: 100%;
-  height: 100%;
+  aspect-ratio: 3 / 4;
   transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
   will-change: transform;
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.see-app-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.see-app-link:hover {
+  opacity: 0.7;
+  text-decoration: underline;
 }
 
 .project-card-link img {
@@ -497,11 +305,11 @@ onUnmounted(() => {
 @media (min-width: 1025px) and (hover: hover) {
   .project-card-link:hover {
     z-index: 10;
-    transform: scale(1.03);
+    transform: scale(1.015);
   }
 
   .project-card-link:active {
-    transform: scale(0.98);
+    transform: scale(0.99);
     transition-duration: 0.15s;
   }
 }
@@ -552,6 +360,7 @@ onUnmounted(() => {
 
 @media (max-width: 1024px) {
   .viewport-section {
+    min-height: calc(100dvh - var(--navbar-height, 48px));
     padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
   }
 

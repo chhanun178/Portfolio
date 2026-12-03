@@ -1,8 +1,7 @@
 <template>
   <div class="project-card">
     <div class="card-image-area">
-      <img v-if="image" :src="image" :alt="title" class="project-image" />
-      <div v-else class="image-placeholder">{{ placeholderText || 'In Development' }}</div>
+      <img :src="image || inDevelopmentImg" :alt="title" class="project-image" />
     </div>
 
     <div class="card-content">
@@ -21,6 +20,8 @@
 </template>
 
 <script setup>
+import inDevelopmentImg from '@/assets/images/in_development.png';
+
 defineProps({
   title: {
     type: String,
@@ -75,7 +76,6 @@ defineProps({
   font-family: 'Google Sans', sans-serif;
   font-weight: 600;
   font-size: 1.05rem;
-  letter-spacing: 0.02em;
 }
 
 .project-image {

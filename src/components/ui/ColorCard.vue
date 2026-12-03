@@ -38,15 +38,14 @@ defineProps({
   text-align: center;
   font-weight: 600;
   font-size: 0.95rem;
-  letter-spacing: 0.2px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
   user-select: none;
 }
 
 .color-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
   cursor: pointer;
 }
 
