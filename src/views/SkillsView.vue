@@ -9,8 +9,8 @@
       <!-- Section 1: Top Feature Carousel Cards (Apple Style) -->
       <div class="carousel-container">
         <div ref="carouselRef" class="carousel-viewport" :class="{ 'is-dragging': isDragging }"
-          @mousedown="handleMouseDown" @mousemove="handleMouseMove" @mouseup="handleMouseUp"
-          @mouseleave="handleMouseLeave" @scroll.passive="onCarouselScroll">
+          @mousedown="handleMouseDown" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave"
+          @scroll.passive="onCarouselScroll">
           <div ref="carouselTrackRef" class="carousel-track">
             <div v-for="card in skillCards" :key="card.id" class="showcase-card">
               <!-- Card Visual Preview Area -->
@@ -178,7 +178,6 @@ const {
   nextSlide: scrollNext,
   handleMouseDown,
   handleMouseMove,
-  handleMouseUp,
   handleMouseLeave,
 } = useCardCarousel();
 
@@ -237,13 +236,14 @@ const isAtEnd = computed(() => !canScrollRight.value);
 
 .carousel-viewport {
   width: calc(100% + 80px);
-  margin: -10px -40px -16px -40px;
-  padding: 10px 0 18px 0;
+  margin: -24px -40px -16px -40px;
+  padding: 24px 0 24px 0;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   scroll-padding: 0 40px;
+  -webkit-overflow-scrolling: touch;
   cursor: grab;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -279,6 +279,28 @@ const isAtEnd = computed(() => !canScrollRight.value);
   scroll-snap-stop: always;
   display: flex;
   flex-direction: column;
+  position: relative;
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.carousel-viewport.is-dragging .showcase-card {
+  pointer-events: none;
+  cursor: grabbing;
+}
+
+@media (min-width: 1025px) and (hover: hover) {
+  .showcase-card:hover {
+    z-index: 10;
+    transform: scale(1.015);
+  }
+
+  .showcase-card:active {
+    transform: scale(0.99);
+    transition-duration: 0.15s;
+  }
 }
 
 /* Visual Card Preview Container */
@@ -475,8 +497,8 @@ const isAtEnd = computed(() => !canScrollRight.value);
 
   .carousel-viewport {
     width: calc(100% + var(--page-pad-x, 16px) * 2);
-    margin: -10px calc(var(--page-pad-x, 16px) * -1) -16px calc(var(--page-pad-x, 16px) * -1);
-    padding: 10px 0 18px 0;
+    margin: -24px calc(var(--page-pad-x, 16px) * -1) -16px calc(var(--page-pad-x, 16px) * -1);
+    padding: 24px 0 24px 0;
     scroll-padding: 0 var(--page-pad-x, 16px);
   }
 
@@ -492,8 +514,8 @@ const isAtEnd = computed(() => !canScrollRight.value);
 
   .carousel-viewport {
     width: calc(100% + 32px);
-    margin: -10px -16px -16px -16px;
-    padding: 10px 0 18px 0;
+    margin: -24px -16px -16px -16px;
+    padding: 24px 0 24px 0;
     scroll-padding: 0 16px;
   }
 
