@@ -3,7 +3,8 @@
     <div class="content-wrapper">
       <h1 class="page-title">Individual Projects</h1>
       <p class="page-description">
-        Personal web applications and interactive projects built independently to practice interface design, application logic, and responsive layouts.
+        Personal web applications and interactive projects built independently to practice interface design, application
+        logic, and responsive layouts.
       </p>
 
       <div ref="carouselContainerRef" class="carousel-viewport" :class="{ 'is-dragging': isDragging }"

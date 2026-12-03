@@ -3,7 +3,8 @@
     <div class="content-wrapper">
       <h1 class="page-title">Technical Skills</h1>
       <p class="page-description">
-        A practical overview of the languages, frameworks, and tools I use to build web applications, mobile apps, and APIs.
+        A practical overview of the languages, frameworks, and tools I use to build web applications, mobile apps, and
+        APIs.
       </p>
 
       <!-- Section 1: Top Feature Carousel Cards (Apple Style) -->
@@ -30,7 +31,8 @@
 
         <!-- Carousel Navigation Controls -->
         <div class="carousel-nav-row">
-          <button class="nav-circle-btn" :disabled="!canScrollLeft" @click="scrollPrev" aria-label="Previous skill card">
+          <button class="nav-circle-btn" :disabled="!canScrollLeft" @click="scrollPrev"
+            aria-label="Previous skill card">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
               stroke="currentColor" class="nav-icon">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -254,7 +256,6 @@ const isAtEnd = computed(() => !canScrollRight.value);
   display: none;
 }
 
-.carousel-viewport:active,
 .carousel-viewport.is-dragging {
   cursor: grabbing;
   scroll-behavior: auto;
@@ -280,8 +281,6 @@ const isAtEnd = computed(() => !canScrollRight.value);
   display: flex;
   flex-direction: column;
   position: relative;
-  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
-  will-change: transform;
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -289,18 +288,6 @@ const isAtEnd = computed(() => !canScrollRight.value);
 .carousel-viewport.is-dragging .showcase-card {
   pointer-events: none;
   cursor: grabbing;
-}
-
-@media (min-width: 1025px) and (hover: hover) {
-  .showcase-card:hover {
-    z-index: 10;
-    transform: scale(1.015);
-  }
-
-  .showcase-card:active {
-    transform: scale(0.99);
-    transition-duration: 0.15s;
-  }
 }
 
 /* Visual Card Preview Container */
