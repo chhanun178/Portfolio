@@ -3,7 +3,8 @@
     <div class="content-wrapper">
       <h1 class="page-title">Team Projects</h1>
       <p class="page-description">
-        Collaborative web and mobile applications built alongside teammates, focusing on shared architecture, clear workflows, and reliable delivery.
+        Collaborative web and mobile applications built alongside teammates, focusing on shared architecture, clear
+        workflows, and reliable delivery.
       </p>
 
       <div ref="carouselContainerRef" class="carousel-viewport" :class="{ 'is-dragging': isDragging }"
@@ -12,8 +13,8 @@
         <div ref="carouselTrackRef" class="carousel-track">
           <div v-for="project in teamProjects" :key="project.id" class="carousel-item">
             <div class="project-card-link" :class="{ 'in-development': !project.image }">
-              <ProjectCard :title="project.title" :description="project.description" :tags="project.tags"
-                :image="project.image" placeholderText="In Development" />
+              <ProjectCard :title="project.title" :description="project.description" :image="project.image"
+                :app-link="project.appLink" :state="project.state" placeholderText="In Development" />
             </div>
           </div>
         </div>
@@ -50,6 +51,8 @@ const teamProjects = ref([
       'A mobile app designed for browsing and purchasing unique souvenirs, handcrafted gifts, and local treasures.',
     tags: ['Flutter', 'Dart', 'NestJS', 'MongoDB', 'MongoDB Compass'],
     githubLink: '#',
+    appLink: '#',
+    state: 'coming-soon',
     image: new URL('../assets/images/gift_souvenir.png', import.meta.url).href,
   },
   {
@@ -59,6 +62,8 @@ const teamProjects = ref([
       'A web application built for people who love travelling for sharing experiences and tips.',
     tags: ['Vue.js', 'NestJS', 'PostgreSQL'],
     githubLink: '#',
+    appLink: '#',
+    state: 'coming-soon',
     image: new URL('../assets/images/smart_travel.png', import.meta.url).href,
   },
   {
@@ -68,6 +73,8 @@ const teamProjects = ref([
       'A web application designed for universities to manage student internships, mentor evaluations, and progress reports.',
     tags: ['Spring Boot', 'MySQL', 'Java'],
     githubLink: '#',
+    appLink: '#',
+    state: 'closed',
     image: new URL(
       '@/assets/images/internship_management_system.png',
       import.meta.url,
@@ -80,6 +87,8 @@ const teamProjects = ref([
       'A multi-vendor marketplace web platform connecting pet owners and stores, featuring store management and direct messaging.',
     tags: ['Vue.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Socket.io'],
     githubLink: '#',
+    appLink: '#',
+    state: 'in-development',
   },
   {
     id: 5,
@@ -88,6 +97,8 @@ const teamProjects = ref([
       'An educational mobile adventure game teaching Khmer vocabulary and word formation through interactive character-matching puzzles.',
     tags: ['Flutter', 'Dart', 'NestJS'],
     githubLink: '#',
+    appLink: '#',
+    state: 'in-development',
   },
 ]);
 

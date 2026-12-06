@@ -15,6 +15,8 @@ const SINGLE_SELECTORS = [
   '.viewport-section .marquee-viewport',
   '.viewport-section .carousel-nav-row',
   '.viewport-section .carousel-nav-buttons',
+  '.viewport-section .soft-skills-stage',
+  '.viewport-section .soft-skills-controls',
   '.viewport-section .contact-form',
 ];
 

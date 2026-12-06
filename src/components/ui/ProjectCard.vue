@@ -10,19 +10,29 @@
         {{ description }}
       </p>
 
-      <div v-if="tags && tags.length" class="tags-container">
-        <span v-for="tag in tags" :key="tag" class="tag">
-          {{ tag }}
-        </span>
-      </div>
+      <a v-if="resolvedState === 'preview'" :href="hasValidLink ? appLink : '#'" :target="hasValidLink ? '_blank' : '_self'"
+        rel="noopener noreferrer" class="card-action-btn preview-btn"
+        @click="(e) => { e.stopPropagation(); if (!hasValidLink) e.preventDefault(); }">
+        {{ stateMeta.label }}
+      </a>
+      <span v-else class="card-action-btn" :class="stateMeta.className" aria-disabled="true">
+        {{ stateMeta.label }}
+      </span>
     </div>
   </div>
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import inDevelopmentImg from '@/assets/images/in_development.png';
 
-defineProps({
+const normalizeState = (val) =>
+  String(val || '')
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, '-');
+
+const props = defineProps({
   title: {
     type: String,
     required: true,
@@ -35,6 +45,21 @@ defineProps({
     type: String,
     default: '',
   },
+  appLink: {
+    type: String,
+    default: '',
+  },
+  state: {
+    type: String,
+    default: '',
+    validator: (val) =>
+      ['', 'preview', 'coming-soon', 'closed', 'in-development', 'upcoming'].includes(
+        String(val || '')
+          .trim()
+          .toLowerCase()
+          .replace(/\s+/g, '-'),
+      ),
+  },
   tags: {
     type: Array,
     default: () => [],
@@ -44,6 +69,22 @@ defineProps({
     default: 'In Development',
   },
 });
+
+const STATE_CONFIG = {
+  preview: { label: 'Preview', className: 'preview-btn' },
+  'coming-soon': { label: 'Coming Soon', className: 'coming-soon-btn' },
+  'in-development': { label: 'In Development', className: 'in-development-btn' },
+  upcoming: { label: 'Upcoming', className: 'upcoming-btn' },
+  closed: { label: 'Closed', className: 'closed-btn' },
+};
+
+const hasValidLink = computed(() => Boolean(props.appLink && props.appLink !== '#'));
+const resolvedState = computed(() => {
+  const normalized = normalizeState(props.state);
+  if (normalized && STATE_CONFIG[normalized]) return normalized;
+  return hasValidLink.value ? 'preview' : 'coming-soon';
+});
+const stateMeta = computed(() => STATE_CONFIG[resolvedState.value]);
 </script>
 
 <style scoped>
@@ -109,33 +150,60 @@ defineProps({
   margin: 0 0 12px 0;
 }
 
-/* Technologies Row separated by a dot */
-.tags-container {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  row-gap: 0.35rem;
+/* Action Button anchored to the bottom of the card */
+.card-action-btn {
   margin-top: auto;
-  padding-top: 4px;
-}
-
-.tag {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  font-family: 'Google Sans', sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-  font-variation-settings: "GRAD" 0;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #111827;
-  line-height: 1.4;
+  justify-content: center;
+  user-select: none;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.tag:not(:last-child)::after {
-  content: '·';
-  margin: 0 0.45rem;
-  font-weight: 700;
-  color: #111827;
+.preview-btn {
+  background-color: #1e90ff;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.preview-btn:hover {
+  background-color: #187de0;
+}
+
+.preview-btn:active {
+  transform: scale(0.99);
+}
+
+.coming-soon-btn {
+  background-color: #82c4ff;
+  color: #0f172a;
+  cursor: default;
+}
+
+.in-development-btn {
+  background-color: #e9d5ff;
+  color: #0f172a;
+  cursor: default;
+}
+
+.upcoming-btn {
+  background-color: #c7d2fe;
+  color: #0f172a;
+  cursor: default;
+}
+
+.closed-btn {
+  background-color: #e5e7eb;
+  color: #4b5563;
+  cursor: default;
 }
 </style>

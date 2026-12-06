@@ -13,14 +13,9 @@
         <div ref="carouselTrackRef" class="carousel-track">
           <div v-for="project in teamProjects" :key="project.id" class="carousel-item">
             <div class="project-card-link">
-              <ProjectCard :title="project.title" :description="project.description" :tags="project.tags"
-                :image="project.image" />
+              <ProjectCard :title="project.title" :description="project.description" :image="project.image"
+                :app-link="project.appLink" :state="project.state" />
             </div>
-            <a v-if="project.appLink" :href="project.appLink" :target="project.appLink !== '#' ? '_blank' : '_self'"
-              rel="noopener noreferrer" class="see-app-link"
-              @click="(e) => project.appLink === '#' && e.preventDefault()">
-              <span>{{ project.appLinkLabel || 'See the app' }}</span>
-            </a>
           </div>
         </div>
       </div>
@@ -57,6 +52,7 @@ const teamProjects = ref([
     tags: ['Vue.js', 'Nuxt', 'TypeScript', 'Tailwind CSS'],
     githubLink: '#',
     appLink: 'https://galleryalbum.noychhanun.site/album/golden-hour',
+    state: 'preview',
     image: new URL('../assets/images/gallery_album.png', import.meta.url).href,
   },
   {
@@ -66,6 +62,8 @@ const teamProjects = ref([
       'An automated food subscription website dedicated to delivering healthy, personalized meals every single day.',
     tags: ['JavaScript', 'CSS', 'HTML'],
     githubLink: '#',
+    appLink: '#',
+    state: 'coming-soon',
     image: new URL('../assets/images/omnifood-project.png', import.meta.url)
       .href,
   },
@@ -76,6 +74,8 @@ const teamProjects = ref([
       'A classic logic-based browser game challenging players to deduce a secret mystery number with real-time score tracking.',
     tags: ['JavaScript', 'HTML', 'CSS'],
     githubLink: '#',
+    appLink: '#',
+    state: 'upcoming',
     image: new URL('../assets/images/guess-my-number.jpg', import.meta.url).href,
   },
   {
@@ -85,6 +85,8 @@ const teamProjects = ref([
       'A dynamic two-player dice rolling game featuring interactive score tracking, turn switching, and responsive controls.',
     tags: ['JavaScript', 'HTML', 'CSS'],
     githubLink: '#',
+    appLink: '#',
+    state: 'coming-soon',
     image: new URL('../assets/images/dice-rolling.PNG', import.meta.url).href,
   },
   {
@@ -93,7 +95,9 @@ const teamProjects = ref([
     description:
       'A modern digital banking landing page featuring smooth scrolling, tabbed operations, lazy-loaded visuals, and interactive testimonials.',
     tags: ['JavaScript', 'CSS', 'HTML'],
-    githubLink: '#', // <-- Add your link here
+    githubLink: '#',
+    appLink: '#',
+    state: 'coming-soon',
     image: new URL('../assets/images/bankist_app.png', import.meta.url).href,
   },
   {
@@ -103,6 +107,8 @@ const teamProjects = ref([
       'An interactive banking dashboard featuring balance summaries, transaction history, money transfers, loan requests, and account login.',
     tags: ['JavaScript', 'HTML', 'CSS'],
     githubLink: '#',
+    appLink: '#',
+    state: 'coming-soon',
     image: new URL('../assets/images/bankist.png', import.meta.url).href,
   },
   {
@@ -113,6 +119,7 @@ const teamProjects = ref([
     tags: ['Vue.js', 'JavaScript', 'CSS', 'HTML'],
     githubLink: '#',
     appLink: 'https://www.englishforfun.site/',
+    state: 'preview',
     image: new URL('../assets/images/english_for_fun.png', import.meta.url).href,
   },
   {
@@ -122,6 +129,8 @@ const teamProjects = ref([
       'A web application built to connect expert tutors with students seeking personalized one-on-one learning sessions.',
     tags: ['Vue.js', 'JavaScript', 'Vuex', 'Vue Router', 'Firebase'],
     githubLink: '#',
+    appLink: '#',
+    state: 'coming-soon',
     image: new URL('../assets/images/coach-finder.PNG', import.meta.url).href,
   },
   {
@@ -133,6 +142,7 @@ const teamProjects = ref([
     githubLink: '#',
     appLink: 'https://monsterslayer.noychhanun.site/',
     appLinkLabel: 'Play the game',
+    state: 'preview',
     image: new URL('../assets/images/monster-slayer.PNG', import.meta.url).href,
   },
   {
@@ -142,6 +152,8 @@ const teamProjects = ref([
       'A web application designed for students and educators to organize, store, and share learning resources online.',
     tags: ['Vue.js', 'JavaScript', 'CSS', 'HTML'],
     githubLink: '#',
+    appLink: '#',
+    state: 'coming-soon',
     image: new URL('../assets/images/learning-resource-app.png', import.meta.url)
       .href,
   },
@@ -151,7 +163,9 @@ const teamProjects = ref([
     description:
       'An e-commerce storefront prototype designed for browsing and exploring official Apple devices with a sleek interface.',
     tags: ['Vue.js', 'Firebase', 'HTML', 'CSS'],
-    githubLink: '#', // <-- Add your link here
+    githubLink: '#',
+    appLink: '#',
+    state: 'coming-soon',
     image: new URL('../assets/images/apple-store.png', import.meta.url).href,
   },
 

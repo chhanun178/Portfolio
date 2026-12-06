@@ -416,14 +416,14 @@ const isAtEnd = computed(() => !canScrollRight.value);
   padding-right: 16px;
 }
 
-/* Continuous smooth left-to-right animation */
+/* Continuous smooth right-to-left animation */
 @keyframes marquee-scroll {
   0% {
-    transform: translateX(-33.333333%);
+    transform: translateX(0);
   }
 
   100% {
-    transform: translateX(0);
+    transform: translateX(-33.333333%);
   }
 }
 

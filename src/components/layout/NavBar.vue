@@ -92,6 +92,7 @@ const handleToggleClick = () => {
 const navItems = [
   { id: 'about', label: 'About Me' },
   { id: 'skills', label: 'Skills' },
+  { id: 'softskills', label: 'Soft Skills' },
   { id: 'teamprojects', label: 'Team Projects' },
   { id: 'individualprojects', label: 'Individual Projects' },
   { id: 'creative', label: 'Creative Work' },

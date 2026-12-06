@@ -1,6 +1,7 @@
 <script setup>
 import AboutMe from './AboutMe.vue';
 import SkillsView from './SkillsView.vue';
+import SoftSkillsView from './SoftSkillsView.vue';
 import TeamProjectsView from './TeamProjectsView.vue';
 import IndividualProjectsView from './IndividualProjectsView.vue';
 import CreativeView from './CreativeView.vue';
@@ -17,6 +18,7 @@ useScrollReveal();
   <div class="homepage-wrapper">
     <AboutMe id="about" />
     <SkillsView id="skills" />
+    <SoftSkillsView id="softskills" />
     <TeamProjectsView id="teamprojects" />
     <IndividualProjectsView id="individualprojects" />
     <CreativeView id="creative" />
