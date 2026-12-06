@@ -29,7 +29,7 @@
         </button>
       </div>
       <!-- Top-Right Action: Language Switcher (EN / KH) -->
-      <div class="nav-lang-actions">
+      <div v-if="showLanguageToggle" class="nav-lang-actions">
         <button type="button" class="lang-toggle" :class="{ 'is-kh': isKhmer }" role="switch" :aria-checked="isKhmer"
           @click="toggleLanguage" :title="isKhmer ? 'Switch to English' : 'ប្តូរទៅភាសាខ្មែរ'"
           :aria-label="isKhmer ? 'Switch to English' : 'Switch to Khmer'">
@@ -69,6 +69,7 @@ import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
 import { isGrayTheme, toggleTheme } from '@/composables/useTheme';
 import { isKhmer, toggleLanguage, t } from '@/composables/useLanguage';
 
+const showLanguageToggle = false;
 const isMenuOpen = ref(false);
 const activeSection = ref('about');
 
