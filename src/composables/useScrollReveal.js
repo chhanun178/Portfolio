@@ -27,8 +27,8 @@ const GROUP_SELECTORS = [
   '.viewport-section .tools-grid',
 ];
 
-const STAGGER_MS = 120;
-const MAX_STAGGER_STEPS = 5;
+const STAGGER_MS = 140;
+const MAX_STAGGER_STEPS = 6;
 
 export function useScrollReveal() {
   let observer = null;
@@ -40,7 +40,7 @@ export function useScrollReveal() {
 
   const handleEntries = (entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
+      if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
         entry.target.classList.add('is-revealed');
         observer.unobserve(entry.target);
       }
@@ -49,21 +49,29 @@ export function useScrollReveal() {
 
   const init = async () => {
     await nextTick();
-    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
-    if (reducedMotion()) return;
+    if (typeof window === 'undefined') return;
+
+    const singleEls = document.querySelectorAll(SINGLE_SELECTORS.join(','));
+    const groupEls = document.querySelectorAll(GROUP_SELECTORS.join(','));
+
+    if (!('IntersectionObserver' in window) || reducedMotion()) {
+      singleEls.forEach((el) => el.classList.add('is-revealed'));
+      groupEls.forEach((group) => group.classList.add('is-revealed'));
+      return;
+    }
 
     observer = new IntersectionObserver(handleEntries, {
       root: null,
-      rootMargin: '0px 0px -6% 0px',
-      threshold: [0, 0.08],
+      rootMargin: '0px 0px -24px 0px',
+      threshold: 0.01,
     });
 
-    document.querySelectorAll(SINGLE_SELECTORS.join(',')).forEach((el) => {
+    singleEls.forEach((el) => {
       el.classList.add('reveal');
       observer.observe(el);
     });
 
-    document.querySelectorAll(GROUP_SELECTORS.join(',')).forEach((group) => {
+    groupEls.forEach((group) => {
       group.classList.add('reveal-group');
       Array.from(group.children).forEach((child, index) => {
         const step = Math.min(index, MAX_STAGGER_STEPS);
