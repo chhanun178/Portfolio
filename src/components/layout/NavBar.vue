@@ -67,9 +67,12 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
 import { isGrayTheme, toggleTheme } from '@/composables/useTheme';
-import { isKhmer, toggleLanguage, t } from '@/composables/useLanguage';
+import { isKhmer, toggleLanguage, setLanguage, t } from '@/composables/useLanguage';
 
 const showLanguageToggle = false;
+if (!showLanguageToggle) {
+  setLanguage('en');
+}
 const isMenuOpen = ref(false);
 const activeSection = ref('about');
 
