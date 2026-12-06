@@ -1,21 +1,21 @@
 <template>
-  <section class="viewport-section soft-skills-section" aria-label="Soft Skills">
+  <section ref="sectionRef" class="viewport-section soft-skills-section" aria-label="Soft Skills">
     <div class="content-wrapper">
-      <h1 class="page-title">Soft Skills</h1>
+      <h1 class="page-title">{{ t.softSkills.title }}</h1>
 
       <div class="soft-skills-stage">
         <!-- Left Arrow -->
         <button type="button" class="nav-arrow nav-arrow-left" @click="prevSkill" aria-label="Previous soft skill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <polyline points="15 18 9 12 15 6" />
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+            stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
           </svg>
         </button>
 
         <!-- Centered Editorial Slide -->
         <div class="soft-skills-content">
           <Transition :name="transitionName">
-            <div :key="currentSkill.eyebrow" class="soft-skill-slide">
+            <div :key="currentIndex" class="soft-skill-slide">
               <p class="skill-eyebrow">
                 {{ currentSkill.eyebrow }}
               </p>
@@ -33,9 +33,9 @@
 
         <!-- Right Arrow -->
         <button type="button" class="nav-arrow nav-arrow-right" @click="nextSkill" aria-label="Next soft skill">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6" />
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+            stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
           </svg>
         </button>
       </div>
@@ -58,7 +58,7 @@
               v-if="index === currentIndex"
               :key="timerKey"
               class="dot-progress"
-              :class="{ 'is-paused': isPaused }"
+              :class="{ 'is-paused': isPaused || !hasStarted }"
               :style="{
                 animationDuration: `${SLIDE_DURATION_MS}ms`,
                 animationDelay: `-${progressOffsetMs}ms`,
@@ -91,68 +91,43 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { t } from '@/composables/useLanguage';
 
-const softSkills = [
-  {
-    eyebrow: 'Creative Thinking & Curiosity',
-    headline: 'Always curious, always building.',
-    bodyBefore:
-      'I like trying out new ideas, playing around with different tools, and figuring out better ways to solve a problem —',
-    highlight: 'turning "what if?" into something real.',
-    bodyAfter:
-      'I enjoy learning things outside of class and testing ideas until they actually work.',
-  },
-  {
-    eyebrow: 'Self-Directed Learning & Adaptability',
-    headline: 'Pick things up fast and figure it out.',
-    bodyBefore:
-      'Whether it is Vue.js, photography, photo editing, or AI-assisted coding, I teach myself what I need and',
-    highlight: 'adjust quickly when tools or plans change.',
-    bodyAfter:
-      'New environments do not scare me — they usually end up being where I learn the most.',
-  },
-  {
-    eyebrow: 'Ownership & Responsibility',
-    headline: 'See things through, not just my own part.',
-    bodyBefore: 'I never just check off my own to-do list and walk away —',
-    highlight:
-      'I help organize the team, keep things moving, and care about how the whole project turns out.',
-    bodyAfter:
-      'If I say I will handle something, people can count on me to get it done properly.',
-  },
-  {
-    eyebrow: 'Attention to Detail & Quality Mindset',
-    headline: 'Sweat the small stuff that people feel.',
-    bodyBefore:
-      'From tweaking UI spacing in my portfolio to editing photos and polishing side projects,',
-    highlight: 'I am always looking for little ways to make the work cleaner.',
-    bodyAfter:
-      'Those tiny details are usually what separate something okay from something I am proud to share.',
-  },
-  {
-    eyebrow: 'Self-Awareness & Emotional Intelligence',
-    headline: 'Listen, reflect, and keep getting better.',
-    bodyBefore:
-      'I pay attention to what I do well, where I still fall short, and',
-    highlight: 'welcome honest feedback even when it challenges my own view.',
-    bodyAfter:
-      'Taking a step back to reflect helps me grow as a person and make better calls on my own.',
-  },
-];
+const softSkills = computed(() => t.value.softSkills.items);
 
 const SLIDE_DURATION_MS = 11000;
 
+const sectionRef = ref(null);
 const currentIndex = ref(0);
 const transitionName = ref('push-next');
 const isPaused = ref(false);
+const hasStarted = ref(false);
 const timerKey = ref(0);
 const progressOffsetMs = ref(0);
 
 let timeoutId = null;
-let slideStartedAt = Date.now();
+let slideStartedAt = 0;
 let elapsedBeforePauseMs = 0;
+let visibilityObserver = null;
 
-const currentSkill = computed(() => softSkills[currentIndex.value]);
+const currentSkill = computed(() => softSkills.value[currentIndex.value]);
+
+function disconnectObserver() {
+  if (visibilityObserver) {
+    visibilityObserver.disconnect();
+    visibilityObserver = null;
+  }
+}
+
+function startSlideshow() {
+  if (hasStarted.value) return;
+  hasStarted.value = true;
+  disconnectObserver();
+  elapsedBeforePauseMs = 0;
+  slideStartedAt = Date.now();
+  syncVisualBar(0);
+  scheduleNextTick();
+}
 
 function clearSlideTimeout() {
   if (timeoutId !== null) {
@@ -162,7 +137,7 @@ function clearSlideTimeout() {
 }
 
 function getCurrentElapsedMs() {
-  if (isPaused.value) {
+  if (!hasStarted.value || isPaused.value) {
     return elapsedBeforePauseMs;
   }
   return elapsedBeforePauseMs + (Date.now() - slideStartedAt);
@@ -175,21 +150,21 @@ function syncVisualBar(offsetMs = 0) {
 
 function scheduleNextTick() {
   clearSlideTimeout();
-  if (isPaused.value) return;
+  if (!hasStarted.value || isPaused.value) return;
 
   const remaining = Math.max(0, SLIDE_DURATION_MS - getCurrentElapsedMs());
   timeoutId = setTimeout(handleTimerTick, remaining);
 }
 
 function handleTimerTick() {
-  if (isPaused.value) return;
+  if (!hasStarted.value || isPaused.value) return;
 
   const totalElapsed = getCurrentElapsedMs();
   const steps = Math.max(1, Math.floor(totalElapsed / SLIDE_DURATION_MS));
   const remainder = totalElapsed % SLIDE_DURATION_MS;
 
   transitionName.value = 'push-next';
-  currentIndex.value = (currentIndex.value + steps) % softSkills.length;
+  currentIndex.value = (currentIndex.value + steps) % softSkills.value.length;
   elapsedBeforePauseMs = 0;
   slideStartedAt = Date.now() - remainder;
   syncVisualBar(remainder);
@@ -197,6 +172,10 @@ function handleTimerTick() {
 }
 
 function resetTimer() {
+  if (!hasStarted.value) {
+    hasStarted.value = true;
+    disconnectObserver();
+  }
   elapsedBeforePauseMs = 0;
   slideStartedAt = Date.now();
   syncVisualBar(0);
@@ -205,13 +184,13 @@ function resetTimer() {
 
 function nextSkill() {
   transitionName.value = 'push-next';
-  currentIndex.value = (currentIndex.value + 1) % softSkills.length;
+  currentIndex.value = (currentIndex.value + 1) % softSkills.value.length;
   resetTimer();
 }
 
 function prevSkill() {
   transitionName.value = 'push-prev';
-  currentIndex.value = (currentIndex.value - 1 + softSkills.length) % softSkills.length;
+  currentIndex.value = (currentIndex.value - 1 + softSkills.value.length) % softSkills.value.length;
   resetTimer();
 }
 
@@ -226,6 +205,10 @@ function goToSkill(index) {
 }
 
 function togglePlay() {
+  if (!hasStarted.value) {
+    startSlideshow();
+    return;
+  }
   if (isPaused.value) {
     isPaused.value = false;
     slideStartedAt = Date.now();
@@ -238,7 +221,7 @@ function togglePlay() {
 }
 
 function handleVisibilityChange() {
-  if (document.visibilityState !== 'visible' || isPaused.value) return;
+  if (document.visibilityState !== 'visible' || !hasStarted.value || isPaused.value) return;
 
   const totalElapsed = getCurrentElapsedMs();
   if (totalElapsed >= SLIDE_DURATION_MS) {
@@ -250,12 +233,25 @@ function handleVisibilityChange() {
 }
 
 onMounted(() => {
-  slideStartedAt = Date.now();
-  scheduleNextTick();
   document.addEventListener('visibilitychange', handleVisibilityChange);
+
+  if (typeof IntersectionObserver !== 'undefined' && sectionRef.value) {
+    visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          startSlideshow();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    visibilityObserver.observe(sectionRef.value);
+  } else {
+    startSlideshow();
+  }
 });
 
 onUnmounted(() => {
+  disconnectObserver();
   clearSlideTimeout();
   document.removeEventListener('visibilitychange', handleVisibilityChange);
 });
@@ -267,7 +263,7 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: var(--section-padding-top, 32px) 40px 60px;
+  padding: var(--section-padding-top, 32px) 16px 60px;
 }
 
 .content-wrapper {
@@ -284,7 +280,7 @@ onUnmounted(() => {
   font-weight: 600;
   text-align: left;
   margin-top: 0;
-  margin-bottom: 0;
+  margin-bottom: 8px;
 }
 
 .soft-skills-stage {
@@ -344,7 +340,7 @@ onUnmounted(() => {
   font-weight: 400;
   line-height: 1.55;
   letter-spacing: -0.01em;
-  color: #4b5563;
+  color: var(--text-secondary-color);
   max-width: 680px;
 }
 
@@ -354,31 +350,30 @@ onUnmounted(() => {
 }
 
 .nav-arrow {
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  border: 1px solid rgba(29, 29, 31, 0.12);
-  background: rgba(255, 255, 255, 0.9);
-  color: #1d1d1f;
-  display: inline-flex;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  color: #1f2937;
+  display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+  user-select: none;
 }
 
 .nav-arrow:hover {
-  background-color: #f5f5f7;
-  border-color: transparent;
-  transform: scale(1.05);
+  background: #ffffff;
+  transform: scale(1.08);
 }
 
 .nav-arrow:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
 
 .nav-arrow:focus-visible {
@@ -387,8 +382,8 @@ onUnmounted(() => {
 }
 
 .nav-arrow svg {
-  width: 20px;
-  height: 20px;
+  width: 15px;
+  height: 15px;
 }
 
 /* Simultaneous left/right push transitions */
@@ -443,8 +438,8 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  height: 44px;
-  padding: 0 20px;
+  height: 36px;
+  padding: 0 16px;
   border-radius: 999px;
   background-color: rgba(232, 232, 237, 0.85);
   backdrop-filter: blur(8px);
@@ -503,8 +498,8 @@ onUnmounted(() => {
 }
 
 .play-pause-btn {
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: none;
   border-radius: 50%;
@@ -537,17 +532,13 @@ onUnmounted(() => {
 }
 
 .play-pause-btn svg {
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 }
 
 @media (max-width: 1024px) {
   .soft-skills-section {
     padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
-  }
-
-  .page-title {
-    font-size: 32px;
   }
 
   .skill-body {
@@ -556,6 +547,10 @@ onUnmounted(() => {
 }
 
 @media (max-width: 768px) {
+  .soft-skills-section {
+    padding: var(--section-padding-top, 24px) 16px 44px;
+  }
+
   .soft-skills-stage {
     justify-content: center;
     padding-bottom: 0;

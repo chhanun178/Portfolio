@@ -1,9 +1,9 @@
 <template>
   <section class="viewport-section">
     <div class="contact-container">
-      <h1 class="page-title">Consider Hiring Meeeeeee!</h1>
+      <h1 class="page-title">{{ t.contact.title }}</h1>
       <p class="description page-description">
-        Feel free to reach out if you would like to discuss a project, collaboration, or developer opportunity.
+        {{ t.contact.description }}
       </p>
 
       <form class="contact-form" @submit.prevent="submitForm">
@@ -12,13 +12,13 @@
           <input v-model="honeypot" type="text" name="company_title" tabindex="-1" autocomplete="off" />
         </div>
 
-        <input v-model="form.name" type="text" placeholder="Name" class="form-input" maxlength="100" required />
-        <input v-model="form.email" type="email" placeholder="Email" class="form-input" maxlength="150" required />
-        <textarea v-model="form.message" placeholder="Message" rows="5" class="form-input" maxlength="2000"
+        <input v-model="form.name" type="text" :placeholder="t.contact.namePlaceholder" class="form-input" maxlength="100" required />
+        <input v-model="form.email" type="email" :placeholder="t.contact.emailPlaceholder" class="form-input" maxlength="150" required />
+        <textarea v-model="form.message" :placeholder="t.contact.messagePlaceholder" rows="5" class="form-input" maxlength="2000"
           required></textarea>
 
         <button type="submit" class="btn-green full-width" :disabled="isSubmitting">
-          {{ isSubmitting ? 'Sending...' : 'Send Message' }}
+          {{ isSubmitting ? t.contact.sendingButton : t.contact.sendButton }}
         </button>
       </form>
     </div>
@@ -30,6 +30,7 @@
 <script setup>
 import { ref } from 'vue';
 import SuccessModal from '@/components/modal/SuccessModal.vue';
+import { t } from '@/composables/useLanguage';
 
 // Reactive state for the form inputs
 const form = ref({
@@ -64,7 +65,7 @@ const submitForm = async () => {
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!sanitizedName || !sanitizedEmail || !sanitizedMessage || !emailRegex.test(sanitizedEmail)) {
-    alert('Please enter a valid name, email, and message.');
+    alert(t.value.contact.validationError);
     return;
   }
 
@@ -98,7 +99,7 @@ const submitForm = async () => {
     }, 7000);
   } catch (error) {
     console.error('Submission error:', error);
-    alert('Something went wrong. Please try again.');
+    alert(t.value.contact.submitError);
   } finally {
     isSubmitting.value = false;
   }
@@ -141,7 +142,7 @@ const submitForm = async () => {
   font-size: 1.05rem;
   text-align: center;
   line-height: 1.6;
-  color: #4b5563;
+  color: var(--text-secondary-color);
   margin: 8px auto 2rem;
   max-width: 100%;
 }
@@ -210,7 +211,7 @@ const submitForm = async () => {
 
 @media (max-width: 768px) {
   .viewport-section {
-    padding: var(--section-padding-top, 24px) 16px calc(44px + env(safe-area-inset-bottom, 0px));
+    padding: var(--section-padding-top, 24px) 16px calc(80px + env(safe-area-inset-bottom, 0px));
   }
 
   .contact-form {

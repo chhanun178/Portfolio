@@ -1,10 +1,9 @@
 <template>
   <section id="skills" class="viewport-section">
     <div class="content-wrapper">
-      <h1 class="page-title">Technical Skills</h1>
+      <h1 class="page-title">{{ t.skills.title }}</h1>
       <p class="page-description">
-        A practical overview of the languages, frameworks, and tools I use to build web applications, mobile apps, and
-        APIs.
+        {{ t.skills.description }}
       </p>
 
       <!-- Section 1: Top Feature Carousel Cards (Apple Style) -->
@@ -50,7 +49,7 @@
       <!-- Section 2: Seamless Infinite Marquee of All Programming Languages & Frameworks -->
       <div class="marquee-section">
         <div class="marquee-header">
-          <span class="marquee-title">Core Languages & Frameworks</span>
+          <span class="marquee-title">{{ t.skills.marqueeTitle }}</span>
         </div>
 
         <div class="marquee-viewport">
@@ -97,6 +96,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { useCardCarousel } from '@/composables/useCardCarousel';
+import { t } from '@/composables/useLanguage';
 
 import dashboardImg from '@/assets/skills/dashboard.png';
 import mobileImg from '@/assets/skills/mobile.png';
@@ -116,39 +116,39 @@ import cssLogo from '@/assets/images/css.PNG';
 import figmaLogo from '@/assets/images/figma.PNG';
 
 // 5 Specified Skill Fields as Apple-style Showcase Cards
-const skillCards = ref([
+const skillCards = computed(() => [
   {
     id: 'web',
-    title: 'Full-Stack Web Applications.',
-    description: 'Developing web applications using Vue.js, Node.js, and TypeScript, connecting interactive user interfaces with organized backend logic and state management.',
+    title: t.value.skills.cards.web.title,
+    description: t.value.skills.cards.web.description,
     bgGradient: '#ffffff',
     image: dashboardImg,
   },
   {
     id: 'mobile',
-    title: 'Full-Stack Mobile Applications.',
-    description: 'Building cross-platform mobile applications for iOS and Android with Flutter and Dart, focusing on smooth navigation, responsive layouts, and local data storage.',
+    title: t.value.skills.cards.mobile.title,
+    description: t.value.skills.cards.mobile.description,
     bgGradient: '#ffffff',
     image: mobileImg,
   },
   {
     id: 'design',
-    title: 'UI/UX Design & Implementation.',
-    description: 'Designing user interfaces and prototypes in Figma, then translating wireframes and reusable components into responsive web and mobile layouts.',
+    title: t.value.skills.cards.design.title,
+    description: t.value.skills.cards.design.description,
     bgGradient: '#ffffff',
     image: uxUiDesignImg,
   },
   {
     id: 'database',
-    title: 'Database Design & Management.',
-    description: 'Structuring and managing application data using relational and NoSQL databases like PostgreSQL and MongoDB to keep records organized and easy to query.',
+    title: t.value.skills.cards.database.title,
+    description: t.value.skills.cards.database.description,
     bgGradient: '#ffffff',
     image: databaseImg,
   },
   {
     id: 'api',
-    title: 'API Development & Integration.',
-    description: 'Creating and connecting RESTful APIs with NestJS and Node.js to handle client-server communication, data validation, and user authentication.',
+    title: t.value.skills.cards.api.title,
+    description: t.value.skills.cards.api.description,
     bgGradient: '#ffffff',
     image: apiTestingImg,
   },
@@ -219,7 +219,7 @@ const isAtEnd = computed(() => !canScrollRight.value);
 
 .page-description {
   font-size: 1.05rem;
-  color: #4b5563;
+  color: var(--text-secondary-color);
   line-height: 1.6;
   margin-top: 0;
   margin-bottom: 0;
@@ -326,7 +326,7 @@ const isAtEnd = computed(() => !canScrollRight.value);
 
 .caption-desc {
   font-weight: 400;
-  color: #4b5563;
+  color: var(--text-secondary-color);
 }
 
 /* Carousel Navigation Row */
@@ -390,7 +390,7 @@ const isAtEnd = computed(() => !canScrollRight.value);
   font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: #6b7280;
+  color: var(--text-secondary-color);
 }
 
 .marquee-viewport {
@@ -472,7 +472,7 @@ const isAtEnd = computed(() => !canScrollRight.value);
 
 .tech-role {
   font-size: 0.72rem;
-  color: #6b7280;
+  color: var(--text-secondary-color);
   font-weight: 500;
   line-height: 1.2;
 }

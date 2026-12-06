@@ -1,10 +1,9 @@
 <template>
   <section class="viewport-section">
     <div class="content-wrapper">
-      <h1 class="page-title">Individual Projects</h1>
+      <h1 class="page-title">{{ t.individualProjects.title }}</h1>
       <p class="page-description">
-        Personal web applications and interactive projects built independently to practice interface design, application
-        logic, and responsive layouts.
+        {{ t.individualProjects.description }}
       </p>
 
       <div ref="carouselContainerRef" class="carousel-viewport" :class="{ 'is-dragging': isDragging }"
@@ -39,16 +38,16 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { computed } from 'vue';
 import ProjectCard from '../components/ui/ProjectCard.vue';
 import { useCardCarousel } from '@/composables/useCardCarousel';
+import { t } from '@/composables/useLanguage';
 
-const teamProjects = ref([
+const teamProjects = computed(() => [
   {
     id: 10,
-    title: 'Gallery Album',
-    description:
-      'A curated photography gallery web app featuring themed albums, an interactive lightbox viewer, and camera EXIF metadata.',
+    title: t.value.individualProjects.items[10].title,
+    description: t.value.individualProjects.items[10].description,
     tags: ['Vue.js', 'Nuxt', 'TypeScript', 'Tailwind CSS'],
     githubLink: '#',
     appLink: 'https://galleryalbum.noychhanun.site/album/golden-hour',
@@ -56,22 +55,9 @@ const teamProjects = ref([
     image: new URL('../assets/images/gallery_album.png', import.meta.url).href,
   },
   {
-    id: 1,
-    title: 'Omnifood',
-    description:
-      'An automated food subscription website dedicated to delivering healthy, personalized meals every single day.',
-    tags: ['JavaScript', 'CSS', 'HTML'],
-    githubLink: '#',
-    appLink: '#',
-    state: 'coming-soon',
-    image: new URL('../assets/images/omnifood-project.png', import.meta.url)
-      .href,
-  },
-  {
     id: 5,
-    title: 'Guess My Number',
-    description:
-      'A classic logic-based browser game challenging players to deduce a secret mystery number with real-time score tracking.',
+    title: t.value.individualProjects.items[5].title,
+    description: t.value.individualProjects.items[5].description,
     tags: ['JavaScript', 'HTML', 'CSS'],
     githubLink: '#',
     appLink: '#',
@@ -80,9 +66,8 @@ const teamProjects = ref([
   },
   {
     id: 6,
-    title: 'Dice Rolling',
-    description:
-      'A dynamic two-player dice rolling game featuring interactive score tracking, turn switching, and responsive controls.',
+    title: t.value.individualProjects.items[6].title,
+    description: t.value.individualProjects.items[6].description,
     tags: ['JavaScript', 'HTML', 'CSS'],
     githubLink: '#',
     appLink: '#',
@@ -90,10 +75,20 @@ const teamProjects = ref([
     image: new URL('../assets/images/dice-rolling.PNG', import.meta.url).href,
   },
   {
+    id: 1,
+    title: t.value.individualProjects.items[1].title,
+    description: t.value.individualProjects.items[1].description,
+    tags: ['JavaScript', 'CSS', 'HTML'],
+    githubLink: '#',
+    appLink: '#',
+    state: 'coming-soon',
+    image: new URL('../assets/images/omnifood-project.png', import.meta.url)
+      .href,
+  },
+  {
     id: 8,
-    title: 'Bankist Web',
-    description:
-      'A modern digital banking landing page featuring smooth scrolling, tabbed operations, lazy-loaded visuals, and interactive testimonials.',
+    title: t.value.individualProjects.items[8].title,
+    description: t.value.individualProjects.items[8].description,
     tags: ['JavaScript', 'CSS', 'HTML'],
     githubLink: '#',
     appLink: '#',
@@ -102,9 +97,8 @@ const teamProjects = ref([
   },
   {
     id: 11,
-    title: 'Bankist App',
-    description:
-      'An interactive banking dashboard featuring balance summaries, transaction history, money transfers, loan requests, and account login.',
+    title: t.value.individualProjects.items[11].title,
+    description: t.value.individualProjects.items[11].description,
     tags: ['JavaScript', 'HTML', 'CSS'],
     githubLink: '#',
     appLink: '#',
@@ -113,9 +107,8 @@ const teamProjects = ref([
   },
   {
     id: 9,
-    title: 'Learning English',
-    description:
-      'An interactive English learning website featuring step-by-step grammar lessons, reading exercises, and dark mode support.',
+    title: t.value.individualProjects.items[9].title,
+    description: t.value.individualProjects.items[9].description,
     tags: ['Vue.js', 'JavaScript', 'CSS', 'HTML'],
     githubLink: '#',
     appLink: 'https://www.englishforfun.site/',
@@ -124,20 +117,18 @@ const teamProjects = ref([
   },
   {
     id: 3,
-    title: 'Coach Finder',
-    description:
-      'A web application built to connect expert tutors with students seeking personalized one-on-one learning sessions.',
+    title: t.value.individualProjects.items[3].title,
+    description: t.value.individualProjects.items[3].description,
     tags: ['Vue.js', 'JavaScript', 'Vuex', 'Vue Router', 'Firebase'],
     githubLink: '#',
-    appLink: '#',
-    state: 'coming-soon',
+    appLink: 'https://coachfinder.noychhanun.site/',
+    state: 'preview',
     image: new URL('../assets/images/coach-finder.PNG', import.meta.url).href,
   },
   {
     id: 4,
-    title: 'Monster Slayer',
-    description:
-      'An interactive browser game where players engage in turn-based combat against a formidable virtual monster.',
+    title: t.value.individualProjects.items[4].title,
+    description: t.value.individualProjects.items[4].description,
     tags: ['JavaScript', 'HTML', 'CSS'],
     githubLink: '#',
     appLink: 'https://monsterslayer.noychhanun.site/',
@@ -147,9 +138,8 @@ const teamProjects = ref([
   },
   {
     id: 2,
-    title: 'Learning Resource App',
-    description:
-      'A web application designed for students and educators to organize, store, and share learning resources online.',
+    title: t.value.individualProjects.items[2].title,
+    description: t.value.individualProjects.items[2].description,
     tags: ['Vue.js', 'JavaScript', 'CSS', 'HTML'],
     githubLink: '#',
     appLink: '#',
@@ -159,16 +149,14 @@ const teamProjects = ref([
   },
   {
     id: 7,
-    title: 'Apple Store (Building)',
-    description:
-      'An e-commerce storefront prototype designed for browsing and exploring official Apple devices with a sleek interface.',
+    title: t.value.individualProjects.items[7].title,
+    description: t.value.individualProjects.items[7].description,
     tags: ['Vue.js', 'Firebase', 'HTML', 'CSS'],
     githubLink: '#',
     appLink: '#',
     state: 'coming-soon',
     image: new URL('../assets/images/apple-store.png', import.meta.url).href,
   },
-
 ]);
 
 const {
@@ -216,7 +204,7 @@ const {
 
 .page-description {
   font-size: 1.05rem;
-  color: #4b5563;
+  color: var(--text-secondary-color);
   line-height: 1.6;
   margin-top: 0;
   margin-bottom: 24px;

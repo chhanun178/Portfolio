@@ -25,6 +25,7 @@
 <script setup>
 import { computed } from 'vue';
 import inDevelopmentImg from '@/assets/images/in_development.png';
+import { t } from '@/composables/useLanguage';
 
 const normalizeState = (val) =>
   String(val || '')
@@ -70,21 +71,21 @@ const props = defineProps({
   },
 });
 
-const STATE_CONFIG = {
-  preview: { label: 'Preview', className: 'preview-btn' },
-  'coming-soon': { label: 'Coming Soon', className: 'coming-soon-btn' },
-  'in-development': { label: 'In Development', className: 'in-development-btn' },
-  upcoming: { label: 'Upcoming', className: 'upcoming-btn' },
-  closed: { label: 'Closed', className: 'closed-btn' },
-};
+const STATE_CONFIG = computed(() => ({
+  preview: { label: t.value.projectStates.preview, className: 'preview-btn' },
+  'coming-soon': { label: t.value.projectStates['coming-soon'], className: 'coming-soon-btn' },
+  'in-development': { label: t.value.projectStates['in-development'], className: 'in-development-btn' },
+  upcoming: { label: t.value.projectStates.upcoming, className: 'upcoming-btn' },
+  closed: { label: t.value.projectStates.closed, className: 'closed-btn' },
+}));
 
 const hasValidLink = computed(() => Boolean(props.appLink && props.appLink !== '#'));
 const resolvedState = computed(() => {
   const normalized = normalizeState(props.state);
-  if (normalized && STATE_CONFIG[normalized]) return normalized;
+  if (normalized && STATE_CONFIG.value[normalized]) return normalized;
   return hasValidLink.value ? 'preview' : 'coming-soon';
 });
-const stateMeta = computed(() => STATE_CONFIG[resolvedState.value]);
+const stateMeta = computed(() => STATE_CONFIG.value[resolvedState.value]);
 </script>
 
 <style scoped>
@@ -184,8 +185,8 @@ const stateMeta = computed(() => STATE_CONFIG[resolvedState.value]);
 }
 
 .coming-soon-btn {
-  background-color: #82c4ff;
-  color: #0f172a;
+  background-color: #e5e7eb;
+  color: #4b5563;
   cursor: default;
 }
 

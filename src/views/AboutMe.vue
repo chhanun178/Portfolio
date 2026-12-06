@@ -5,14 +5,12 @@
       <div class="hero-content">
         <!-- Name on top left -->
         <h1 class="title hero-title reveal" :class="{ 'is-revealed': isVisible && isImageLoaded }">
-          NOY CHHANUN
+          {{ t.about.name }}
         </h1>
 
         <!-- Description on top left -->
         <p class="description hero-subtitle reveal" :class="{ 'is-revealed': isVisible && isImageLoaded }">
-          I am a Computer Science student aspiring to build premium Full-Stack Web Applications,
-          sleek Mobile Apps, and clean User Interfaces. I focus on writing maintainable code
-          and creating delightful user experiences.
+          {{ t.about.subtitle }}
         </p>
       </div>
     </div>
@@ -37,6 +35,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import profileImg from '@/assets/images/IMG_9650.AVIF';
+import { t } from '@/composables/useLanguage';
 
 const isVisible = ref(false);
 const isImageLoaded = ref(false);
@@ -115,7 +114,7 @@ onMounted(() => {
 }
 
 .description {
-  color: #1e293b;
+  color: var(--text-secondary-color);
   font-size: clamp(1.05rem, 1.4vw, 1.22rem);
   font-weight: 450;
   line-height: 1.7;

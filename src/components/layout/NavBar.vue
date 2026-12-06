@@ -17,39 +17,31 @@
         </a>
       </div>
 
-      <!-- Top-Right Action: Theme Switcher -->
+      <!-- Top-Left Action: Theme Switcher -->
       <div class="nav-actions">
-        <!-- Visual Modern Capsule Theme Switch (Without Text) -->
-        <button
-          type="button"
-          class="theme-toggle"
-          :class="{ 'is-gray': isGrayTheme }"
-          role="switch"
-          :aria-checked="isGrayTheme"
-          @click="handleToggleClick"
-          :title="isGrayTheme ? 'Switch to gradient backgrounds' : 'Switch to gray background'"
-          :aria-label="isGrayTheme ? 'Switch to gradient backgrounds' : 'Switch to gray background'"
-        >
-          <!-- Notch Indicators inside the Track -->
-          <span class="toggle-notch notch-left" aria-hidden="true"></span>
-          <span class="toggle-notch notch-right" aria-hidden="true"></span>
-
-          <!-- Sliding Thumb Capsule -->
-          <span class="toggle-thumb" aria-hidden="true">
-            <span class="thumb-solid"></span>
-            <span class="thumb-gradient"></span>
+        <button type="button" class="theme-toggle" :class="{ 'is-gray': isGrayTheme }" role="switch"
+          :aria-checked="isGrayTheme" @click="handleToggleClick"
+          :title="isGrayTheme ? 'Switch to gradient backgrounds' : 'Switch to white/gray background'"
+          :aria-label="isGrayTheme ? 'Switch to gradient backgrounds' : 'Switch to white/gray background'">
+          <span class="theme-knob" aria-hidden="true">
+            <span class="theme-knob-gradient"></span>
           </span>
+        </button>
+      </div>
+      <!-- Top-Right Action: Language Switcher (EN / KH) -->
+      <div class="nav-lang-actions">
+        <button type="button" class="lang-toggle" :class="{ 'is-kh': isKhmer }" role="switch" :aria-checked="isKhmer"
+          @click="toggleLanguage" :title="isKhmer ? 'Switch to English' : 'ប្តូរទៅភាសាខ្មែរ'"
+          :aria-label="isKhmer ? 'Switch to English' : 'Switch to Khmer'">
+          <span class="lang-option" :class="{ active: !isKhmer }">EN</span>
+          <span class="lang-option" :class="{ active: isKhmer }">KH</span>
+          <span class="lang-slider" aria-hidden="true"></span>
         </button>
       </div>
     </nav>
 
     <!-- Mobile & Tablet Slide-Out Left Drawer + Blurred Backdrop -->
-    <div
-      class="drawer-backdrop"
-      :class="{ 'is-open': isMenuOpen }"
-      @click="closeMenu"
-      aria-hidden="true"
-    ></div>
+    <div class="drawer-backdrop" :class="{ 'is-open': isMenuOpen }" @click="closeMenu" aria-hidden="true"></div>
 
     <aside class="mobile-drawer" :class="{ 'is-open': isMenuOpen }" aria-label="Mobile Navigation">
       <div class="drawer-header">
@@ -63,14 +55,8 @@
       </div>
 
       <div class="drawer-nav-list">
-        <a
-          v-for="item in navItems"
-          :key="item.id"
-          :href="`#${item.id}`"
-          class="drawer-nav-item"
-          :class="{ active: activeSection === item.id }"
-          @click="selectNav(item.id, $event)"
-        >
+        <a v-for="item in navItems" :key="item.id" :href="`#${item.id}`" class="drawer-nav-item"
+          :class="{ active: activeSection === item.id }" @click="selectNav(item.id, $event)">
           <span class="drawer-nav-label">{{ item.label }}</span>
         </a>
       </div>
@@ -79,8 +65,9 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, nextTick } from 'vue';
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
 import { isGrayTheme, toggleTheme } from '@/composables/useTheme';
+import { isKhmer, toggleLanguage, t } from '@/composables/useLanguage';
 
 const isMenuOpen = ref(false);
 const activeSection = ref('about');
@@ -89,17 +76,17 @@ const handleToggleClick = () => {
   toggleTheme();
 };
 
-const navItems = [
-  { id: 'about', label: 'About Me' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'softskills', label: 'Soft Skills' },
-  { id: 'teamprojects', label: 'Team Projects' },
-  { id: 'individualprojects', label: 'Individual Projects' },
-  { id: 'creative', label: 'Creative Work' },
+const navItems = computed(() => [
+  { id: 'about', label: t.value.nav.about },
+  { id: 'skills', label: t.value.nav.skills },
+  { id: 'softskills', label: t.value.nav.softskills },
+  { id: 'teamprojects', label: t.value.nav.teamprojects },
+  { id: 'individualprojects', label: t.value.nav.individualprojects },
+  { id: 'creative', label: t.value.nav.creative },
   // { id: 'entertainment', label: 'Entertainment' },
   // { id: 'movie', label: 'Movies' },
-  { id: 'contact', label: 'Contact' },
-];
+  { id: 'contact', label: t.value.nav.contact },
+]);
 
 const toggleMenu = () => {
   isMenuOpen.value = !isMenuOpen.value;
@@ -152,7 +139,7 @@ let scrollHandler = null;
 let rafId = null;
 
 const getSections = () => {
-  return navItems
+  return navItems.value
     .map((item) => document.getElementById(item.id))
     .filter(Boolean);
 };
@@ -287,7 +274,7 @@ onMounted(async () => {
 
   const hash = window.location.hash.replace('#', '');
   const currentScroll = window.scrollY || document.documentElement.scrollTop || 0;
-  if (hash && currentScroll > 120 && navItems.some((item) => item.id === hash)) {
+  if (hash && currentScroll > 120 && navItems.value.some((item) => item.id === hash)) {
     activeSection.value = hash;
   } else {
     activeSection.value = 'about';
@@ -334,16 +321,20 @@ onUnmounted(() => {
   align-items: center;
   gap: 2rem;
   padding: 0 1.5rem;
-  height: var(--navbar-height, 44px);
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
   background-color: rgba(255, 255, 255, 0.55);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   box-sizing: border-box;
+  overflow: hidden;
 
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
+  transform: translate3d(0, 0, 0);
   z-index: 100;
 }
 
@@ -423,10 +414,10 @@ onUnmounted(() => {
   font-variation-settings: 'wght' 650;
 }
 
-/* Top-Right Action Area */
+/* Top-Left Action Area */
 .nav-actions {
   position: absolute;
-  right: var(--toggle-offset, calc((var(--navbar-height, 40px) - 22px) / 2));
+  left: var(--toggle-offset, calc((var(--navbar-height, 44px) - 22px) / 2));
   top: 50%;
   transform: translateY(-50%);
   display: flex;
@@ -435,92 +426,125 @@ onUnmounted(() => {
   z-index: 102;
 }
 
-/* Visual Modern Capsule Theme Toggle (without text) - Compact Size */
-.theme-toggle {
+/* Top-Right Language Switcher */
+.nav-lang-actions {
+  position: absolute;
+  right: var(--toggle-offset, calc((var(--navbar-height, 44px) - 22px) / 2));
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  z-index: 102;
+}
+
+.lang-toggle {
   position: relative;
-  width: 44px;
-  height: 22px;
-  background-color: #49b350;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 64px;
+  height: 24px;
+  padding: 2px;
   border: none;
   border-radius: 9999px;
-  padding: 0;
-  margin: 0;
+  background-color: rgba(0, 0, 0, 0.06);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(0, 0, 0, 0.06);
   user-select: none;
   outline: none;
   -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.lang-toggle:focus-visible {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #1d1d1f;
+}
+
+.lang-option {
+  position: relative;
+  z-index: 2;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  color: #555;
+  transition: color 0.25s ease;
+}
+
+.lang-option.active {
+  color: #111;
+}
+
+.lang-slider {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  height: calc(100% - 4px);
+  border-radius: 9999px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  z-index: 1;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lang-toggle.is-kh .lang-slider {
+  transform: translateX(100%);
+}
+
+/* Color / White Theme Toggle (matching EN/KH toggle pill style) */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 46px;
+  height: 24px;
+  padding: 2px;
+  border: none;
+  border-radius: 9999px;
+  background-color: rgba(0, 0, 0, 0.06);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
   flex-shrink: 0;
 }
 
 .theme-toggle:focus-visible {
-  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #49b350;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #1d1d1f;
 }
 
-/* Vertical Notch Indicators inside Track */
-.toggle-notch {
-  position: absolute;
-  top: 50%;
-  width: 2px;
-  height: 8.5px;
-  background-color: rgba(255, 255, 255, 0.95);
-  border-radius: 999px;
-  transform: translateY(-50%);
-  pointer-events: none;
-  z-index: 1;
-}
-
-.notch-left {
-  left: 8px;
-}
-
-.notch-right {
-  right: 8px;
-}
-
-/* Sliding Thumb Capsule */
-.toggle-thumb {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 24px;
-  height: 18px;
-  border-radius: 9999px;
-  z-index: 2;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.08);
-  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform;
+.theme-knob {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
   overflow: hidden;
   transform: translate3d(0, 0, 0);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
-/* When in Gray Mode: Thumb slides to the right */
-.theme-toggle.is-gray .toggle-thumb {
-  transform: translate3d(16px, 0, 0);
-}
-
-/* Thumb Solid Layer (underneath) */
-.thumb-solid {
+.theme-knob-gradient {
   position: absolute;
   inset: 0;
-  background-color: #fdf6f6;
   border-radius: inherit;
-}
-
-/* Thumb Gradient Layer (soft pastel gradient from peach to lavender) */
-.thumb-gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #ffd1c1 0%, #ffc2d4 45%, #dec2fc 100%);
-  border-radius: inherit;
+  background: linear-gradient(180deg, #ff7078 0%, #d86aa3 55%, #b26bb8 100%);
   opacity: 1;
-  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* When in Gray Mode: Fade out the gradient to reveal solid off-white */
-.theme-toggle.is-gray .thumb-gradient {
+.theme-toggle.is-gray .theme-knob {
+  transform: translate3d(22px, 0, 0);
+}
+
+.theme-toggle.is-gray .theme-knob-gradient {
   opacity: 0;
 }
 
@@ -531,12 +555,14 @@ onUnmounted(() => {
   }
 }
 
-/* Mobile & Tablet View (<= 1024px): Sidebar drawer and hamburger removed; right-aligned theme switch */
+/* Mobile & Tablet View (<= 1024px): Sidebar drawer and hamburger removed; theme switch left, language switch right */
 @media (max-width: 1024px) {
   .navbar {
-    justify-content: flex-end;
+    justify-content: space-between;
     padding: 0 max(var(--page-pad-x, 16px), env(safe-area-inset-right, 0px)) 0 max(var(--page-pad-x, 16px), env(safe-area-inset-left, 0px));
-    height: var(--navbar-height, 48px);
+    height: 48px;
+    min-height: 48px;
+    max-height: 48px;
   }
 
   .hamburger {
@@ -547,7 +573,8 @@ onUnmounted(() => {
     display: none;
   }
 
-  .nav-actions {
+  .nav-actions,
+  .nav-lang-actions {
     position: static;
     transform: none;
     gap: 0.6rem;
@@ -667,34 +694,38 @@ onUnmounted(() => {
   }
 }
 
-@media (max-width: 440px) {
+/* Mobile View (<= 768px): Decrease top two toggles by 25% */
+@media (max-width: 768px) {
+  .lang-toggle {
+    width: 48px;
+    height: 18px;
+    padding: 1.5px;
+  }
+
+  .lang-option {
+    font-size: 8.25px;
+  }
+
+  .lang-slider {
+    top: 1.5px;
+    left: 1.5px;
+    width: calc(50% - 1.5px);
+    height: calc(100% - 3px);
+  }
+
   .theme-toggle {
-    width: 38px;
-    height: 19px;
+    width: 34.5px;
+    height: 18px;
+    padding: 1.5px;
   }
 
-  .toggle-thumb {
-    width: 20px;
+  .theme-knob {
+    width: 15px;
     height: 15px;
-    top: 2px;
-    left: 2px;
   }
 
-  .theme-toggle.is-gray .toggle-thumb {
-    transform: translate3d(14px, 0, 0);
-  }
-
-  .toggle-notch {
-    height: 7px;
-    width: 1.8px;
-  }
-
-  .notch-left {
-    left: 7px;
-  }
-
-  .notch-right {
-    right: 7px;
+  .theme-toggle.is-gray .theme-knob {
+    transform: translate3d(16.5px, 0, 0);
   }
 }
 </style>

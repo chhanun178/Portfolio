@@ -1,9 +1,9 @@
 <template>
   <section class="viewport-section">
     <div class="content-wrapper">
-      <h1 class="page-title">Creative Work</h1>
+      <h1 class="page-title">{{ t.creative.title }}</h1>
       <p class="page-description">
-        Photography and video editing projects exploring natural light, visual storytelling, and digital design tools.
+        {{ t.creative.description }}
       </p>
 
       <div class="creative-grid">
@@ -15,11 +15,11 @@
             </Transition>
           </div>
           <p class="creative-card-desc">
-            I love capturing natural light, quiet landscapes, and everyday moments through a lens—turning fleeting scenes into lasting stories.
+            {{ t.creative.photoDesc }}
           </p>
           <a href="https://galleryalbum.noychhanun.site/" target="_blank" rel="noopener noreferrer"
             class="see-more-link">
-            <span>See more images</span>
+            <span>{{ t.creative.seeMoreImages }}</span>
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
               stroke="currentColor" class="see-more-icon" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round"
@@ -33,11 +33,11 @@
             <img :src="videographyImages[currentVideoIndex]" class="images" alt="Videography Showcase" />
           </div>
           <p class="creative-card-desc">
-            I enjoy filming and editing short documentaries, blending pacing, sound, and color to bring travel memories to life.
+            {{ t.creative.videoDesc }}
           </p>
           <a href="https://youtu.be/13k95eMOuak?si=hyOwNX_zslKrgd8b" target="_blank" rel="noopener noreferrer"
             class="see-more-link">
-            <span>See the video</span>
+            <span>{{ t.creative.seeVideo }}</span>
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
               stroke="currentColor" class="see-more-icon" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round"
@@ -52,7 +52,7 @@
       <!-- Creative Tools Section (styled identically to Technical Skills) -->
       <div class="marquee-section">
         <div class="marquee-header">
-          <span class="marquee-title">Creative Tools & Apps</span>
+          <span class="marquee-title">{{ t.creative.marqueeTitle }}</span>
         </div>
 
         <div class="marquee-viewport">
@@ -98,6 +98,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
+import { t } from '@/composables/useLanguage';
 
 const photographyImages = ref([
   new URL('../assets/photography/sunrise.PNG', import.meta.url).href,
@@ -319,7 +320,7 @@ onUnmounted(() => {
 
 .page-description {
   font-size: 1.05rem;
-  color: #4b5563;
+  color: var(--text-secondary-color);
   line-height: 1.6;
   margin-top: 0;
   margin-bottom: 24px;
@@ -385,7 +386,7 @@ onUnmounted(() => {
 .creative-card-desc {
   font-size: 0.95rem;
   line-height: 1.5;
-  color: #4b5563;
+  color: var(--text-secondary-color);
   margin: 0.75rem 0 0;
 }
 
@@ -425,7 +426,7 @@ onUnmounted(() => {
   font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: #6b7280;
+  color: var(--text-secondary-color);
 }
 
 .marquee-viewport {
@@ -503,7 +504,7 @@ onUnmounted(() => {
 
 .tech-role {
   font-size: 0.72rem;
-  color: #6b7280;
+  color: var(--text-secondary-color);
   font-weight: 500;
   line-height: 1.2;
 }

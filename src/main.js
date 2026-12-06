@@ -4,9 +4,11 @@ import router from './router';
 import { safeHtmlDirective } from './utils/sanitize';
 import './assets/css/style.css';
 import { initTheme } from './composables/useTheme';
+import { initLanguage } from './composables/useLanguage';
 
-// Initialize theme preference before rendering
+// Initialize theme and language preferences before rendering
 initTheme();
+initLanguage();
 
 const app = createApp(App);
 

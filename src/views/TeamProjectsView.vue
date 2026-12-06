@@ -1,10 +1,9 @@
 <template>
   <section class="viewport-section">
     <div class="content-wrapper">
-      <h1 class="page-title">Team Projects</h1>
+      <h1 class="page-title">{{ t.teamProjects.title }}</h1>
       <p class="page-description">
-        Collaborative web and mobile applications built alongside teammates, focusing on shared architecture, clear
-        workflows, and reliable delivery.
+        {{ t.teamProjects.description }}
       </p>
 
       <div ref="carouselContainerRef" class="carousel-viewport" :class="{ 'is-dragging': isDragging }"
@@ -39,16 +38,16 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { computed } from 'vue';
 import ProjectCard from '../components/ui/ProjectCard.vue';
 import { useCardCarousel } from '@/composables/useCardCarousel';
+import { t } from '@/composables/useLanguage';
 
-const teamProjects = ref([
+const teamProjects = computed(() => [
   {
     id: 1,
-    title: 'Gift Souvenirs Store (Mobile Application)',
-    description:
-      'A mobile app designed for browsing and purchasing unique souvenirs, handcrafted gifts, and local treasures.',
+    title: t.value.teamProjects.items[1].title,
+    description: t.value.teamProjects.items[1].description,
     tags: ['Flutter', 'Dart', 'NestJS', 'MongoDB', 'MongoDB Compass'],
     githubLink: '#',
     appLink: '#',
@@ -57,9 +56,8 @@ const teamProjects = ref([
   },
   {
     id: 2,
-    title: 'Smart Travel Discovery Trip Planner (Web Application)',
-    description:
-      'A web application built for people who love travelling for sharing experiences and tips.',
+    title: t.value.teamProjects.items[2].title,
+    description: t.value.teamProjects.items[2].description,
     tags: ['Vue.js', 'NestJS', 'PostgreSQL'],
     githubLink: '#',
     appLink: '#',
@@ -68,9 +66,8 @@ const teamProjects = ref([
   },
   {
     id: 3,
-    title: 'Internship Management System (Web Application)',
-    description:
-      'A web application designed for universities to manage student internships, mentor evaluations, and progress reports.',
+    title: t.value.teamProjects.items[3].title,
+    description: t.value.teamProjects.items[3].description,
     tags: ['Spring Boot', 'MySQL', 'Java'],
     githubLink: '#',
     appLink: '#',
@@ -82,9 +79,8 @@ const teamProjects = ref([
   },
   {
     id: 4,
-    title: 'Pet Mall (Web Application)',
-    description:
-      'A multi-vendor marketplace web platform connecting pet owners and stores, featuring store management and direct messaging.',
+    title: t.value.teamProjects.items[4].title,
+    description: t.value.teamProjects.items[4].description,
     tags: ['Vue.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Socket.io'],
     githubLink: '#',
     appLink: '#',
@@ -92,9 +88,8 @@ const teamProjects = ref([
   },
   {
     id: 5,
-    title: 'The Tiger, Kid, and Elephant (Mobile App)',
-    description:
-      'An educational mobile adventure game teaching Khmer vocabulary and word formation through interactive character-matching puzzles.',
+    title: t.value.teamProjects.items[5].title,
+    description: t.value.teamProjects.items[5].description,
     tags: ['Flutter', 'Dart', 'NestJS'],
     githubLink: '#',
     appLink: '#',
@@ -147,7 +142,7 @@ const {
 
 .page-description {
   font-size: 1.05rem;
-  color: #4b5563;
+  color: var(--text-secondary-color);
   line-height: 1.6;
   margin-top: 0;
   margin-bottom: 24px;

@@ -530,7 +530,7 @@ onUnmounted(() => {
 
 .page-description {
   font-size: 1.05rem;
-  color: #4b5563;
+  color: var(--text-secondary-color);
   line-height: 1.6;
   margin-top: 0;
   margin-bottom: 24px;
