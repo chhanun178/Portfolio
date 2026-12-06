@@ -543,11 +543,15 @@ onUnmounted(() => {
 
 @media (max-width: 1024px) {
   .soft-skills-section {
-    padding: 20px var(--page-pad-x, 16px) 48px;
+    padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
   }
 
   .page-title {
     font-size: 32px;
+  }
+
+  .skill-body {
+    font-size: 1.05rem;
   }
 }
 

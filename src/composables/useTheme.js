@@ -1,26 +1,19 @@
 import { ref } from 'vue';
 
-const THEME_STORAGE_KEY = 'portfolio_theme_mode';
-
-// Reactive state: true for 'gray' (default), false for 'gradient'
+// Reactive state: true for 'gray/white' (default), false for 'gradient'
 export const isGrayTheme = ref(true);
 
 /**
- * Initialize theme from localStorage or fallback to default 'gray'.
+ * Always initialize the page in the white/gray background version on entry.
  */
 export function initTheme() {
   if (typeof window === 'undefined') return;
-  const saved = localStorage.getItem(THEME_STORAGE_KEY);
-  if (saved === 'gradient') {
-    setTheme(false);
-  } else {
-    setTheme(true);
-  }
+  setTheme(true);
 }
 
 /**
- * Switch theme between Gradients and Gray.
- * @param {boolean} gray - true for Gray mode, false for Gradient mode
+ * Switch theme between Gradients and Gray/White.
+ * @param {boolean} gray - true for Gray/White mode, false for Gradient mode
  */
 export function setTheme(gray) {
   isGrayTheme.value = Boolean(gray);
@@ -30,13 +23,11 @@ export function setTheme(gray) {
       if (document.body) {
         document.body.classList.add('theme-gray');
       }
-      localStorage.setItem(THEME_STORAGE_KEY, 'gray');
     } else {
       document.documentElement.classList.remove('theme-gray');
       if (document.body) {
         document.body.classList.remove('theme-gray');
       }
-      localStorage.setItem(THEME_STORAGE_KEY, 'gradient');
     }
   }
 }
