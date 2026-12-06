@@ -131,7 +131,7 @@ onMounted(() => {
   flex: 1;
   max-width: 500px;
   width: auto;
-  max-height: 74dvh;
+  max-height: 74svh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -147,7 +147,7 @@ onMounted(() => {
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: 74dvh;
+  max-height: 74svh;
   object-fit: contain;
   object-position: center;
   border-radius: 10px;

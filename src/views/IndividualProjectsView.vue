@@ -363,7 +363,7 @@ const {
 
 @media (max-width: 1024px) {
   .viewport-section {
-    min-height: calc(100dvh - var(--navbar-height, 48px));
+    min-height: calc(100svh - var(--navbar-height, 48px));
     padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
   }
 

@@ -446,9 +446,9 @@ onUnmounted(() => {
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  width: 64px;
-  height: 24px;
-  padding: 2px;
+  width: 70.4px;
+  height: 26.4px;
+  padding: 2.2px;
   border: none;
   border-radius: 9999px;
   background-color: rgba(0, 0, 0, 0.06);
@@ -469,7 +469,7 @@ onUnmounted(() => {
   position: relative;
   z-index: 2;
   font-family: 'Google Sans', sans-serif;
-  font-size: 11px;
+  font-size: 12.1px;
   font-weight: 600;
   line-height: 1;
   text-align: center;
@@ -483,10 +483,10 @@ onUnmounted(() => {
 
 .lang-slider {
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: calc(50% - 2px);
-  height: calc(100% - 4px);
+  top: 2.2px;
+  left: 2.2px;
+  width: calc(50% - 2.2px);
+  height: calc(100% - 4.4px);
   border-radius: 9999px;
   background-color: #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
@@ -503,9 +503,9 @@ onUnmounted(() => {
   position: relative;
   display: inline-flex;
   align-items: center;
-  width: 46px;
-  height: 24px;
-  padding: 2px;
+  width: 50.6px;
+  height: 26.4px;
+  padding: 2.2px;
   border: none;
   border-radius: 9999px;
   background-color: rgba(0, 0, 0, 0.06);
@@ -524,8 +524,8 @@ onUnmounted(() => {
 
 .theme-knob {
   position: relative;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background-color: #ffffff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
@@ -545,7 +545,7 @@ onUnmounted(() => {
 }
 
 .theme-toggle.is-gray .theme-knob {
-  transform: translate3d(22px, 0, 0);
+  transform: translate3d(24.2px, 0, 0);
 }
 
 .theme-toggle.is-gray .theme-knob-gradient {
@@ -701,35 +701,35 @@ onUnmounted(() => {
 /* Mobile View (<= 768px): Decrease top two toggles by 25% */
 @media (max-width: 768px) {
   .lang-toggle {
-    width: 48px;
-    height: 18px;
-    padding: 1.5px;
+    width: 52.8px;
+    height: 19.8px;
+    padding: 1.65px;
   }
 
   .lang-option {
-    font-size: 8.25px;
+    font-size: 9.075px;
   }
 
   .lang-slider {
-    top: 1.5px;
-    left: 1.5px;
-    width: calc(50% - 1.5px);
-    height: calc(100% - 3px);
+    top: 1.65px;
+    left: 1.65px;
+    width: calc(50% - 1.65px);
+    height: calc(100% - 3.3px);
   }
 
   .theme-toggle {
-    width: 34.5px;
-    height: 18px;
-    padding: 1.5px;
+    width: 37.95px;
+    height: 19.8px;
+    padding: 1.65px;
   }
 
   .theme-knob {
-    width: 15px;
-    height: 15px;
+    width: 16.5px;
+    height: 16.5px;
   }
 
   .theme-toggle.is-gray .theme-knob {
-    transform: translate3d(16.5px, 0, 0);
+    transform: translate3d(18.15px, 0, 0);
   }
 }
 </style>

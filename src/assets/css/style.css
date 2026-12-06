@@ -79,7 +79,7 @@ html {
 body {
   margin: 0;
   width: 100%;
-  min-height: 100dvh;
+  min-height: 100svh;
   overflow-x: clip;
   font-family:
     'Google Sans',
@@ -110,7 +110,7 @@ select {
 
 #app {
   width: 100%;
-  min-height: 100dvh;
+  min-height: 100svh;
 }
 
 .content-wrapper {
@@ -120,7 +120,7 @@ select {
 }
 
 .page-wrapper {
-  min-height: calc(100dvh - 80px);
+  min-height: calc(100svh - 80px);
   display: flex;
   flex-direction: column;
 }
