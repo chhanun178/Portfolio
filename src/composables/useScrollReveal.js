@@ -1,13 +1,13 @@
 import { onMounted, onUnmounted, nextTick } from 'vue';
 
 /**
- * Apple-style scroll reveal: text and cards softly fade in while sliding up
- * as they enter the viewport. Elements reset once they leave through the
- * bottom of the screen, so the effect replays every time you scroll down
- * to them again (without flickering when scrolling back up).
+ * Consistent top-to-bottom scroll reveal across all sections.
+ * Elements entering the viewport together are sorted vertically (top -> bottom,
+ * then left -> right) and assigned sequential `--reveal-step` indices so every
+ * block cascades smoothly in visual reading order.
  */
 
-// Single elements that fade in on their own
+// Individual elements observed directly
 const SINGLE_SELECTORS = [
   '.viewport-section .page-title',
   '.viewport-section .page-description',
@@ -17,18 +17,20 @@ const SINGLE_SELECTORS = [
   '.viewport-section .carousel-nav-buttons',
   '.viewport-section .soft-skills-stage',
   '.viewport-section .soft-skills-controls',
-  '.viewport-section .contact-form',
+  '.viewport-section .creative-column > *',
+  '.viewport-section .contact-form > .form-input',
+  '.viewport-section .contact-form > button',
 ];
 
-// Containers whose direct children (cards) fade in one after another
+// Horizontal track containers whose children cascade left-to-right when the track enters
 const GROUP_SELECTORS = [
   '.viewport-section .carousel-track',
-  '.viewport-section .creative-grid',
   '.viewport-section .tools-grid',
 ];
 
-const STAGGER_MS = 140;
-const MAX_STAGGER_STEPS = 6;
+const MAX_GROUP_STAGGER = 5;
+const MAX_BATCH_STEPS = 8;
+const ROW_TOLERANCE_PX = 8;
 
 export function useScrollReveal() {
   let observer = null;
@@ -38,12 +40,48 @@ export function useScrollReveal() {
     window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const revealElement = (el, step) => {
+    const clampedStep = Math.min(step, MAX_BATCH_STEPS);
+    if (el.classList.contains('reveal-group')) {
+      Array.from(el.children).forEach((child, index) => {
+        const childStep = Math.min(clampedStep + Math.min(index, MAX_GROUP_STAGGER), MAX_BATCH_STEPS);
+        child.style.setProperty('--reveal-step', String(childStep));
+      });
+    } else {
+      el.style.setProperty('--reveal-step', String(clampedStep));
+    }
+    el.classList.add('is-revealed');
+  };
+
   const handleEntries = (entries) => {
+    const aboveViewport = [];
+    const inViewport = [];
+
     entries.forEach((entry) => {
-      if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
-        entry.target.classList.add('is-revealed');
-        observer.unobserve(entry.target);
+      if (entry.boundingClientRect.bottom < 0) {
+        aboveViewport.push(entry);
+      } else if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+        inViewport.push(entry);
       }
+    });
+
+    aboveViewport.forEach((entry) => {
+      revealElement(entry.target, 0);
+      observer.unobserve(entry.target);
+    });
+
+    if (!inViewport.length) return;
+
+    // Sort strictly top-to-bottom, then left-to-right for items on the same row
+    inViewport.sort((a, b) => {
+      const topDiff = a.boundingClientRect.top - b.boundingClientRect.top;
+      if (Math.abs(topDiff) > ROW_TOLERANCE_PX) return topDiff;
+      return a.boundingClientRect.left - b.boundingClientRect.left;
+    });
+
+    inViewport.forEach((entry, index) => {
+      revealElement(entry.target, index);
+      observer.unobserve(entry.target);
     });
   };
 
@@ -51,8 +89,8 @@ export function useScrollReveal() {
     await nextTick();
     if (typeof window === 'undefined') return;
 
-    const singleEls = document.querySelectorAll(SINGLE_SELECTORS.join(','));
-    const groupEls = document.querySelectorAll(GROUP_SELECTORS.join(','));
+    const singleEls = Array.from(document.querySelectorAll(SINGLE_SELECTORS.join(',')));
+    const groupEls = Array.from(document.querySelectorAll(GROUP_SELECTORS.join(',')));
 
     if (!('IntersectionObserver' in window) || reducedMotion()) {
       singleEls.forEach((el) => el.classList.add('is-revealed'));
@@ -73,10 +111,6 @@ export function useScrollReveal() {
 
     groupEls.forEach((group) => {
       group.classList.add('reveal-group');
-      Array.from(group.children).forEach((child, index) => {
-        const step = Math.min(index, MAX_STAGGER_STEPS);
-        child.style.setProperty('--reveal-delay', `${step * STAGGER_MS}ms`);
-      });
       observer.observe(group);
     });
   };

@@ -4,19 +4,19 @@
     <div class="content-wrapper">
       <div class="hero-content">
         <!-- Name on top left -->
-        <h1 class="title hero-title reveal" :class="{ 'is-revealed': isVisible && isImageLoaded }">
+        <h1 class="title hero-title reveal" style="--reveal-step: 0" :class="{ 'is-revealed': isVisible && isImageLoaded }">
           {{ t.about.name }}
         </h1>
 
         <!-- Description on top left -->
-        <p class="description hero-subtitle reveal" :class="{ 'is-revealed': isVisible && isImageLoaded }">
+        <p class="description hero-subtitle reveal" style="--reveal-step: 1" :class="{ 'is-revealed': isVisible && isImageLoaded }">
           {{ t.about.subtitle }}
         </p>
       </div>
     </div>
 
     <!-- Profile image aligned side-by-side on desktop, top-centered on mobile -->
-    <div class="hero-image-wrapper reveal" :class="{ 'is-revealed': isVisible && isImageLoaded }">
+    <div class="hero-image-wrapper reveal" style="--reveal-step: 2" :class="{ 'is-revealed': isVisible && isImageLoaded }">
       <img
         ref="profileImgRef"
         :src="profileImg"

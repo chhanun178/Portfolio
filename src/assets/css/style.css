@@ -257,12 +257,19 @@ body.theme-gray .marquee-track::after,
 }
 
 /* ==========================================================================
-   Apple-style Scroll Reveal (text & cards fade in while sliding up)
+   Smooth Scroll Reveal (consistent top-to-bottom cascade across all views)
    Uses keyframe animations + the standalone `translate` property so it never
    overrides existing component transitions or transforms (hover effects, etc.)
    ========================================================================== */
-/* Opacity and movement run as two separate animations with their own easing:
-   the fade eases in gently, while the slide glides out and settles softly. */
+:root {
+  --reveal-distance: 22px;
+  --reveal-fade-duration: 1.15s;
+  --reveal-rise-duration: 1.4s;
+  --reveal-fade-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-rise-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --reveal-step-delay: 130ms;
+}
+
 @keyframes scroll-reveal-fade {
   from {
     opacity: 0;
@@ -275,7 +282,7 @@ body.theme-gray .marquee-track::after,
 
 @keyframes scroll-reveal-rise {
   from {
-    translate: 0 22px;
+    translate: 0 var(--reveal-distance);
   }
 
   to {
@@ -286,26 +293,17 @@ body.theme-gray .marquee-track::after,
 .reveal,
 .reveal-group>* {
   opacity: 0;
-  translate: 0 22px;
+  translate: 0 var(--reveal-distance);
   will-change: opacity, translate;
 }
 
 .reveal.is-revealed,
 .reveal-group.is-revealed>* {
+  --reveal-delay: calc(var(--reveal-step, 0) * var(--reveal-step-delay));
   animation:
-    scroll-reveal-fade 1.15s cubic-bezier(0.22, 1, 0.36, 1) both,
-    scroll-reveal-rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms);
-}
-
-/* Description and hero elements follow their title slightly later for a smooth cascade */
-.page-description.reveal.is-revealed,
-.hero-subtitle.reveal.is-revealed {
-  --reveal-delay: 180ms;
-}
-
-.hero-image-wrapper.reveal.is-revealed {
-  --reveal-delay: 280ms;
+    scroll-reveal-fade var(--reveal-fade-duration) var(--reveal-fade-ease) both,
+    scroll-reveal-rise var(--reveal-rise-duration) var(--reveal-rise-ease) both;
+  animation-delay: var(--reveal-delay), var(--reveal-delay);
 }
 
 @media (prefers-reduced-motion: reduce) {
