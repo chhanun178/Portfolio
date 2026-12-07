@@ -14,7 +14,7 @@
           <div ref="carouselTrackRef" class="carousel-track">
             <div v-for="card in skillCards" :key="card.id" class="showcase-card">
               <!-- Card Visual Preview Area -->
-              <div class="card-visual-frame" :style="{ background: card.bgGradient || '#ffffff' }">
+              <div class="card-visual-frame" :style="card.image ? undefined : { background: card.bgGradient || '#ffffff' }">
                 <img v-if="card.image" :src="card.image" :alt="card.title" class="skill-card-image" />
                 <component v-else-if="card.visual" :is="card.visual" />
               </div>
@@ -298,14 +298,12 @@ const isAtEnd = computed(() => !canScrollRight.value);
   overflow: hidden;
   position: relative;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.35);
 }
 
 .skill-card-image {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  background-color: #ffffff;
+  object-fit: cover;
   display: block;
   user-select: none;
   -webkit-user-drag: none;
