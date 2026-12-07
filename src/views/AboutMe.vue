@@ -4,19 +4,19 @@
     <div class="content-wrapper">
       <div class="hero-content">
         <!-- Name on top left -->
-        <h1 class="title hero-title reveal" style="--reveal-step: 0" :class="{ 'is-revealed': isVisible && isImageLoaded }">
+        <h1 class="title hero-title reveal" :class="{ 'is-revealed': isVisible && isImageLoaded }">
           {{ t.about.name }}
         </h1>
 
         <!-- Description on top left -->
-        <p class="description hero-subtitle reveal" style="--reveal-step: 1" :class="{ 'is-revealed': isVisible && isImageLoaded }">
+        <p class="description hero-subtitle reveal" :class="{ 'is-revealed': isVisible && isImageLoaded }">
           {{ t.about.subtitle }}
         </p>
       </div>
     </div>
 
     <!-- Profile image aligned side-by-side on desktop, top-centered on mobile -->
-    <div class="hero-image-wrapper reveal" style="--reveal-step: 2" :class="{ 'is-revealed': isVisible && isImageLoaded }">
+    <div class="hero-image-wrapper reveal" :class="{ 'is-revealed': isVisible && isImageLoaded }">
       <img
         ref="profileImgRef"
         :src="profileImg"
@@ -154,6 +154,23 @@ onMounted(() => {
 }
 
 /* Reveal animation is handled by global .reveal / .is-revealed in style.css */
+.hero-title {
+  --reveal-step: 0;
+}
+
+.hero-subtitle {
+  --reveal-step: 1;
+}
+
+.hero-image-wrapper {
+  --reveal-step: 2;
+}
+
+@media (max-width: 1024px) {
+  .hero-container {
+    --reveal-step-delay: 240ms;
+  }
+}
 
 /* Responsive adjustments */
 @media (min-width: 769px) and (max-width: 1024px) and (orientation: landscape) {
@@ -210,6 +227,7 @@ onMounted(() => {
 
   .hero-image-wrapper {
     order: 1;
+    --reveal-step: 0;
     margin-top: 0;
     margin-bottom: 2.75rem;
   }
@@ -217,6 +235,14 @@ onMounted(() => {
   .content-wrapper {
     order: 2;
     align-items: center;
+  }
+
+  .hero-title {
+    --reveal-step: 1;
+  }
+
+  .hero-subtitle {
+    --reveal-step: 2;
   }
 
   .hero-content {
