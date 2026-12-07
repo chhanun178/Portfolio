@@ -437,11 +437,11 @@ onUnmounted(() => {
 .timing-pill {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 16px;
   height: 36px;
-  padding: 0 16px;
+  padding: 0 22px;
   border-radius: 999px;
-  background-color: rgba(232, 232, 237, 0.85);
+  background-color: rgba(232, 232, 237, 0.9);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -453,7 +453,7 @@ onUnmounted(() => {
   padding: 0;
   border: none;
   border-radius: 999px;
-  background-color: #86868b;
+  background-color: #6e6e73;
   cursor: pointer;
   overflow: hidden;
   transition:
@@ -466,8 +466,8 @@ onUnmounted(() => {
 }
 
 .timing-dot.is-active {
-  width: 44px;
-  background-color: #86868b;
+  width: 48px;
+  background-color: #6e6e73;
 }
 
 .dot-progress {
@@ -476,8 +476,7 @@ onUnmounted(() => {
   height: 100%;
   border-radius: 999px;
   background-color: #1d1d1f;
-  transform-origin: left center;
-  transform: scaleX(0);
+  transform: translate3d(-100%, 0, 0);
   will-change: transform;
   animation-name: dot-fill;
   animation-timing-function: linear;
@@ -490,10 +489,10 @@ onUnmounted(() => {
 
 @keyframes dot-fill {
   from {
-    transform: scaleX(0);
+    transform: translate3d(-100%, 0, 0);
   }
   to {
-    transform: scaleX(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 

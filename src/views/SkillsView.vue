@@ -98,11 +98,11 @@ import { ref, computed } from 'vue';
 import { useCardCarousel } from '@/composables/useCardCarousel';
 import { t } from '@/composables/useLanguage';
 
-import dashboardImg from '@/assets/skills/dashboard.png';
-import mobileImg from '@/assets/skills/mobile.png';
-import uxUiDesignImg from '@/assets/skills/ux_ui_design.png';
-import databaseImg from '@/assets/skills/database.png';
-import apiTestingImg from '@/assets/skills/api_testing.png';
+import fullStackWebImg from '@/assets/images/full-stack-web.PNG';
+import inDevelopmentImg from '@/assets/images/in_development.png';
+import uiDesignImg from '@/assets/images/ui-design.PNG';
+import databaseDesignImg from '@/assets/images/database-design.PNG';
+import apiIntegrationImg from '@/assets/images/api-integration.PNG';
 
 import javascriptLogo from '@/assets/images/javascript.PNG';
 import typescriptLogo from '@/assets/images/typescript.PNG';
@@ -122,35 +122,35 @@ const skillCards = computed(() => [
     title: t.value.skills.cards.web.title,
     description: t.value.skills.cards.web.description,
     bgGradient: '#ffffff',
-    image: dashboardImg,
+    image: fullStackWebImg,
   },
   {
     id: 'mobile',
     title: t.value.skills.cards.mobile.title,
     description: t.value.skills.cards.mobile.description,
     bgGradient: '#ffffff',
-    image: mobileImg,
+    image: inDevelopmentImg,
   },
   {
     id: 'design',
     title: t.value.skills.cards.design.title,
     description: t.value.skills.cards.design.description,
     bgGradient: '#ffffff',
-    image: uxUiDesignImg,
+    image: uiDesignImg,
   },
   {
     id: 'database',
     title: t.value.skills.cards.database.title,
     description: t.value.skills.cards.database.description,
     bgGradient: '#ffffff',
-    image: databaseImg,
+    image: databaseDesignImg,
   },
   {
     id: 'api',
     title: t.value.skills.cards.api.title,
     description: t.value.skills.cards.api.description,
     bgGradient: '#ffffff',
-    image: apiTestingImg,
+    image: apiIntegrationImg,
   },
 ]);
 

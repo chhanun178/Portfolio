@@ -35,10 +35,10 @@ const ROW_TOLERANCE_PX = 8;
 export function useScrollReveal() {
   let observer = null;
 
-  const reducedMotion = () =>
+  const prefersNoReducedMotion = () =>
     typeof window !== 'undefined' &&
-    window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
 
   const revealElement = (el, step) => {
     const clampedStep = Math.min(step, MAX_BATCH_STEPS);
@@ -87,16 +87,11 @@ export function useScrollReveal() {
 
   const init = async () => {
     await nextTick();
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || !prefersNoReducedMotion()) return;
+    if (!('IntersectionObserver' in window)) return;
 
     const singleEls = Array.from(document.querySelectorAll(SINGLE_SELECTORS.join(',')));
     const groupEls = Array.from(document.querySelectorAll(GROUP_SELECTORS.join(',')));
-
-    if (!('IntersectionObserver' in window) || reducedMotion()) {
-      singleEls.forEach((el) => el.classList.add('is-revealed'));
-      groupEls.forEach((group) => group.classList.add('is-revealed'));
-      return;
-    }
 
     observer = new IntersectionObserver(handleEntries, {
       root: null,
