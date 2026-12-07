@@ -344,7 +344,7 @@ onUnmounted(() => {
   width: 100%;
   aspect-ratio: 3 / 2;
   background-color: #f3f4f6;
-  border-radius: 7.5px;
+  border-radius: 10px;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -472,7 +472,6 @@ onUnmounted(() => {
   padding: 14px;
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
   box-sizing: border-box;
