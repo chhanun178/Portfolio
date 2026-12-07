@@ -43,37 +43,20 @@
       <!-- Timing Indicator & Play/Pause Controls -->
       <div class="soft-skills-controls">
         <div class="timing-pill" role="tablist" aria-label="Soft skills slides">
-          <button
-            v-for="(skill, index) in softSkills"
-            :key="skill.eyebrow"
-            type="button"
-            class="timing-dot"
-            :class="{ 'is-active': index === currentIndex }"
-            role="tab"
-            :aria-selected="index === currentIndex"
-            :aria-label="`Go to ${skill.eyebrow}`"
-            @click="goToSkill(index)"
-          >
-            <span
-              v-if="index === currentIndex"
-              :key="timerKey"
-              class="dot-progress"
-              :class="{ 'is-paused': isPaused || !hasStarted }"
-              :style="{
+          <button v-for="(skill, index) in softSkills" :key="skill.eyebrow" type="button" class="timing-dot"
+            :class="{ 'is-active': index === currentIndex }" role="tab" :aria-selected="index === currentIndex"
+            :aria-label="`Go to ${skill.eyebrow}`" @click="goToSkill(index)">
+            <span v-if="index === currentIndex" :key="timerKey" class="dot-progress"
+              :class="{ 'is-paused': isPaused || !hasStarted }" :style="{
                 animationDuration: `${SLIDE_DURATION_MS}ms`,
                 animationDelay: `-${progressOffsetMs}ms`,
-              }"
-            ></span>
+              }"></span>
           </button>
         </div>
 
-        <button
-          type="button"
-          class="play-pause-btn"
-          @click="togglePlay"
+        <button type="button" class="play-pause-btn" @click="togglePlay"
           :aria-label="isPaused ? 'Play soft skills slideshow' : 'Pause soft skills slideshow'"
-          :title="isPaused ? 'Play' : 'Pause'"
-        >
+          :title="isPaused ? 'Play' : 'Pause'">
           <!-- Play icon -->
           <svg v-if="isPaused" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <polygon points="7 5 19 12 7 19 7 5" />
@@ -491,6 +474,7 @@ onUnmounted(() => {
   from {
     transform: translate3d(-100%, 0, 0);
   }
+
   to {
     transform: translate3d(0, 0, 0);
   }
@@ -538,6 +522,15 @@ onUnmounted(() => {
 @media (max-width: 1024px) {
   .soft-skills-section {
     padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
+  }
+
+  .soft-skills-stage {
+    --reveal-extra-delay: 260ms;
+
+  }
+
+  .soft-skills-controls {
+    --reveal-extra-delay: 420ms;
   }
 
   .skill-body {

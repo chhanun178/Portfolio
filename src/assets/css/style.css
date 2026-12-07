@@ -301,7 +301,7 @@ body.theme-gray .marquee-track::after,
 
   .reveal.is-revealed,
   .reveal-group.is-revealed>* {
-    --reveal-delay: calc(var(--reveal-step, 0) * var(--reveal-step-delay));
+    --reveal-delay: calc(var(--reveal-step, 0) * var(--reveal-step-delay) + var(--reveal-extra-delay, 0ms));
     animation:
       scroll-reveal-fade var(--reveal-fade-duration) var(--reveal-fade-ease) both,
       scroll-reveal-rise var(--reveal-rise-duration) var(--reveal-rise-ease) both;
