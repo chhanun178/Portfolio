@@ -19,7 +19,7 @@ export const feedCalculatorData = {
   dualProductSection: {
     title: 'Smart Feed Formulation Calculator',
     description:
-      'Empowering farmers in the field and administrators in the office through a synchronized offline mobile app and web management system.',
+      'Combining an offline mobile optimization solver and a centralized web analytics dashboard for real-time cost and nutrition tracking.',
     mobileImage: '/images/feed-calculator/calculator-mobile.png',
     webImage: '/images/feed-calculator/dashboard.png',
   },
@@ -106,7 +106,7 @@ export const feedCalculatorData = {
     kicker: 'Web Application',
     title: 'Intuitive. Accurate. Field-Ready.',
     subtitle:
-      'A centralized web platform to manage livestock profiles, formulate precision feeds, and sync real-time data with mobile users.',
+      'A centralized analytics and management platform to structure livestock datasets, compute least-cost feed formulas, and sync data with mobile users.',
     cards: [
       {
         id: 'dashboard',

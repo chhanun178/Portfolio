@@ -12,38 +12,38 @@ export default {
   about: {
     name: 'NOY CHHANUN',
     subtitle:
-      'I am a Computer Science student aspiring to build premium Full-Stack Web Applications, sleek Mobile Apps, and clean User Interfaces. I focus on writing maintainable code and creating delightful user experiences.',
+      'I am a curious and creative Computer Science student who enjoys building meaningful web and mobile projects, exploring photography, music, and movies, and learning independently. I care about the quality of my work, understanding technology deeply, and creating clean digital experiences that feel genuine.',
   },
   skills: {
     title: 'Technical Skills',
     description:
-      'A practical overview of the languages, frameworks, and tools I use to build web applications, mobile apps, and APIs.',
+      'A practical overview of the languages, databases, and tools I use to structure data, build analytics dashboards, and deliver reliable applications.',
     marqueeTitle: 'Core Languages & Frameworks',
     cards: {
       web: {
-        title: 'Full-Stack Web Applications.',
+        title: 'Data-Driven Web Applications.',
         description:
-          'Developing web applications using Vue.js, Node.js, and TypeScript, connecting interactive user interfaces with organized backend logic and state management.',
+          'Developing web applications and interactive dashboards using Vue.js, Node.js, and TypeScript, transforming complex backend metrics into clear, actionable insights.',
       },
       mobile: {
         title: 'Full-Stack Mobile Applications.',
         description:
-          'Building cross-platform mobile applications for iOS and Android with Flutter and Dart, focusing on smooth navigation, responsive layouts, and local data storage.',
+          'Building cross-platform mobile applications for iOS and Android with Flutter and Dart, focusing on smooth navigation, responsive layouts, and offline-first local data storage.',
       },
       design: {
-        title: 'UI/UX Design & Implementation.',
+        title: 'UI/UX & Dashboard Design.',
         description:
-          'Designing user interfaces and prototypes in Figma, then translating wireframes and reusable components into responsive web and mobile layouts.',
+          'Designing clear interfaces and data visualizations in Figma, then translating wireframes and reusable components into responsive web and mobile layouts.',
       },
       database: {
-        title: 'Database Design & Management.',
+        title: 'Database Design & SQL Querying.',
         description:
-          'Structuring and managing application data using relational and NoSQL databases like PostgreSQL and MongoDB to keep records organized and easy to query.',
+          'Structuring, cleaning, and querying relational (PostgreSQL, SQL) and NoSQL (MongoDB) datasets to maintain data quality, consistency, and fast reporting.',
       },
       api: {
-        title: 'API Development & Integration.',
+        title: 'Data Pipelines & API Integration.',
         description:
-          'Creating and connecting RESTful APIs with NestJS and Node.js to handle client-server communication, data validation, and user authentication.',
+          'Building RESTful APIs and automated workflows with NestJS and Node.js to handle data ingestion, validation, transformation, and secure client-server synchronization.',
       },
     },
   },
@@ -63,8 +63,8 @@ export default {
         eyebrow: 'Self-Directed Learning & Adaptability',
         headline: 'Pick things up fast and figure it out.',
         bodyBefore:
-          'Whether it is Vue.js, photography, photo editing, or AI-assisted coding, I teach myself what I need and',
-        highlight: 'adjust quickly when tools or plans change.',
+          'Whether it is Vue.js, SQL, data workflows, or AI-assisted development, I teach myself what I need and',
+        highlight: 'adjust quickly when tools or requirements change.',
         bodyAfter:
           'New environments do not scare me — they usually end up being where I learn the most.',
       },
@@ -81,8 +81,8 @@ export default {
         eyebrow: 'Attention to Detail & Quality Mindset',
         headline: 'Sweat the small stuff that people feel.',
         bodyBefore:
-          'From tweaking UI spacing in my portfolio to editing photos and polishing side projects,',
-        highlight: 'I am always looking for little ways to make the work cleaner.',
+          'From validating data accuracy and backend logic to refining dashboards and UI spacing,',
+        highlight: 'I am always looking for little ways to make the work cleaner and more reliable.',
         bodyAfter:
           'Those tiny details are usually what separate something okay from something I am proud to share.',
       },
@@ -122,7 +122,7 @@ export default {
       3: {
         title: 'Internship Management System (Web Application)',
         description:
-          'A web application designed for universities to manage student internships, mentor evaluations, and progress reports.',
+          'A web platform designed for universities to track student internships, mentor evaluations, and structured progress reports.',
       },
       4: {
         title: 'Pet Mall (Web Application)',
@@ -169,7 +169,7 @@ export default {
       11: {
         title: 'Bankist App',
         description:
-          'An interactive banking dashboard featuring balance summaries, transaction history, money transfers, loan requests, and account login.',
+          'An interactive financial dashboard featuring balance summaries, transaction history, cashflow tracking, loan calculations, and account login.',
       },
       9: {
         title: 'Learning English',
@@ -213,7 +213,7 @@ export default {
   contact: {
     title: 'Consider Hiring Meeeeeee!',
     description:
-      'Feel free to reach out if you would like to discuss a project, collaboration, or developer opportunity.',
+      'Feel free to reach out if you would like to talk about an internship opportunity, collaborate on a meaningful project, or simply connect and share ideas.',
     namePlaceholder: 'Name',
     emailPlaceholder: 'Email',
     messagePlaceholder: 'Message',
