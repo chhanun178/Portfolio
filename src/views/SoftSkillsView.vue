@@ -46,11 +46,11 @@
           <button v-for="(skill, index) in softSkills" :key="skill.eyebrow" type="button" class="timing-dot"
             :class="{ 'is-active': index === currentIndex }" role="tab" :aria-selected="index === currentIndex"
             :aria-label="`Go to ${skill.eyebrow}`" @click="goToSkill(index)">
-            <span v-if="index === currentIndex" :key="timerKey" class="dot-progress"
-              :class="{ 'is-paused': isPaused || !hasStarted }" :style="{
-                animationDuration: `${SLIDE_DURATION_MS}ms`,
-                animationDelay: `-${progressOffsetMs}ms`,
-              }"></span>
+            <span
+              v-if="index === currentIndex"
+              class="dot-progress"
+              :style="{ transform: `translate3d(${(progress - 1) * 100}%, 0, 0)` }"
+            ></span>
           </button>
         </div>
 
@@ -85,10 +85,9 @@ const currentIndex = ref(0);
 const transitionName = ref('push-next');
 const isPaused = ref(false);
 const hasStarted = ref(false);
-const timerKey = ref(0);
-const progressOffsetMs = ref(0);
+const progress = ref(0);
 
-let timeoutId = null;
+let rafId = null;
 let slideStartedAt = 0;
 let elapsedBeforePauseMs = 0;
 let visibilityObserver = null;
@@ -102,56 +101,47 @@ function disconnectObserver() {
   }
 }
 
+function stopLoop() {
+  if (rafId !== null) {
+    cancelAnimationFrame(rafId);
+    rafId = null;
+  }
+}
+
+function tick() {
+  if (!hasStarted.value || isPaused.value) {
+    rafId = null;
+    return;
+  }
+
+  const elapsed = elapsedBeforePauseMs + (performance.now() - slideStartedAt);
+  if (elapsed >= SLIDE_DURATION_MS) {
+    transitionName.value = 'push-next';
+    currentIndex.value = (currentIndex.value + 1) % softSkills.value.length;
+    elapsedBeforePauseMs = 0;
+    slideStartedAt = performance.now();
+    progress.value = 0;
+  } else {
+    progress.value = Math.max(0, Math.min(1, elapsed / SLIDE_DURATION_MS));
+  }
+
+  rafId = requestAnimationFrame(tick);
+}
+
+function startLoop() {
+  stopLoop();
+  if (!hasStarted.value || isPaused.value) return;
+  rafId = requestAnimationFrame(tick);
+}
+
 function startSlideshow() {
   if (hasStarted.value) return;
   hasStarted.value = true;
   disconnectObserver();
   elapsedBeforePauseMs = 0;
-  slideStartedAt = Date.now();
-  syncVisualBar(0);
-  scheduleNextTick();
-}
-
-function clearSlideTimeout() {
-  if (timeoutId !== null) {
-    clearTimeout(timeoutId);
-    timeoutId = null;
-  }
-}
-
-function getCurrentElapsedMs() {
-  if (!hasStarted.value || isPaused.value) {
-    return elapsedBeforePauseMs;
-  }
-  return elapsedBeforePauseMs + (Date.now() - slideStartedAt);
-}
-
-function syncVisualBar(offsetMs = 0) {
-  progressOffsetMs.value = Math.max(0, Math.min(SLIDE_DURATION_MS, offsetMs));
-  timerKey.value += 1;
-}
-
-function scheduleNextTick() {
-  clearSlideTimeout();
-  if (!hasStarted.value || isPaused.value) return;
-
-  const remaining = Math.max(0, SLIDE_DURATION_MS - getCurrentElapsedMs());
-  timeoutId = setTimeout(handleTimerTick, remaining);
-}
-
-function handleTimerTick() {
-  if (!hasStarted.value || isPaused.value) return;
-
-  const totalElapsed = getCurrentElapsedMs();
-  const steps = Math.max(1, Math.floor(totalElapsed / SLIDE_DURATION_MS));
-  const remainder = totalElapsed % SLIDE_DURATION_MS;
-
-  transitionName.value = 'push-next';
-  currentIndex.value = (currentIndex.value + steps) % softSkills.value.length;
-  elapsedBeforePauseMs = 0;
-  slideStartedAt = Date.now() - remainder;
-  syncVisualBar(remainder);
-  scheduleNextTick();
+  slideStartedAt = performance.now();
+  progress.value = 0;
+  startLoop();
 }
 
 function resetTimer() {
@@ -160,9 +150,9 @@ function resetTimer() {
     disconnectObserver();
   }
   elapsedBeforePauseMs = 0;
-  slideStartedAt = Date.now();
-  syncVisualBar(0);
-  scheduleNextTick();
+  slideStartedAt = performance.now();
+  progress.value = 0;
+  startLoop();
 }
 
 function nextSkill() {
@@ -194,24 +184,27 @@ function togglePlay() {
   }
   if (isPaused.value) {
     isPaused.value = false;
-    slideStartedAt = Date.now();
-    scheduleNextTick();
+    slideStartedAt = performance.now();
+    startLoop();
   } else {
-    elapsedBeforePauseMs = Math.min(SLIDE_DURATION_MS, getCurrentElapsedMs());
+    const elapsed = elapsedBeforePauseMs + (performance.now() - slideStartedAt);
+    elapsedBeforePauseMs = Math.min(SLIDE_DURATION_MS, Math.max(0, elapsed));
+    progress.value = elapsedBeforePauseMs / SLIDE_DURATION_MS;
     isPaused.value = true;
-    clearSlideTimeout();
+    stopLoop();
   }
 }
 
 function handleVisibilityChange() {
-  if (document.visibilityState !== 'visible' || !hasStarted.value || isPaused.value) return;
+  if (!hasStarted.value || isPaused.value) return;
 
-  const totalElapsed = getCurrentElapsedMs();
-  if (totalElapsed >= SLIDE_DURATION_MS) {
-    handleTimerTick();
-  } else {
-    syncVisualBar(totalElapsed);
-    scheduleNextTick();
+  if (document.visibilityState === 'hidden') {
+    const elapsed = elapsedBeforePauseMs + (performance.now() - slideStartedAt);
+    elapsedBeforePauseMs = Math.min(SLIDE_DURATION_MS, Math.max(0, elapsed));
+    stopLoop();
+  } else if (document.visibilityState === 'visible') {
+    slideStartedAt = performance.now();
+    startLoop();
   }
 }
 
@@ -235,7 +228,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   disconnectObserver();
-  clearSlideTimeout();
+  stopLoop();
   document.removeEventListener('visibilitychange', handleVisibilityChange);
 });
 </script>
@@ -461,23 +454,6 @@ onUnmounted(() => {
   background-color: #1d1d1f;
   transform: translate3d(-100%, 0, 0);
   will-change: transform;
-  animation-name: dot-fill;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-}
-
-.dot-progress.is-paused {
-  animation-play-state: paused;
-}
-
-@keyframes dot-fill {
-  from {
-    transform: translate3d(-100%, 0, 0);
-  }
-
-  to {
-    transform: translate3d(0, 0, 0);
-  }
 }
 
 .play-pause-btn {
