@@ -540,7 +540,7 @@ onUnmounted(() => {
 
 @media (max-width: 768px) {
   .soft-skills-section {
-    padding: var(--section-padding-top, 24px) 16px 44px;
+    padding: 64px 16px 80px;
   }
 
   .soft-skills-stage {

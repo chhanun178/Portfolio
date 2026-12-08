@@ -1,5 +1,6 @@
 <script setup>
 import AboutMe from './AboutMe.vue';
+import FeedCalculatorSection from './FeedCalculatorSection.vue';
 import SkillsView from './SkillsView.vue';
 import SoftSkillsView from './SoftSkillsView.vue';
 import TeamProjectsView from './TeamProjectsView.vue';
@@ -17,6 +18,7 @@ useScrollReveal();
 <template>
   <div class="homepage-wrapper">
     <AboutMe id="about" />
+    <!-- <FeedCalculatorSection id="internship" /> -->
     <SkillsView id="skills" />
     <SoftSkillsView id="softskills" />
     <TeamProjectsView id="teamprojects" />

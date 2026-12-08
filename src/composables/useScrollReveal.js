@@ -11,6 +11,11 @@ import { onMounted, onUnmounted, nextTick } from 'vue';
 const SINGLE_SELECTORS = [
   '.viewport-section .page-title',
   '.viewport-section .page-description',
+  '.viewport-section .product-tag-wrap',
+  '.viewport-section .product-title',
+  '.viewport-section .product-description',
+  '.viewport-section .product-image-stage',
+  '.viewport-section .learn-more-wrap',
   '.viewport-section .marquee-title',
   '.viewport-section .marquee-viewport',
   '.viewport-section .carousel-nav-row',
@@ -20,12 +25,26 @@ const SINGLE_SELECTORS = [
   '.viewport-section .creative-column > *',
   '.viewport-section .contact-form > .form-input',
   '.viewport-section .contact-form > button',
+  '.internship-page .internship-top-bar',
+  '.internship-page .product-title',
+  '.internship-page .product-description',
+  '.internship-page .product-image-stage',
+  '.internship-page .section-kicker',
+  '.internship-page .section-title',
+  '.internship-page .section-subtitle-text',
+  '.internship-page .overview-text',
+  '.internship-page .scroll-controls-container',
 ];
 
 // Horizontal track containers whose children cascade left-to-right when the track enters
 const GROUP_SELECTORS = [
   '.viewport-section .carousel-track',
   '.viewport-section .tools-grid',
+  '.internship-page .grid-two-col',
+  '.internship-page .features-scroll-container',
+  '.internship-page .cards-scroll-container',
+  '.internship-page .beneficiaries-scroll-container',
+  '.internship-page .workflow-steps-grid',
 ];
 
 const MAX_GROUP_STAGGER = 5;

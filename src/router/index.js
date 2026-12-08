@@ -1,14 +1,26 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomePage from '@/views/HomePage.vue';
+import Year4InternshipView from '@/views/Year4InternshipView.vue';
 import authState from '@/utils/auth';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+  scrollBehavior(to) {
+    if (to.hash) {
+      return { el: to.hash, behavior: 'smooth' };
+    }
+    return { top: 0 };
+  },
   routes: [
     {
       path: '/',
       name: 'home',
       component: HomePage,
+    },
+    {
+      path: '/year-4-internship',
+      name: 'year-4-internship',
+      component: Year4InternshipView,
     },
     // Example protected admin route demonstrating navigation guard enforcement
     {

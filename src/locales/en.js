@@ -1,6 +1,7 @@
 export default {
   nav: {
     about: 'About Me',
+    internship: 'Year 4 Internship',
     skills: 'Skills',
     softskills: 'Soft Skills',
     teamprojects: 'Team Projects',

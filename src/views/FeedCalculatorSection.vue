@@ -1,0 +1,131 @@
+<template>
+  <section id="internship" class="viewport-section feed-preview-section">
+    <div class="content-wrapper">
+      <h1 class="page-title">{{ t.nav.internship }}</h1>
+
+      <div class="feed-preview-container">
+        <DualProductSection :data="feedCalculatorData.dualProductSection" />
+
+        <div class="learn-more-wrap">
+          <router-link to="/year-4-internship" class="learn-more-btn">
+            <span>Learn More</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+              stroke="currentColor" class="learn-more-icon" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </router-link>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script setup>
+import DualProductSection from '@/components/internship/DualProductSection.vue';
+import { feedCalculatorData } from '@/data/internship/FeedCalculator.js';
+import { t } from '@/composables/useLanguage';
+</script>
+
+<style scoped>
+.feed-preview-section {
+  width: 100%;
+  min-height: calc(100svh - var(--navbar-height, 44px));
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 56px;
+  background: linear-gradient(180deg, #f5dec4 0%, #f6d4cc 50%, #faf7f2 100%);
+  box-sizing: border-box;
+}
+
+.content-wrapper {
+  margin: 0;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.page-title {
+  font-size: 40px;
+  font-weight: 600;
+  text-align: left;
+  color: #000;
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.feed-preview-container {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.learn-more-wrap {
+  /* margin-top: 28px; */
+  display: flex;
+  justify-content: center;
+}
+
+.learn-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  color: #1f2937;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+}
+
+.learn-more-btn:hover {
+  background: #ffffff;
+  transform: scale(1.05);
+}
+
+.learn-more-btn:active {
+  transform: scale(0.96);
+}
+
+.learn-more-btn:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
+}
+
+.learn-more-icon {
+  width: 15px;
+  height: 15px;
+}
+
+@media (max-width: 1024px) {
+  .feed-preview-section {
+    min-height: calc(100svh - var(--navbar-height, 48px));
+    padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .feed-preview-section {
+    min-height: auto;
+    padding: 64px 16px 80px;
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+    padding-bottom: 128px;
+  }
+
+  .learn-more-wrap {
+    margin-top: 72px;
+  }
+}
+</style>

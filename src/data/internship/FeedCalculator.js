@@ -1,0 +1,298 @@
+import feedBgImage from '@/assets/feed_bg.png';
+
+export const feedCalculatorData = {
+  id: 'smart-feed',
+  title: 'Smart Feed Formulation Calculator',
+  subtitle:
+    'The Smart Feed Formulation Calculator app generates nutritious, cost-effective feed formulas from local ingredients based on animal growth stage, while tracking costs to reduce expensive imports.',
+  heroBgImage: feedBgImage,
+  category: 'Agriculture Technology',
+  badge: 'Year 4 Internship',
+  status: 'Active Deployment',
+  image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80',
+  heroStats: [
+    { label: 'Cost Savings', value: '25% - 35%' },
+    { label: 'Import Reliance', value: '-40%' },
+    { label: 'Calculation Time', value: '< 2 Seconds' },
+    { label: 'Target Livestock', value: 'Poultry, Swine, Fish' },
+  ],
+  dualProductSection: {
+    title: 'Smart Feed Formulation Calculator',
+    description:
+      'Empowering farmers in the field and administrators in the office through a synchronized offline mobile app and web management system.',
+    mobileImage: '/images/feed-calculator/calculator-mobile.png',
+    webImage: '/images/feed-calculator/dashboard.png',
+  },
+
+  overview:
+    'The Smart Feed Formulation Calculator empowers Cambodian farmers to blend balanced, cost-effective feeds from local raw materials—reducing expensive import reliance while ensuring optimal livestock growth.',
+
+  problemStatement: {
+    title: 'The Challenge in Cambodian Livestock Farming',
+    description:
+      'Feed drives up to 70% of livestock costs, where expensive imports and mixing guesswork reduce farm profits.',
+    points: [
+      'Heavy reliance on expensive imported feed',
+      'Unbalanced nutrition from mixing guesswork',
+      'Market price swings without cost optimization',
+    ],
+  },
+
+  solution: {
+    title: 'Our Smart Formulation Solution',
+    description:
+      'An offline solver enabling farmers to blend balanced, affordable feeds from local Cambodian ingredients.',
+    points: [
+      'Least-cost formulas tailored to growth stages',
+      'Local Cambodian ingredient & nutrient database',
+      'Instant batch recipes with live cost tracking',
+    ],
+  },
+
+  featuresSubtitle: 'Streamline feed formulation, minimize input costs, and optimize livestock nutrition.',
+
+  features: [
+    {
+      id: 'precision-calculator',
+      category: 'Nutritional Science',
+      title: 'Precision Nutrient Calculator',
+      image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80',
+      description:
+        'Calculates exact protein, energy, amino acid, and calcium levels tailored to each animal species and growth stage.',
+    },
+    {
+      id: 'local-database',
+      category: 'Raw Commodities',
+      title: 'Local Ingredient Database',
+      image: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=600&q=80',
+      description:
+        'Pre-loaded with nutrition values and local prices for Cambodian crops like corn, rice bran, cassava, and fish powder.',
+    },
+    {
+      id: 'least-cost',
+      category: 'Smart Algorithm',
+      title: 'Least-Cost Optimization',
+      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80',
+      description:
+        'Solves linear optimization equations instantly to find the lowest-cost feed mix meeting 100% of daily nutrition.',
+    },
+    {
+      id: 'offline-khmer',
+      category: 'Mobile Technology',
+      title: 'Offline-First & Khmer Support',
+      image: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=600&q=80',
+      description:
+        'Works offline in rural areas with zero internet and features an intuitive Khmer UI with icon-guided navigation.',
+    },
+    {
+      id: 'batch-recipes',
+      category: 'Farm Operations',
+      title: 'Batch Mixing Recipes',
+      image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80',
+      description:
+        'Generates step-by-step mixing instructions for custom batch sizes (50kg, 100kg, 500kg) for easy farm prep.',
+    },
+    {
+      id: 'growth-analytics',
+      category: 'Farm Profitability',
+      title: 'Economic & Growth Analytics',
+      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80',
+      description:
+        'Tracks feed conversion ratio (FCR) and cost-per-kilogram of meat produced to maximize net farm profits.',
+    },
+  ],
+
+  webAppSection: {
+    kicker: 'Web Application',
+    title: 'Intuitive. Accurate. Field-Ready.',
+    subtitle:
+      'A centralized web platform to manage livestock profiles, formulate precision feeds, and sync real-time data with mobile users.',
+    cards: [
+      {
+        id: 'dashboard',
+        category: 'Analytics & Overview',
+        title: 'Dashboard',
+        description:
+          'Provides an executive overview of animal inventories, active feed formulas, ingredients, and system metrics at a single glance.',
+        image: '/images/feed-calculator/dashboard.png',
+      },
+      {
+        id: 'animals',
+        category: 'Livestock Profiles',
+        title: 'Animals',
+        description:
+          'Configure and manage supported livestock species—including broilers, layers, swine, and cattle—to maintain biological profiles.',
+        image: '/images/feed-calculator/animals.png',
+      },
+      {
+        id: 'growth-stages',
+        category: 'Nutritional Phasing',
+        title: "Animals' Growth Stages",
+        description:
+          'Define distinct life cycle stages for each animal, setting species-specific daily nutrient requirements and weight benchmarks.',
+        image: '/images/feed-calculator/growth-stage.png',
+      },
+      {
+        id: 'ingredients-list',
+        category: 'Commodity Index',
+        title: 'Ingredients List',
+        description:
+          'Catalog local raw commodities like maize, rice bran, and fish powder with nutritional values and market pricing.',
+        image: '/images/feed-calculator/ingredients.png',
+      },
+      {
+        id: 'feed-formulas',
+        category: 'Formulation Engine',
+        title: 'Feed Formulas',
+        description:
+          'Formulate optimal least-cost feed rations using linear matrix calculations to maximize animal growth while cutting costs.',
+        image: '/images/feed-calculator/feed-formulas.png',
+      },
+      {
+        id: 'image-storage',
+        category: 'Media & Storage',
+        title: 'Image Storage',
+        description:
+          'Upload and manage visual assets and icons for ingredients and livestock breeds for mobile recognition.',
+        image: '/images/feed-calculator/image-storage.png',
+      },
+      {
+        id: 'commercial-feed',
+        category: 'Price Benchmark',
+        title: 'Commercial Feed',
+        description:
+          'Set baseline commercial feed prices so mobile users can compare self-mixed batch costs against branded feeds.',
+        image: '/images/feed-calculator/commercial-feed.png',
+      },
+      {
+        id: 'manage-users',
+        category: 'User Administration',
+        title: 'Manage Users',
+        description: 'Administer mobile accounts, farmer profiles, role permissions, and cooperative member access.',
+        image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80',
+      },
+    ],
+  },
+
+  mobileAppSection: {
+    kicker: 'Mobile Application',
+    title: 'Farm in Your Pocket. Offline & On-the-Go.',
+    subtitle:
+      'Engineered specifically for field conditions—instant offline calculation, native Khmer language support, and interactive step-by-step batch mixing.',
+    cards: [
+      {
+        id: 'field-solver',
+        category: 'Precision Solver',
+        icon: 'calc',
+        label: 'Calculator',
+        title: 'Instant Offline Feed Solver',
+        description:
+          'Run least-cost mathematical formulation algorithms right in the barn with zero internet connectivity required.',
+        image: '/images/feed-calculator/calculator-mobile.png',
+      },
+      {
+        id: 'khmer-ui',
+        category: 'Local Commodities',
+        icon: 'ingredients',
+        label: 'Ingredients',
+        title: 'Local Ingredients & Nutrition Database',
+        description:
+          'Explore high-contrast visual iconography, intuitive color tags, and localized ingredient categories tailored for smallholder farmers.',
+        image: '/images/feed-calculator/ingredients-mobile.png',
+      },
+      {
+        id: 'batch-scale',
+        category: 'Cost Optimization',
+        icon: 'savings',
+        label: 'Savings',
+        title: 'Real-Time Cost Savings & Tracking',
+        description:
+          'Track monthly feeding expenditures, formula costs, and comparative savings against commercial imported feed.',
+        image: '/images/feed-calculator/savings-mobile.png',
+      },
+      {
+        id: 'cost-tracker',
+        category: 'User Preferences',
+        icon: 'settings',
+        label: 'Settings',
+        title: 'Profile, Library & Preferences',
+        description:
+          'Access saved custom formulations, switch languages, set preferred currencies, and manage account preferences.',
+        image: '/images/feed-calculator/settings-mobile.png',
+      },
+    ],
+  },
+
+  workflowDescription:
+    'A streamlined 4-step optimization process converting local commodity pricing into nutritionally complete, cost-effective feed recipes.',
+
+  architecture: [
+    {
+      step: '01',
+      title: 'Web App for Admin',
+      desc: 'Centralized portal for administrators to maintain ingredient databases, update commodity prices, and monitor system analytics.',
+      icon: 'dashboard',
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>`,
+    },
+    {
+      step: '02',
+      title: 'Mobile App for Users',
+      desc: 'An offline-first, Khmer-localized app empowering farmers to calculate least-cost feed formulations directly in the field.',
+      icon: 'smartphone',
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>`,
+    },
+    {
+      step: '03',
+      title: 'Accurate Feed Formulas',
+      desc: 'Powered by a linear solver precisely meeting 100% of protein, energy, and amino acid targets for each growth stage.',
+      icon: 'calculator',
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>`,
+    },
+    {
+      step: '04',
+      title: 'Explore Savings',
+      desc: 'Instantly compare custom feed costs against commercial products, enabling smallholders to achieve 25% to 35% net savings.',
+      icon: 'trending-up',
+      svg: `<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
+    },
+  ],
+
+  targetBeneficiaries: {
+    kicker: 'Target Beneficiaries',
+    title: 'Engineered for Practical Field Impact',
+    subtitle:
+      'Tailored formulation and cost optimization tools serving key livestock producers and field teams across Cambodia.',
+    cards: [
+      {
+        id: 'poultry',
+        highlight: 'Poultry producers.',
+        description: 'Formulate balanced broiler and layer rations using affordable local grains.',
+        image: 'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'swine',
+        highlight: 'Swine & pig farms.',
+        description: 'Substitute imported concentrates with local broken rice and cassava meal.',
+        image: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'cooperatives',
+        highlight: 'Agricultural co-ops.',
+        description: 'Standardize bulk feed compounding and pass 25%–35% savings to members.',
+        image: 'https://images.unsplash.com/photo-1595974482597-4b8da8879bc5?auto=format&fit=crop&w=800&q=80',
+      },
+      {
+        id: 'extension',
+        highlight: 'Extension officers & NGOs.',
+        description: 'Deploy offline tools and Khmer guides to train rural communities.',
+        image: 'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=800&q=80',
+      },
+    ],
+  },
+
+  relatedProjects: [],
+};
+
+feedCalculatorData.webApplication = feedCalculatorData.webAppSection;
+feedCalculatorData.mobileApplication = feedCalculatorData.mobileAppSection;
+feedCalculatorData.beneficiaries = feedCalculatorData.targetBeneficiaries;

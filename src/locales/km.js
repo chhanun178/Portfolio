@@ -1,6 +1,7 @@
 export default {
   nav: {
     about: 'អំពីខ្ញុំ',
+    internship: 'កម្មសិក្សាឆ្នាំទី៤',
     skills: 'ជំនាញ',
     softskills: 'ជំនាញទន់',
     teamprojects: 'គម្រោងក្រុម',

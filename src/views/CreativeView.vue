@@ -524,6 +524,12 @@ onUnmounted(() => {
   }
 }
 
+@media (max-width: 768px) {
+  .viewport-section {
+    padding: 64px 16px 80px;
+  }
+}
+
 @media (max-width: 640px) {
   .creative-grid {
     flex-direction: column;
@@ -540,10 +546,6 @@ onUnmounted(() => {
 }
 
 @media (max-width: 480px) {
-  .viewport-section {
-    padding: var(--section-padding-top, 24px) 16px 44px;
-  }
-
   .marquee-section {
     margin-top: 2.25rem;
   }

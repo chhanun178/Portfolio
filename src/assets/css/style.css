@@ -195,7 +195,8 @@ select {
 }
 
 .hero-container>*,
-.viewport-section>* {
+.viewport-section>*,
+.main-content section>* {
   position: relative;
   z-index: 2;
 }

@@ -132,13 +132,6 @@ const skillCards = computed(() => [
     image: inDevelopmentImg,
   },
   {
-    id: 'design',
-    title: t.value.skills.cards.design.title,
-    description: t.value.skills.cards.design.description,
-    bgGradient: '#ffffff',
-    image: uiDesignImg,
-  },
-  {
     id: 'database',
     title: t.value.skills.cards.database.title,
     description: t.value.skills.cards.database.description,
@@ -151,6 +144,13 @@ const skillCards = computed(() => [
     description: t.value.skills.cards.api.description,
     bgGradient: '#ffffff',
     image: apiIntegrationImg,
+  },
+  {
+    id: 'design',
+    title: t.value.skills.cards.design.title,
+    description: t.value.skills.cards.design.description,
+    bgGradient: '#ffffff',
+    image: uiDesignImg,
   },
 ]);
 
@@ -493,7 +493,7 @@ const isAtEnd = computed(() => !canScrollRight.value);
 
 @media (max-width: 768px) {
   .viewport-section {
-    padding: var(--section-padding-top, 24px) 16px 44px;
+    padding: 64px 16px 80px;
   }
 
   .carousel-viewport {

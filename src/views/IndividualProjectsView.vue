@@ -380,7 +380,7 @@ const {
 
 @media (max-width: 768px) {
   .viewport-section {
-    padding: var(--section-padding-top, 24px) 16px 44px;
+    padding: 64px 16px 80px;
   }
 
   .carousel-viewport {

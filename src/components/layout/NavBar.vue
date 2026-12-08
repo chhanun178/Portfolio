@@ -66,9 +66,12 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { isGrayTheme, toggleTheme } from '@/composables/useTheme';
 import { isKhmer, toggleLanguage, setLanguage, t } from '@/composables/useLanguage';
 
+const route = useRoute();
+const router = useRouter();
 const showLanguageToggle = false;
 if (!showLanguageToggle) {
   setLanguage('en');
@@ -82,6 +85,7 @@ const handleToggleClick = () => {
 
 const navItems = computed(() => [
   { id: 'about', label: t.value.nav.about },
+  { id: 'internship', label: t.value.nav.internship },
   { id: 'skills', label: t.value.nav.skills },
   { id: 'softskills', label: t.value.nav.softskills },
   { id: 'teamprojects', label: t.value.nav.teamprojects },
@@ -124,6 +128,12 @@ const selectNav = (id, event) => {
   }
   activeSection.value = id;
   isMenuOpen.value = false;
+
+  if (route.path !== '/') {
+    router.push({ path: '/', hash: `#${id}` });
+    return;
+  }
+
   isNavClicking = true;
   clearTimeout(navClickTimer);
   navClickTimer = setTimeout(() => {
@@ -553,9 +563,9 @@ onUnmounted(() => {
 }
 
 /* Medium Desktop View - Adjust link gap so it never collides with top-right switcher */
-@media (max-width: 1180px) and (min-width: 1025px) {
+@media (max-width: 1280px) and (min-width: 1025px) {
   .nav-links {
-    gap: 1.25rem;
+    gap: 1.15rem;
   }
 }
 
