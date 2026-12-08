@@ -85,7 +85,7 @@ const handleToggleClick = () => {
 
 const navItems = computed(() => [
   { id: 'about', label: t.value.nav.about },
-  { id: 'internship', label: t.value.nav.internship },
+  // { id: 'internship', label: t.value.nav.internship },
   { id: 'skills', label: t.value.nav.skills },
   { id: 'softskills', label: t.value.nav.softskills },
   { id: 'teamprojects', label: t.value.nav.teamprojects },
