@@ -52,48 +52,48 @@ export default {
     items: [
       {
         eyebrow: 'Creative Thinking & Curiosity',
-        headline: 'Always curious, always building.',
+        headline: 'Always curious, always creating.',
         bodyBefore:
-          'I like trying out new ideas, playing around with different tools, and figuring out better ways to solve a problem —',
-        highlight: 'turning "what if?" into something real.',
+          'I enjoy exploring new ideas across technology, photography, and everyday life —',
+        highlight: 'understanding how things work instead of just using them on the surface.',
         bodyAfter:
-          'I enjoy learning things outside of class and testing ideas until they actually work.',
+          'Whether it is a web app or a small side experiment, I like turning curiosity into something real.',
       },
       {
         eyebrow: 'Self-Directed Learning & Adaptability',
-        headline: 'Pick things up fast and figure it out.',
+        headline: 'Learn independently and keep going.',
         bodyBefore:
-          'Whether it is Vue.js, SQL, data workflows, or AI-assisted development, I teach myself what I need and',
-        highlight: 'adjust quickly when tools or requirements change.',
+          'From Vue.js and photography to reading and learning with AI, I teach myself what I need and',
+        highlight: 'keep moving forward even when progress feels slow or plans change.',
         bodyAfter:
-          'New environments do not scare me — they usually end up being where I learn the most.',
+          'Setbacks teach me what to adjust next instead of making me give up on what I started.',
       },
       {
         eyebrow: 'Ownership & Responsibility',
         headline: 'See things through, not just my own part.',
-        bodyBefore: 'I never just check off my own to-do list and walk away —',
+        bodyBefore: 'I never just finish my own task and walk away —',
         highlight:
-          'I help organize the team, keep things moving, and care about how the whole project turns out.',
+          'I help keep the team organized, stay accountable, and care about how the whole project turns out.',
         bodyAfter:
-          'If I say I will handle something, people can count on me to get it done properly.',
+          'When I commit to something, people can count on me to follow through properly.',
       },
       {
         eyebrow: 'Attention to Detail & Quality Mindset',
-        headline: 'Sweat the small stuff that people feel.',
+        headline: 'Care about the details people actually feel.',
         bodyBefore:
-          'From validating data accuracy and backend logic to refining dashboards and UI spacing,',
-        highlight: 'I am always looking for little ways to make the work cleaner and more reliable.',
+          'From refining UI spacing and logic in my projects to editing photos and polishing small details,',
+        highlight: 'I care about making the work cleaner, calmer, and genuinely thoughtful.',
         bodyAfter:
-          'Those tiny details are usually what separate something okay from something I am proud to share.',
+          'Those quiet details are what turn something ordinary into something I am proud to share.',
       },
       {
         eyebrow: 'Self-Awareness & Emotional Intelligence',
-        headline: 'Listen, reflect, and keep getting better.',
+        headline: 'Reflect honestly and keep growing.',
         bodyBefore:
-          'I pay attention to what I do well, where I still fall short, and',
-        highlight: 'welcome honest feedback even when it challenges my own view.',
+          'I pay attention to my own habits, where I overthink or still fall short, and',
+        highlight: 'welcome honest feedback even when it challenges how I see things.',
         bodyAfter:
-          'Taking a step back to reflect helps me grow as a person and make better calls on my own.',
+          'Stepping back to reflect helps me stay grounded, work well with others, and make better decisions.',
       },
     ],
   },
