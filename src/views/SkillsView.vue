@@ -106,6 +106,8 @@ import apiIntegrationImg from '@/assets/images/api-integration.PNG';
 
 import javascriptLogo from '@/assets/images/javascript.PNG';
 import typescriptLogo from '@/assets/images/typescript.PNG';
+import pythonLogo from '@/assets/images/python.png';
+import javaLogo from '@/assets/images/java.png';
 import vuejsLogo from '@/assets/images/vuejs.PNG';
 import nodejsLogo from '@/assets/images/nodejs.PNG';
 import nestjsLogo from '@/assets/images/nestjs.PNG';
@@ -158,6 +160,8 @@ const skillCards = computed(() => [
 const techStack = ref([
   { name: 'JavaScript', role: 'Language', logo: javascriptLogo },
   { name: 'TypeScript', role: 'Language', logo: typescriptLogo },
+  { name: 'Python', role: 'Language', logo: pythonLogo },
+  { name: 'Java', role: 'Language', logo: javaLogo },
   { name: 'Vue.js', role: 'Frontend', logo: vuejsLogo },
   { name: 'Node.js', role: 'Runtime', logo: nodejsLogo },
   { name: 'NestJS', role: 'Backend', logo: nestjsLogo },

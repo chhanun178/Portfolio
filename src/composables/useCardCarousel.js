@@ -21,14 +21,11 @@ export function useCardCarousel() {
   let startScrollLeft = 0;
   let dragStartStopIndex = 0;
 
-  let animRafId = null;
   let animTargetStopIndex = null;
+  let animTargetTimer = null;
   let resizeObserver = null;
 
-  const GLIDE_DURATION_MS = 460;
   const DRAG_THRESHOLD_PX = 35;
-
-  const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
 
   const getCards = () => {
     if (!trackRef.value) return [];
@@ -88,9 +85,9 @@ export function useCardCarousel() {
   };
 
   const cancelAnimation = () => {
-    if (animRafId !== null) {
-      cancelAnimationFrame(animRafId);
-      animRafId = null;
+    if (animTargetTimer !== null) {
+      clearTimeout(animTargetTimer);
+      animTargetTimer = null;
     }
     animTargetStopIndex = null;
   };
@@ -108,43 +105,25 @@ export function useCardCarousel() {
 
     const clampedStop = Math.max(0, Math.min(stopIndex, stops.length - 1));
     const targetLeft = stops[clampedStop];
-    const fromLeft = container.scrollLeft;
 
     cancelAnimation();
     animTargetStopIndex = clampedStop;
+    restoreNativeSnap(container);
 
-    if (Math.abs(targetLeft - fromLeft) < 1) {
-      container.scrollLeft = targetLeft;
+    // Optimistically update button states to avoid layout reads during scroll
+    canScrollLeft.value = clampedStop > 0;
+    canScrollRight.value = clampedStop < stops.length - 1;
+
+    container.scrollTo({
+      left: targetLeft,
+      behavior: 'smooth',
+    });
+
+    animTargetTimer = setTimeout(() => {
       animTargetStopIndex = null;
-      restoreNativeSnap(container);
+      animTargetTimer = null;
       updateScrollButtons();
-      return;
-    }
-
-    container.style.scrollSnapType = 'none';
-    container.style.scrollBehavior = 'auto';
-
-    const startTime = performance.now();
-
-    const step = (now) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(1, elapsed / GLIDE_DURATION_MS);
-      const eased = easeOutQuart(progress);
-      container.scrollLeft = fromLeft + (targetLeft - fromLeft) * eased;
-      updateScrollButtons();
-
-      if (progress < 1) {
-        animRafId = requestAnimationFrame(step);
-      } else {
-        container.scrollLeft = targetLeft;
-        animRafId = null;
-        animTargetStopIndex = null;
-        restoreNativeSnap(container);
-        updateScrollButtons();
-      }
-    };
-
-    animRafId = requestAnimationFrame(step);
+    }, 500);
   };
 
   const stepBy = (delta) => {

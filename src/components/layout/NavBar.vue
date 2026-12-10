@@ -90,6 +90,7 @@ const navItems = computed(() => [
   { id: 'softskills', label: t.value.nav.softskills },
   { id: 'teamprojects', label: t.value.nav.teamprojects },
   { id: 'individualprojects', label: t.value.nav.individualprojects },
+  { id: 'certificates', label: t.value.nav.certificates },
   { id: 'creative', label: t.value.nav.creative },
   // { id: 'entertainment', label: 'Entertainment' },
   // { id: 'movie', label: 'Movies' },

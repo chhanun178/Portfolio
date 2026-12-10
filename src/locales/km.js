@@ -6,6 +6,7 @@ export default {
     softskills: 'ជំនាញទន់',
     teamprojects: 'គម្រោងក្រុម',
     individualprojects: 'គម្រោងផ្ទាល់ខ្លួន',
+    certificates: 'វិញ្ញាបនបត្រ',
     creative: 'ស្នាដៃច្នៃប្រឌិត',
     contact: 'ទំនាក់ទំនង',
   },
@@ -197,6 +198,11 @@ export default {
           'គំរូ e-commerce storefront សម្រាប់ស្វែងរក និងមើលឧបករណ៍ Apple ផ្លូវការជាមួយ interface ដ៏ស្អាត។',
       },
     },
+  },
+  certificates: {
+    title: 'វិញ្ញាបនបត្រ',
+    description:
+      'វិញ្ញាបនបត្របញ្ជាក់ពីបទពិសោធន៍កម្មសិក្សា ការបណ្តុះបណ្តាលត្រៀមខ្លួនសម្រាប់អាជីព និងកម្មវិធីភាពជាអ្នកដឹកនាំ។',
   },
   creative: {
     title: 'ស្នាដៃច្នៃប្រឌិត',

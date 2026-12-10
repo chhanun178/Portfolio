@@ -6,6 +6,7 @@ export default {
     softskills: 'Soft Skills',
     teamprojects: 'Team Projects',
     individualprojects: 'Individual Projects',
+    certificates: 'Certificates',
     creative: 'Creative Work',
     contact: 'Contact',
   },
@@ -23,7 +24,7 @@ export default {
       web: {
         title: 'Data-Driven Web Applications.',
         description:
-          'Developing web applications and interactive dashboards using Vue.js, Node.js, and TypeScript, transforming complex backend metrics into clear, actionable insights.',
+          'Developing web applications and interactive dashboards using Vue.js, Nuxt.js, Node.js, and TypeScript, transforming complex backend metrics into clear, actionable insights.',
       },
       mobile: {
         title: 'Full-Stack Mobile Applications.',
@@ -197,6 +198,11 @@ export default {
           'An e-commerce storefront prototype designed for browsing and exploring official Apple devices with a sleek interface.',
       },
     },
+  },
+  certificates: {
+    title: 'Certificates',
+    description:
+      'Verified milestones from my internship experience, career-readiness training, and leadership programs.',
   },
   creative: {
     title: 'Creative Work',

@@ -22,6 +22,7 @@ const SINGLE_SELECTORS = [
   '.viewport-section .carousel-nav-buttons',
   '.viewport-section .soft-skills-stage',
   '.viewport-section .soft-skills-controls',
+  '.viewport-section .certificates-stage',
   '.viewport-section .creative-column > *',
   '.viewport-section .contact-form > .form-input',
   '.viewport-section .contact-form > button',
