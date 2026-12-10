@@ -34,7 +34,7 @@ import { t } from '@/composables/useLanguage';
   justify-content: center;
   align-items: flex-start;
   padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 56px;
-  background: linear-gradient(180deg, #f5dec4 0%, #f6d4cc 50%, #faf7f2 100%);
+  background: linear-gradient(180deg, #dcf5e6 0%, #f6faf7 100%);
   box-sizing: border-box;
 }
 

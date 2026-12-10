@@ -235,7 +235,7 @@ onUnmounted(() => {
 
 <style scoped>
 .soft-skills-section {
-  background: linear-gradient(180deg, #dcd9ff 0%, #f6f7ff 100%);
+  background: linear-gradient(180deg, #ffe4d6 0%, #fff8f4 100%);
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -137,7 +137,7 @@ const {
 
 <style scoped>
 .certificates-section {
-  background: linear-gradient(180deg, #f8fafc 0%, #fdcde8 100%);
+  background: linear-gradient(180deg, #d8e8ff 0%, #f3f7ff 100%);
   width: 100%;
   scroll-margin-top: var(--navbar-height, 44px);
   min-height: calc(100svh - var(--navbar-height, 44px));
@@ -173,7 +173,7 @@ const {
   color: var(--text-secondary-color);
   line-height: 1.6;
   margin-top: 0;
-  margin-bottom: 24px;
+  margin-bottom: 8px;
   text-align: left;
   max-width: 100%;
 }
@@ -181,25 +181,24 @@ const {
 .certificates-stage {
   position: relative;
   width: 100%;
-  flex: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: clamp(12px, 2.5vw, 24px);
-  padding: clamp(16px, 3vh, 32px) 0;
+  padding: 0;
 }
 
 .certificates-viewport {
   position: relative;
   flex: 1;
   min-width: 0;
-  height: clamp(260px, 42vw, 440px);
+  height: clamp(260px, 38vw, 420px);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow-x: clip;
   overflow-y: visible;
-  padding: 28px 0 44px;
+  padding: 12px 0 44px;
   -webkit-mask-image: linear-gradient(to right,
       transparent 0%,
       rgba(0, 0, 0, 0.35) 5%,
@@ -401,7 +400,7 @@ const {
 .mobile-carousel-wrap {
   display: none;
   width: 100%;
-  margin-top: 16px;
+  margin-top: 8px;
 }
 
 .carousel-viewport {

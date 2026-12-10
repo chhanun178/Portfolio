@@ -70,10 +70,10 @@ onMounted(() => {
   gap: clamp(2rem, 4vw, 4rem);
   padding: calc(var(--navbar-height, 44px) + 2rem) 2rem 2rem;
 
-  /* Sky color gradient that matches the exact blue sky in the image */
+  /* Light sky color gradient matching the soft pastel tone of other sections */
   background:
-    radial-gradient(ellipse 80% 70% at 85% 85%, #697aa6 0%, #768ebf 40%, transparent 80%),
-    linear-gradient(135deg, #e4effc 0%, #bdd7f5 30%, #8bafe0 65%, #697aa6 100%);
+    radial-gradient(ellipse 80% 70% at 85% 85%, #c5d9f5 0%, #d7e6fa 45%, transparent 82%),
+    linear-gradient(135deg, #f3f8ff 0%, #e4f0fd 38%, #d2e4fa 72%, #c2d7f5 100%);
 }
 
 /* Left text content aligned side-by-side with profile image on desktop */

@@ -118,7 +118,7 @@ const submitForm = async () => {
   /* Bottom-most section: keep content clear of the iOS home indicator / Safari toolbar */
   padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
   box-sizing: border-box;
-  background: linear-gradient(180deg, #efafff 0%, #FDF4FF 100%);
+  background: linear-gradient(180deg, #f3dcff 0%, #fcf6ff 100%);
 }
 
 .contact-container {

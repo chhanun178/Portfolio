@@ -201,7 +201,7 @@ const isAtEnd = computed(() => !canScrollRight.value);
   align-items: flex-start;
   padding: var(--section-padding-top, 32px) 16px 60px;
   box-sizing: border-box;
-  background: linear-gradient(180deg, #e4cbff 0%, #FAF5FF 100%);
+  background: linear-gradient(180deg, #d6ecff 0%, #f4f9ff 100%);
   overflow-x: clip;
 }
 

@@ -24,7 +24,7 @@
           :title="isGrayTheme ? 'Switch to gradient backgrounds' : 'Switch to white/gray background'"
           :aria-label="isGrayTheme ? 'Switch to gradient backgrounds' : 'Switch to white/gray background'">
           <span class="theme-knob" aria-hidden="true">
-            <span class="theme-knob-gradient"></span>
+            <span class="theme-knob-gradient" :style="{ background: knobSectionBackground }"></span>
           </span>
         </button>
       </div>
@@ -78,6 +78,67 @@ if (!showLanguageToggle) {
 }
 const isMenuOpen = ref(false);
 const activeSection = ref('about');
+
+const SECTION_COLOR_STOPS = {
+  about: ['#edf4fe', '#c5d9f5'],
+  internship: ['#dcf5e6', '#f6faf7'],
+  skills: ['#d6ecff', '#f4f9ff'],
+  softskills: ['#ffe4d6', '#fff8f4'],
+  teamprojects: ['#d4f5ee', '#f4fbf9'],
+  individualprojects: ['#e7dcff', '#faf7ff'],
+  certificates: ['#d8e8ff', '#f3f7ff'],
+  creative: ['#ffe0eb', '#fff8fa'],
+  contact: ['#f3dcff', '#fcf6ff'],
+};
+
+const hexToRgb = (hex) => {
+  const clean = hex.replace('#', '');
+  return [
+    parseInt(clean.slice(0, 2), 16),
+    parseInt(clean.slice(2, 4), 16),
+    parseInt(clean.slice(4, 6), 16),
+  ];
+};
+
+const lerpColor = (startHex, endHex, ratio) => {
+  const tVal = Math.max(0, Math.min(1, ratio));
+  const [r1, g1, b1] = hexToRgb(startHex);
+  const [r2, g2, b2] = hexToRgb(endHex);
+  const r = Math.round(r1 + (r2 - r1) * tVal);
+  const g = Math.round(g1 + (g2 - g1) * tVal);
+  const b = Math.round(b1 + (b2 - b1) * tVal);
+  return `rgb(${r}, ${g}, ${b})`;
+};
+
+const scrolledBgColor = ref(SECTION_COLOR_STOPS.about[0]);
+
+const knobSectionBackground = computed(() => {
+  if (route.path === '/year-4-internship') {
+    return SECTION_COLOR_STOPS.internship[0];
+  }
+  return scrolledBgColor.value;
+});
+
+const updateKnobColor = () => {
+  if (typeof document === 'undefined') return;
+  const navEl = document.querySelector('.navbar');
+  const probeY = navEl ? navEl.offsetHeight / 2 : 22;
+  const sections = getSections();
+  if (!sections.length) return;
+
+  for (let i = sections.length - 1; i >= 0; i--) {
+    const section = sections[i];
+    const rect = section.getBoundingClientRect();
+    if (rect.top <= probeY && rect.bottom > probeY) {
+      const stops = SECTION_COLOR_STOPS[section.id] || SECTION_COLOR_STOPS.about;
+      const ratio = rect.height > 0 ? (probeY - rect.top) / rect.height : 0;
+      scrolledBgColor.value = lerpColor(stops[0], stops[1], ratio);
+      return;
+    }
+  }
+
+  scrolledBgColor.value = SECTION_COLOR_STOPS.about[0];
+};
 
 const handleToggleClick = () => {
   toggleTheme();
@@ -271,11 +332,13 @@ onMounted(async () => {
     if (rafId) cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(() => {
       updateActiveSection();
+      updateKnobColor();
     });
   };
 
   updateNavbarHeight();
   updateFullscreenState();
+  updateKnobColor();
 
   // Always bind scroll, resize and manual interaction listeners
   window.addEventListener('scroll', scrollHandler, { passive: true });
@@ -561,6 +624,23 @@ onUnmounted(() => {
 
 .theme-toggle.is-gray .theme-knob-gradient {
   opacity: 0;
+}
+
+@media (min-width: 769px) {
+  .theme-toggle {
+    width: 36.6px;
+    height: 19px;
+    padding: 1.6px;
+  }
+
+  .theme-knob {
+    width: 15.9px;
+    height: 15.9px;
+  }
+
+  .theme-toggle.is-gray .theme-knob {
+    transform: translate3d(17.5px, 0, 0);
+  }
 }
 
 /* Medium Desktop View - Adjust link gap so it never collides with top-right switcher */

@@ -184,7 +184,7 @@ const {
   align-items: flex-start;
   padding: var(--section-padding-top, 32px) 16px 60px;
   box-sizing: border-box;
-  background: linear-gradient(180deg, #ddd7ff 0%, #F8FAFC 100%);
+  background: linear-gradient(180deg, #e7dcff 0%, #faf7ff 100%);
   overflow-x: clip;
 }
 

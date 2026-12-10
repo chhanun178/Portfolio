@@ -301,7 +301,7 @@ onUnmounted(() => {
   align-items: flex-start;
   padding: var(--section-padding-top, 32px) 16px 60px;
   box-sizing: border-box;
-  background: linear-gradient(180deg, #fdcde8 0%, #FAF5FF 100%);
+  background: linear-gradient(180deg, #ffe0eb 0%, #fff8fa 100%);
 }
 
 .content-wrapper {

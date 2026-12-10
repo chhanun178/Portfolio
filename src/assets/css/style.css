@@ -7,6 +7,7 @@
   /* Clean, modern gray background color for all sections */
   --text-secondary-opacity: 0.72;
   --text-secondary-color: rgba(17, 24, 39, var(--text-secondary-opacity));
+  --app-letter-spacing: normal;
 }
 
 @media (max-width: 1024px) {
@@ -90,22 +91,20 @@ body {
   font-optical-sizing: auto;
   font-style: normal;
   font-variation-settings: "GRAD" 0;
-  letter-spacing: normal;
   color: #333;
   background-color: #fff;
+}
+
+html,
+body,
+body * {
+  letter-spacing: var(--app-letter-spacing) !important;
 }
 
 .khmer-regular {
   font-family: 'Google Sans', 'Khmer', sans-serif;
   font-weight: 400;
   font-style: normal;
-}
-
-button,
-input,
-textarea,
-select {
-  letter-spacing: inherit;
 }
 
 #app {
