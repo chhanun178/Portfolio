@@ -689,6 +689,14 @@ onUnmounted(() => {
 }
 
 /* Medium Desktop View - Adjust link gap so it never collides with top-right switcher */
+@media (min-width: 1025px) {
+  .navbar {
+    background-color: rgba(255, 255, 255, 0.55);
+    backdrop-filter: saturate(180%) blur(24px);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+  }
+}
+
 @media (max-width: 1280px) and (min-width: 1025px) {
   .nav-links {
     gap: 1.15rem;
