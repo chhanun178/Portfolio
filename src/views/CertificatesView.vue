@@ -7,67 +7,33 @@
       <!-- Desktop Scrollable Spotlight Stage (> 1024px) -->
       <div class="certificates-stage">
         <!-- Left Arrow -->
-        <button
-          type="button"
-          class="nav-arrow nav-arrow-left"
-          :disabled="!canGoPrev"
-          @click="prevCertificate"
-          aria-label="Previous certificate"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="2.5"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
+        <button type="button" class="nav-arrow nav-arrow-left" :disabled="!canGoPrev" @click="prevCertificate"
+          aria-label="Previous certificate">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+            stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
           </svg>
         </button>
 
         <!-- Scrollable Native Snap Viewport (1 Certificate per Scroll) -->
-        <div
-          ref="desktopViewportRef"
-          class="certificates-viewport"
-          :class="{ 'is-dragging': isDesktopDragging }"
-          @scroll.passive="onDesktopScroll"
-          @mousedown="onDesktopMouseDown"
-          @mousemove="onDesktopMouseMove"
-          @mouseleave="onDesktopMouseUp"
-        >
+        <div ref="desktopViewportRef" class="certificates-viewport" :class="{ 'is-dragging': isDesktopDragging }"
+          @scroll.passive="onDesktopScroll" @mousedown="onDesktopMouseDown" @mousemove="onDesktopMouseMove"
+          @mouseleave="onDesktopMouseUp">
           <div ref="desktopTrackRef" class="certificates-track">
-            <button
-              v-for="(cert, index) in certificates"
-              :key="cert.title"
-              type="button"
-              class="desk-cert-slide"
-              :class="{ 'is-active': index === activeDesktopIndex }"
-              :style="getSlideStyle(index)"
+            <button v-for="(cert, index) in certificates" :key="cert.title" type="button" class="desk-cert-slide"
+              :class="{ 'is-active': index === activeDesktopIndex }" :style="getSlideStyle(index)"
               :aria-label="index === activeDesktopIndex ? cert.title : `View ${cert.title}`"
-              @click="handleDesktopCardClick(index)"
-            >
+              @click="handleDesktopCardClick(index)">
               <img :src="cert.image" :alt="cert.title" class="desk-cert-image" draggable="false" />
             </button>
           </div>
         </div>
 
         <!-- Right Arrow -->
-        <button
-          type="button"
-          class="nav-arrow nav-arrow-right"
-          :disabled="!canGoNext"
-          @click="nextCertificate"
-          aria-label="Next certificate"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="2.5"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
+        <button type="button" class="nav-arrow nav-arrow-right" :disabled="!canGoNext" @click="nextCertificate"
+          aria-label="Next certificate">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+            stroke="currentColor" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
           </svg>
         </button>
@@ -75,15 +41,9 @@
 
       <!-- Mobile & Tablet Carousel (<= 1024px, Matching Team Projects Scrolling Logic) -->
       <div class="mobile-carousel-wrap">
-        <div
-          ref="carouselContainerRef"
-          class="carousel-viewport"
-          :class="{ 'is-dragging': isDragging }"
-          @mousedown="handleMouseDown"
-          @mousemove="handleMouseMove"
-          @mouseleave="handleMouseLeave"
-          @scroll.passive="updateScrollButtons"
-        >
+        <div ref="carouselContainerRef" class="carousel-viewport" :class="{ 'is-dragging': isDragging }"
+          @mousedown="handleMouseDown" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave"
+          @scroll.passive="updateScrollButtons">
           <div ref="carouselTrackRef" class="carousel-track">
             <div v-for="cert in certificates" :key="cert.title + '-mobile'" class="carousel-item">
               <div class="mobile-cert-card">
@@ -94,37 +54,16 @@
         </div>
 
         <div class="carousel-nav-buttons">
-          <button
-            class="nav-circle-btn"
-            :disabled="!canScrollLeft"
-            @click="prevSlide"
-            aria-label="Previous certificate"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="2.5"
-              stroke="currentColor"
-              class="nav-icon"
-            >
+          <button class="nav-circle-btn" :disabled="!canScrollLeft" @click="prevSlide"
+            aria-label="Previous certificate">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+              stroke="currentColor" class="nav-icon">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
             </svg>
           </button>
-          <button
-            class="nav-circle-btn"
-            :disabled="!canScrollRight"
-            @click="nextSlide"
-            aria-label="Next certificate"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="2.5"
-              stroke="currentColor"
-              class="nav-icon"
-            >
+          <button class="nav-circle-btn" :disabled="!canScrollRight" @click="nextSlide" aria-label="Next certificate">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+              stroke="currentColor" class="nav-icon">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
             </svg>
           </button>
@@ -143,6 +82,7 @@ import internshipImg from '@/assets/certificates/internship.JPG';
 import maxxwellLeadershipImg from '@/assets/certificates/maxxwell_leadership.JPG';
 import javascriptImg from '@/assets/certificates/javascript.jpg';
 import vuejsImg from '@/assets/certificates/vuejs.jpg';
+import flutterDartImg from '@/assets/certificates/flutter-dart.jpg';
 
 const certificates = [
   { title: 'ASEAN Ahead Certificate', image: aseanAheadImg },
@@ -150,6 +90,7 @@ const certificates = [
   { title: 'Maxwell Leadership Certificate', image: maxxwellLeadershipImg },
   { title: 'JavaScript Certificate', image: javascriptImg },
   { title: 'Vue.js Certificate', image: vuejsImg },
+  { title: 'Flutter & Dart The Complete Guide', image: flutterDartImg },
 ];
 
 // Desktop scrollable spotlight stage
@@ -382,24 +323,20 @@ const {
   scrollbar-width: none;
   -ms-overflow-style: none;
   cursor: grab;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.35) 5%,
-    #000 14%,
-    #000 86%,
-    rgba(0, 0, 0, 0.35) 95%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.35) 5%,
-    #000 14%,
-    #000 86%,
-    rgba(0, 0, 0, 0.35) 95%,
-    transparent 100%
-  );
+  -webkit-mask-image: linear-gradient(to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.35) 5%,
+      #000 14%,
+      #000 86%,
+      rgba(0, 0, 0, 0.35) 95%,
+      transparent 100%);
+  mask-image: linear-gradient(to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.35) 5%,
+      #000 14%,
+      #000 86%,
+      rgba(0, 0, 0, 0.35) 95%,
+      transparent 100%);
 }
 
 .certificates-viewport::-webkit-scrollbar {
