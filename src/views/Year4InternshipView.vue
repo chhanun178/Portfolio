@@ -16,7 +16,7 @@ import FeedCalculatorTemplate from '@/components/internship/FeedCalculatorTempla
 import { feedCalculatorData } from '@/data/internship/FeedCalculator.js';
 import { useScrollReveal } from '@/composables/useScrollReveal';
 
-useScrollReveal({ preferNativeScrollDriven: true });
+useScrollReveal();
 
 const router = useRouter();
 
