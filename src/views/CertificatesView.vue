@@ -4,33 +4,70 @@
       <h1 class="page-title">{{ t.certificates.title }}</h1>
       <p class="page-description">{{ t.certificates.description }}</p>
 
-      <!-- Desktop Spotlight Stage (> 1024px) -->
+      <!-- Desktop Scrollable Spotlight Stage (> 1024px) -->
       <div class="certificates-stage">
         <!-- Left Arrow -->
-        <button type="button" class="nav-arrow nav-arrow-left" :disabled="!canGoPrev" @click="prevCertificate"
-          aria-label="Previous certificate">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
-            stroke="currentColor" aria-hidden="true">
+        <button
+          type="button"
+          class="nav-arrow nav-arrow-left"
+          :disabled="!canGoPrev"
+          @click="prevCertificate"
+          aria-label="Previous certificate"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="2.5"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
             <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
           </svg>
         </button>
 
-        <!-- Certificate Carousel Stage (Linear Start-to-End with Smooth Scale & Slide) -->
-        <div class="certificates-viewport">
-          <button v-for="(cert, index) in certificates" :key="cert.title" type="button" class="cert-card"
-            :class="getCardSlotClass(index)" :aria-hidden="getRelativeOffset(index) !== 0"
-            :tabindex="Math.abs(getRelativeOffset(index)) <= 1 ? 0 : -1"
-            :aria-label="getRelativeOffset(index) === 0 ? cert.title : `View ${cert.title}`"
-            @click="handleCardClick(index)">
-            <img :src="cert.image" :alt="cert.title" class="cert-image" draggable="false" />
-          </button>
+        <!-- Scrollable Native Snap Viewport (1 Certificate per Scroll) -->
+        <div
+          ref="desktopViewportRef"
+          class="certificates-viewport"
+          :class="{ 'is-dragging': isDesktopDragging }"
+          @scroll.passive="onDesktopScroll"
+          @mousedown="onDesktopMouseDown"
+          @mousemove="onDesktopMouseMove"
+          @mouseleave="onDesktopMouseUp"
+        >
+          <div ref="desktopTrackRef" class="certificates-track">
+            <button
+              v-for="(cert, index) in certificates"
+              :key="cert.title"
+              type="button"
+              class="desk-cert-slide"
+              :class="{ 'is-active': index === activeDesktopIndex }"
+              :style="getSlideStyle(index)"
+              :aria-label="index === activeDesktopIndex ? cert.title : `View ${cert.title}`"
+              @click="handleDesktopCardClick(index)"
+            >
+              <img :src="cert.image" :alt="cert.title" class="desk-cert-image" draggable="false" />
+            </button>
+          </div>
         </div>
 
         <!-- Right Arrow -->
-        <button type="button" class="nav-arrow nav-arrow-right" :disabled="!canGoNext" @click="nextCertificate"
-          aria-label="Next certificate">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
-            stroke="currentColor" aria-hidden="true">
+        <button
+          type="button"
+          class="nav-arrow nav-arrow-right"
+          :disabled="!canGoNext"
+          @click="nextCertificate"
+          aria-label="Next certificate"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="2.5"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
           </svg>
         </button>
@@ -38,9 +75,15 @@
 
       <!-- Mobile & Tablet Carousel (<= 1024px, Matching Team Projects Scrolling Logic) -->
       <div class="mobile-carousel-wrap">
-        <div ref="carouselContainerRef" class="carousel-viewport" :class="{ 'is-dragging': isDragging }"
-          @mousedown="handleMouseDown" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave"
-          @scroll.passive="updateScrollButtons">
+        <div
+          ref="carouselContainerRef"
+          class="carousel-viewport"
+          :class="{ 'is-dragging': isDragging }"
+          @mousedown="handleMouseDown"
+          @mousemove="handleMouseMove"
+          @mouseleave="handleMouseLeave"
+          @scroll.passive="updateScrollButtons"
+        >
           <div ref="carouselTrackRef" class="carousel-track">
             <div v-for="cert in certificates" :key="cert.title + '-mobile'" class="carousel-item">
               <div class="mobile-cert-card">
@@ -51,16 +94,37 @@
         </div>
 
         <div class="carousel-nav-buttons">
-          <button class="nav-circle-btn" :disabled="!canScrollLeft" @click="prevSlide"
-            aria-label="Previous certificate">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
-              stroke="currentColor" class="nav-icon">
+          <button
+            class="nav-circle-btn"
+            :disabled="!canScrollLeft"
+            @click="prevSlide"
+            aria-label="Previous certificate"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2.5"
+              stroke="currentColor"
+              class="nav-icon"
+            >
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
             </svg>
           </button>
-          <button class="nav-circle-btn" :disabled="!canScrollRight" @click="nextSlide" aria-label="Next certificate">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
-              stroke="currentColor" class="nav-icon">
+          <button
+            class="nav-circle-btn"
+            :disabled="!canScrollRight"
+            @click="nextSlide"
+            aria-label="Next certificate"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2.5"
+              stroke="currentColor"
+              class="nav-icon"
+            >
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
             </svg>
           </button>
@@ -71,55 +135,174 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
 import { t } from '@/composables/useLanguage';
 import { useCardCarousel } from '@/composables/useCardCarousel';
 import aseanAheadImg from '@/assets/certificates/asean_ahead.png';
 import internshipImg from '@/assets/certificates/internship.JPG';
 import maxxwellLeadershipImg from '@/assets/certificates/maxxwell_leadership.JPG';
+import javascriptImg from '@/assets/certificates/javascript.jpg';
+import vuejsImg from '@/assets/certificates/vuejs.jpg';
 
 const certificates = [
   { title: 'ASEAN Ahead Certificate', image: aseanAheadImg },
   { title: 'Internship Certificate', image: internshipImg },
   { title: 'Maxwell Leadership Certificate', image: maxxwellLeadershipImg },
+  { title: 'JavaScript Certificate', image: javascriptImg },
+  { title: 'Vue.js Certificate', image: vuejsImg },
 ];
-const currentIndex = ref(0);
 
-const canGoPrev = computed(() => currentIndex.value > 0);
-const canGoNext = computed(() => currentIndex.value < certificates.length - 1);
+// Desktop scrollable spotlight stage
+const desktopViewportRef = ref(null);
+const desktopTrackRef = ref(null);
+const activeDesktopIndex = ref(0);
+const slideDistances = ref(certificates.map((_, i) => i));
 
-function getRelativeOffset(index) {
-  return index - currentIndex.value;
+const canGoPrev = computed(() => activeDesktopIndex.value > 0);
+const canGoNext = computed(() => activeDesktopIndex.value < certificates.length - 1);
+
+let scrollRafId = null;
+let isDesktopMouseDown = false;
+const isDesktopDragging = ref(false);
+let desktopStartX = 0;
+let desktopStartScrollLeft = 0;
+let desktopDragMoved = false;
+
+function updateDesktopMetrics() {
+  const viewport = desktopViewportRef.value;
+  const track = desktopTrackRef.value;
+  if (!viewport || !track) return;
+
+  const slides = Array.from(track.children);
+  if (!slides.length) return;
+
+  const viewportCenter = viewport.scrollLeft + viewport.clientWidth / 2;
+  const stepWidth = slides.length > 1
+    ? Math.max(1, slides[1].offsetLeft - slides[0].offsetLeft)
+    : Math.max(1, slides[0].offsetWidth);
+
+  let closestIdx = 0;
+  let minDiff = Infinity;
+  const distances = [];
+
+  slides.forEach((slide, idx) => {
+    const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+    const rawDist = Math.abs(slideCenter - viewportCenter) / stepWidth;
+    distances.push(rawDist);
+    if (rawDist < minDiff) {
+      minDiff = rawDist;
+      closestIdx = idx;
+    }
+  });
+
+  slideDistances.value = distances;
+  activeDesktopIndex.value = closestIdx;
 }
 
-function getCardSlotClass(index) {
-  const offset = getRelativeOffset(index);
-  if (offset === 0) return 'is-center';
-  if (offset === -1) return 'is-prev';
-  if (offset === 1) return 'is-next';
-  if (offset < -1) return 'is-far-left';
-  return 'is-far-right';
+function onDesktopScroll() {
+  if (scrollRafId !== null) return;
+  scrollRafId = requestAnimationFrame(() => {
+    scrollRafId = null;
+    updateDesktopMetrics();
+  });
 }
 
-function handleCardClick(index) {
-  const offset = getRelativeOffset(index);
-  if (offset === -1) {
-    prevCertificate();
-  } else if (offset === 1) {
-    nextCertificate();
-  }
+function getSlideStyle(index) {
+  const dist = Math.min(1.5, slideDistances.value[index] ?? Math.abs(index - activeDesktopIndex.value));
+  const clamped = Math.min(1, dist);
+  const scale = 1 - clamped * 0.42;
+  const opacity = 1 - clamped * 0.34;
+  const blur = clamped * 1.3;
+  const zIndex = dist < 0.45 ? 3 : 2;
+  return {
+    transform: `scale(${scale.toFixed(4)})`,
+    opacity: opacity.toFixed(3),
+    filter: `blur(${blur.toFixed(2)}px)`,
+    zIndex,
+  };
 }
 
-function nextCertificate() {
-  if (!canGoNext.value) return;
-  currentIndex.value += 1;
+function scrollDesktopToIndex(index) {
+  const viewport = desktopViewportRef.value;
+  const track = desktopTrackRef.value;
+  if (!viewport || !track) return;
+
+  const clampedIdx = Math.max(0, Math.min(index, certificates.length - 1));
+  const targetSlide = track.children[clampedIdx];
+  if (!targetSlide) return;
+
+  const targetLeft = targetSlide.offsetLeft + targetSlide.offsetWidth / 2 - viewport.clientWidth / 2;
+  viewport.scrollTo({
+    left: Math.max(0, targetLeft),
+    behavior: 'smooth',
+  });
 }
 
 function prevCertificate() {
   if (!canGoPrev.value) return;
-  currentIndex.value -= 1;
+  scrollDesktopToIndex(activeDesktopIndex.value - 1);
 }
 
+function nextCertificate() {
+  if (!canGoNext.value) return;
+  scrollDesktopToIndex(activeDesktopIndex.value + 1);
+}
+
+function handleDesktopCardClick(index) {
+  if (desktopDragMoved) return;
+  if (index !== activeDesktopIndex.value) {
+    scrollDesktopToIndex(index);
+  }
+}
+
+function onDesktopMouseDown(e) {
+  if (e.button !== 0 || !desktopViewportRef.value) return;
+  isDesktopMouseDown = true;
+  desktopDragMoved = false;
+  desktopStartX = e.pageX - desktopViewportRef.value.offsetLeft;
+  desktopStartScrollLeft = desktopViewportRef.value.scrollLeft;
+}
+
+function onDesktopMouseMove(e) {
+  if (!isDesktopMouseDown || !desktopViewportRef.value) return;
+  const x = e.pageX - desktopViewportRef.value.offsetLeft;
+  const walk = x - desktopStartX;
+  if (Math.abs(walk) > 6) {
+    desktopDragMoved = true;
+    isDesktopDragging.value = true;
+    desktopViewportRef.value.scrollLeft = desktopStartScrollLeft - walk;
+  }
+}
+
+function onDesktopMouseUp() {
+  if (!isDesktopMouseDown) return;
+  isDesktopMouseDown = false;
+  if (isDesktopDragging.value) {
+    isDesktopDragging.value = false;
+    scrollDesktopToIndex(activeDesktopIndex.value);
+  }
+  setTimeout(() => {
+    desktopDragMoved = false;
+  }, 60);
+}
+
+onMounted(() => {
+  nextTick(() => {
+    updateDesktopMetrics();
+  });
+  window.addEventListener('mouseup', onDesktopMouseUp);
+  window.addEventListener('resize', updateDesktopMetrics, { passive: true });
+});
+
+onUnmounted(() => {
+  if (scrollRafId !== null) {
+    cancelAnimationFrame(scrollRafId);
+  }
+  window.removeEventListener('mouseup', onDesktopMouseUp);
+  window.removeEventListener('resize', updateDesktopMetrics);
+});
+
+// Mobile & Tablet Carousel (<= 1024px)
 const {
   containerRef: carouselContainerRef,
   trackRef: carouselTrackRef,
@@ -142,9 +325,8 @@ const {
   scroll-margin-top: var(--navbar-height, 44px);
   min-height: calc(100svh - var(--navbar-height, 44px));
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  align-items: flex-start;
   padding: var(--section-padding-top, 32px) 16px 40px;
   box-sizing: border-box;
   overflow-x: clip;
@@ -154,7 +336,6 @@ const {
   margin: 0;
   max-width: 1100px;
   width: 100%;
-  flex: 1;
   display: flex;
   flex-direction: column;
 }
@@ -178,6 +359,7 @@ const {
   max-width: 100%;
 }
 
+/* Desktop Scrollable Spotlight Stage (> 1024px) */
 .certificates-stage {
   position: relative;
   width: 100%;
@@ -192,165 +374,87 @@ const {
   position: relative;
   flex: 1;
   min-width: 0;
-  height: clamp(260px, 38vw, 420px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow-x: clip;
+  overflow-x: auto;
   overflow-y: visible;
-  padding: 12px 0 44px;
-  -webkit-mask-image: linear-gradient(to right,
-      transparent 0%,
-      rgba(0, 0, 0, 0.35) 5%,
-      #000 14%,
-      #000 86%,
-      rgba(0, 0, 0, 0.35) 95%,
-      transparent 100%);
-  mask-image: linear-gradient(to right,
-      transparent 0%,
-      rgba(0, 0, 0, 0.35) 5%,
-      #000 14%,
-      #000 86%,
-      rgba(0, 0, 0, 0.35) 95%,
-      transparent 100%);
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 5%,
+    #000 14%,
+    #000 86%,
+    rgba(0, 0, 0, 0.35) 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.35) 5%,
+    #000 14%,
+    #000 86%,
+    rgba(0, 0, 0, 0.35) 95%,
+    transparent 100%
+  );
 }
 
-.cert-card {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: auto;
-  max-width: min(580px, 74%);
-  max-height: clamp(240px, 42vw, 430px);
+.certificates-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.certificates-viewport.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.certificates-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 24px;
+  width: max-content;
+  min-width: 100%;
+  padding: 20px calc(50% - min(270px, 34%)) 44px;
+  box-sizing: border-box;
+}
+
+.desk-cert-slide {
+  flex: 0 0 auto;
+  width: clamp(420px, 49vw, 540px);
+  padding: 0;
   margin: 0;
+  border: none;
   background: transparent;
   border-radius: 16.5px;
   overflow: hidden;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: none;
-  box-sizing: border-box;
-  will-change: transform, opacity, filter;
-  transition:
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.6s ease;
-}
-
-.cert-card.is-center {
-  transform: translate3d(-50%, -50%, 0) scale(1);
-  opacity: 1;
-  filter: blur(0);
-  z-index: 3;
-  cursor: default;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
-}
-
-.cert-card.is-prev {
-  transform: translate3d(calc(-50% - clamp(310px, 38vw, 490px)), -50%, 0) scale(0.54);
-  opacity: 0.68;
-  filter: blur(1.2px);
-  z-index: 2;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
   cursor: pointer;
-}
-
-.cert-card.is-next {
-  transform: translate3d(calc(-50% + clamp(310px, 38vw, 490px)), -50%, 0) scale(0.54);
-  opacity: 0.68;
-  filter: blur(1.2px);
-  z-index: 2;
-  cursor: pointer;
-}
-
-.cert-card.is-prev:hover,
-.cert-card.is-next:hover {
-  opacity: 0.88;
-  filter: blur(0.4px);
-}
-
-.cert-card.is-far-left {
-  transform: translate3d(calc(-50% - clamp(470px, 54vw, 720px)), -50%, 0) scale(0.4);
-  opacity: 0;
-  filter: blur(2px);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.cert-card.is-far-right {
-  transform: translate3d(calc(-50% + clamp(470px, 54vw, 720px)), -50%, 0) scale(0.4);
-  opacity: 0;
-  filter: blur(2px);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.cert-image {
-  width: auto;
-  max-width: 100%;
-  max-height: clamp(240px, 42vw, 430px);
-  height: auto;
-  display: block;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
   user-select: none;
   -webkit-user-drag: none;
 }
 
-.cert-placeholder {
+.desk-cert-slide.is-active {
+  cursor: default;
+}
+
+.desk-cert-image {
   width: 100%;
-  height: 100%;
-  padding: clamp(20px, 4vw, 40px);
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-  gap: 10px;
-}
-
-.cert-badge {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.cert-issuer {
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: #475569;
-}
-
-.cert-title {
-  margin: 0;
-  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
-  font-weight: 600;
-  color: #0f172a;
-  line-height: 1.25;
-}
-
-.cert-desc {
-  margin: 4px 0 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--text-secondary-color);
-  max-width: 44ch;
-}
-
-.cert-date {
-  margin-top: 4px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #64748b;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .nav-arrow {
@@ -396,7 +500,7 @@ const {
   height: 15px;
 }
 
-/* Mobile & Tablet Carousel (Matching TeamProjectsView.vue) */
+/* Mobile & Tablet Carousel (<= 1024px, Matching TeamProjectsView.vue) */
 .mobile-carousel-wrap {
   display: none;
   width: 100%;
