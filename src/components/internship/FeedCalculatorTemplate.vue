@@ -68,7 +68,7 @@
       <MobileAppSection id="mobile-app" v-if="project.mobileAppSection || project.mobileApplication"
         :data="project.mobileAppSection || project.mobileApplication" />
 
-      <!-- Key Features Section -->
+      <!-- Key Features Section (Core Capabilities)
       <section id="features" class="section-block features-section">
         <div class="features-header-row">
           <div class="section-heading">
@@ -91,7 +91,6 @@
           </div>
         </div>
 
-        <!-- Scroll Control Arrow Buttons Below Cards (Aligned Right / Same X Direction) -->
         <div class="scroll-controls-container">
           <div class="scroll-controls">
             <button class="control-btn" :class="{ disabled: !canScrollLeft }" :disabled="!canScrollLeft"
@@ -111,8 +110,9 @@
           </div>
         </div>
       </section>
+      -->
 
-      <!-- Target Beneficiaries Showcase Section -->
+      <!-- Target Beneficiaries Showcase Section
       <section id="beneficiaries" v-if="beneficiariesList && beneficiariesList.length"
         class="section-block target-beneficiaries-section">
         <div class="section-heading">
@@ -121,7 +121,6 @@
           <p v-if="beneficiariesSubtitle" class="section-subtitle-text">{{ beneficiariesSubtitle }}</p>
         </div>
 
-        <!-- Scrollable Cards Row for Beneficiaries -->
         <div class="beneficiaries-scroll-wrapper">
           <div class="beneficiaries-scroll-container" ref="beneficiariesScrollRow"
             @pointerdown="handleBeneficiariesPointerDown" @pointerup="handleBeneficiariesPointerUp"
@@ -139,7 +138,6 @@
           </div>
         </div>
 
-        <!-- Scroll Control Arrow Buttons Below Cards (Aligned Right / Same X Direction) -->
         <div class="scroll-controls-container beneficiaries-controls" v-if="beneficiariesList.length > 1">
           <div class="scroll-controls">
             <button class="control-btn" :class="{ disabled: !canScrollBeneficiariesLeft }"
@@ -159,6 +157,7 @@
           </div>
         </div>
       </section>
+      -->
 
       <!-- System Architecture & Workflow Steps -->
       <section id="how-it-works" v-if="project.architecture" class="section-block workflow-section">
@@ -166,13 +165,11 @@
           <span class="section-kicker">How It Works</span>
           <h2 class="section-title">System Workflow</h2>
           <p class="section-subtitle-text">
-          <p class="section-subtitle-text">
             {{
               project.featuresSubtitle ||
               project.featuresDescription ||
-            'Engineered to streamline feed formulation, minimize input costs, and optimize livestock nutrition.'
+              'Engineered to streamline feed formulation, minimize input costs, and optimize livestock nutrition.'
             }}
-          </p>
           </p>
         </div>
 
@@ -788,7 +785,7 @@ export default {
   font-size: 40px;
   font-weight: 600;
   color: #000;
-  margin: 0 0 8px;
+  margin: 0;
 }
 
 .section-subtitle-text {
@@ -796,6 +793,7 @@ export default {
   color: var(--text-desc, #475569);
   max-width: 750px;
   line-height: 1.6;
+  margin: 0;
 }
 
 /* Overview Text */
@@ -803,6 +801,7 @@ export default {
   font-size: 1.05rem;
   line-height: 1.75;
   color: var(--text-desc, #475569);
+  margin: 0;
 }
 
 /* Problem vs Solution */
@@ -859,16 +858,20 @@ export default {
   font-size: 1.25rem;
   font-weight: 600;
   color: #0f172a;
+  margin: 0;
 }
 
 .ps-desc {
   font-size: 1.05rem;
   color: var(--text-desc, #475569);
   line-height: 1.65;
+  margin: 0;
 }
 
 .ps-list {
   list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1039,7 +1042,7 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
+  gap: 8px;
   transition: none;
 }
 
@@ -1052,7 +1055,7 @@ export default {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  height: 44px;
+  height: auto;
 }
 
 .step-online-icon {
@@ -1081,6 +1084,7 @@ export default {
 }
 
 .step-body-text {
+  margin: 0;
   font-size: 1.05rem;
   line-height: 1.5;
   color: var(--text-desc, #475569);

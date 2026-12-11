@@ -176,6 +176,16 @@ export default {
   }
 }
 
+@media (max-width: 768px) {
+  .devices-composition.is-stacked :deep(.classic-device-frame.is-mobile) {
+    width: clamp(140px, 42vw, 210px);
+  }
+
+  .devices-composition.is-stacked :deep(.classic-device-frame.is-desktop) {
+    width: clamp(280px, 92vw, 560px);
+  }
+}
+
 @media (max-width: 600px) {
   .product-tag {
     font-size: 0.95rem;
@@ -204,11 +214,11 @@ export default {
   }
 
   .devices-composition.is-stacked :deep(.classic-device-frame.is-mobile) {
-    width: 59.8px;
+    width: 140px;
   }
 
   .devices-composition.is-stacked :deep(.classic-device-frame.is-desktop) {
-    width: 198.9px;
+    width: min(100%, 320px);
   }
 }
 </style>

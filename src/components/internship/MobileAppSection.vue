@@ -448,7 +448,7 @@ export default {
   font-size: 40px;
   font-weight: 600;
   color: #000;
-  margin: 0 0 8px;
+  margin: 0;
 }
 
 .section-subtitle-text {
@@ -456,6 +456,7 @@ export default {
   color: var(--text-desc, #475569);
   max-width: 750px;
   line-height: 1.6;
+  margin: 0;
 }
 
 /* Cards Scroll Wrapper */

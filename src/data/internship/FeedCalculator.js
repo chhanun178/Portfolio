@@ -28,24 +28,24 @@ export const feedCalculatorData = {
     'The Smart Feed Formulation Calculator empowers Cambodian farmers to blend balanced, cost-effective feeds from local raw materials—reducing expensive import reliance while ensuring optimal livestock growth.',
 
   problemStatement: {
-    title: 'The Challenge in Cambodian Livestock Farming',
+    title: 'The Feed Cost Challenge',
     description:
-      'Feed drives up to 70% of livestock costs, where expensive imports and mixing guesswork reduce farm profits.',
+      'Feed takes up to 70% of farm costs, with high import prices and mixing guesswork.',
     points: [
-      'Heavy reliance on expensive imported feed',
-      'Unbalanced nutrition from mixing guesswork',
-      'Market price swings without cost optimization',
+      'Expensive imported feed',
+      'Unbalanced manual mixing',
+      'Unplanned market price swings',
     ],
   },
 
   solution: {
-    title: 'Our Smart Formulation Solution',
+    title: 'Our Smart Solution',
     description:
-      'An offline solver enabling farmers to blend balanced, affordable feeds from local Cambodian ingredients.',
+      'An offline app for blending balanced, low-cost feeds from local ingredients.',
     points: [
-      'Least-cost formulas tailored to growth stages',
-      'Local Cambodian ingredient & nutrient database',
-      'Instant batch recipes with live cost tracking',
+      'Least-cost formulas by growth stage',
+      'Local ingredient & nutrient database',
+      'Instant batch recipes & cost tracking',
     ],
   },
 
@@ -106,14 +106,14 @@ export const feedCalculatorData = {
     kicker: 'Web Application',
     title: 'Intuitive. Accurate. Field-Ready.',
     subtitle:
-      'A centralized analytics and management platform to structure livestock datasets, compute least-cost feed formulas, and sync data with mobile users.',
+      'A centralized admin web app for organizing livestock and ingredient data, running least-cost feed formulas, and syncing updates to farmers on mobile.',
     cards: [
       {
         id: 'dashboard',
         category: 'Analytics & Overview',
         title: 'Dashboard',
         description:
-          'Provides an executive overview of animal inventories, active feed formulas, ingredients, and system metrics at a single glance.',
+          'Shows live counts of animals, feed formulas, ingredients, and active users in one clean dashboard so admins can track system activity at a glance.',
         image: '/images/feed-calculator/dashboard.png',
       },
       {
@@ -121,7 +121,7 @@ export const feedCalculatorData = {
         category: 'Livestock Profiles',
         title: 'Animals',
         description:
-          'Configure and manage supported livestock species—including broilers, layers, swine, and cattle—to maintain biological profiles.',
+          'Add, edit, and organize supported livestock species—like chickens, pigs, and cattle—keeping each animal profile structured in the database.',
         image: '/images/feed-calculator/animals.png',
       },
       {
@@ -129,7 +129,7 @@ export const feedCalculatorData = {
         category: 'Nutritional Phasing',
         title: "Animals' Growth Stages",
         description:
-          'Define distinct life cycle stages for each animal, setting species-specific daily nutrient requirements and weight benchmarks.',
+          'Set up each growth stage for an animal with its daily nutrient targets and weight goals, so every formula matches what the animal needs.',
         image: '/images/feed-calculator/growth-stage.png',
       },
       {
@@ -137,7 +137,7 @@ export const feedCalculatorData = {
         category: 'Commodity Index',
         title: 'Ingredients List',
         description:
-          'Catalog local raw commodities like maize, rice bran, and fish powder with nutritional values and market pricing.',
+          'Store local raw ingredients such as corn, rice bran, and cassava with their nutrition values and current market prices for quick querying.',
         image: '/images/feed-calculator/ingredients.png',
       },
       {
@@ -145,7 +145,7 @@ export const feedCalculatorData = {
         category: 'Formulation Engine',
         title: 'Feed Formulas',
         description:
-          'Formulate optimal least-cost feed rations using linear matrix calculations to maximize animal growth while cutting costs.',
+          'Use linear optimization calculations to find the lowest-cost feed mix that still meets all daily nutrition requirements.',
         image: '/images/feed-calculator/feed-formulas.png',
       },
       {
@@ -153,7 +153,7 @@ export const feedCalculatorData = {
         category: 'Media & Storage',
         title: 'Image Storage',
         description:
-          'Upload and manage visual assets and icons for ingredients and livestock breeds for mobile recognition.',
+          'Upload and manage photos and icons for ingredients and animals, synced cleanly so farmers can recognize items easily on mobile.',
         image: '/images/feed-calculator/image-storage.png',
       },
       {
@@ -161,14 +161,15 @@ export const feedCalculatorData = {
         category: 'Price Benchmark',
         title: 'Commercial Feed',
         description:
-          'Set baseline commercial feed prices so mobile users can compare self-mixed batch costs against branded feeds.',
+          'Keep reference prices for store-bought feeds so farmers can see side-by-side how much money they save by mixing their own.',
         image: '/images/feed-calculator/commercial-feed.png',
       },
       {
         id: 'manage-users',
         category: 'User Administration',
         title: 'Manage Users',
-        description: 'Administer mobile accounts, farmer profiles, role permissions, and cooperative member access.',
+        description:
+          'Manage farmer accounts, user roles, and access permissions so the right people can view, update, and sync data securely.',
         image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80',
       },
     ],
@@ -178,7 +179,7 @@ export const feedCalculatorData = {
     kicker: 'Mobile Application',
     title: 'Farm in Your Pocket. Offline & On-the-Go.',
     subtitle:
-      'Engineered specifically for field conditions—instant offline calculation, native Khmer language support, and interactive step-by-step batch mixing.',
+      'Built for real farm conditions—works offline with local data storage, supports Khmer and English, and guides farmers step by step.',
     cards: [
       {
         id: 'field-solver',
@@ -187,7 +188,7 @@ export const feedCalculatorData = {
         label: 'Calculator',
         title: 'Instant Offline Feed Solver',
         description:
-          'Run least-cost mathematical formulation algorithms right in the barn with zero internet connectivity required.',
+          'Calculates the lowest-cost feed mix directly on the phone using local data storage, so farmers get instant results in the barn without internet.',
         image: '/images/feed-calculator/calculator-mobile.png',
       },
       {
@@ -197,7 +198,7 @@ export const feedCalculatorData = {
         label: 'Ingredients',
         title: 'Local Ingredients & Nutrition Database',
         description:
-          'Explore high-contrast visual iconography, intuitive color tags, and localized ingredient categories tailored for smallholder farmers.',
+          'Browse local ingredients with clear photos, simple categories, and saved nutrient values designed for quick selection in the field.',
         image: '/images/feed-calculator/ingredients-mobile.png',
       },
       {
@@ -207,7 +208,7 @@ export const feedCalculatorData = {
         label: 'Savings',
         title: 'Real-Time Cost Savings & Tracking',
         description:
-          'Track monthly feeding expenditures, formula costs, and comparative savings against commercial imported feed.',
+          'Track monthly feed spending, compare custom batch costs against commercial feed prices, and view real savings over time.',
         image: '/images/feed-calculator/savings-mobile.png',
       },
       {
@@ -217,7 +218,7 @@ export const feedCalculatorData = {
         label: 'Settings',
         title: 'Profile, Library & Preferences',
         description:
-          'Access saved custom formulations, switch languages, set preferred currencies, and manage account preferences.',
+          'Save custom feed formulas locally, switch between Khmer and English, choose preferred currency units, and manage account settings.',
         image: '/images/feed-calculator/settings-mobile.png',
       },
     ],

@@ -19,7 +19,7 @@ useScrollReveal();
 <template>
   <div class="homepage-wrapper">
     <AboutMe id="about" />
-    <!-- <FeedCalculatorSection id="internship" /> -->
+    <FeedCalculatorSection id="internship" />
     <SkillsView id="skills" />
     <SoftSkillsView id="softskills" />
     <TeamProjectsView id="teamprojects" />

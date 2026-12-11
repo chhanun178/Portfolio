@@ -27,7 +27,7 @@ const SINGLE_SELECTORS = [
   '.viewport-section .creative-column > *',
   '.viewport-section .contact-form > .form-input',
   '.viewport-section .contact-form > button',
-  '.internship-page .internship-top-bar',
+  '.internship-page .product-tag-wrap',
   '.internship-page .product-title',
   '.internship-page .product-description',
   '.internship-page .product-image-stage',
@@ -47,13 +47,19 @@ const GROUP_SELECTORS = [
   '.internship-page .cards-scroll-container',
   '.internship-page .beneficiaries-scroll-container',
   '.internship-page .workflow-steps-grid',
+  '.internship-page .portfolio-scroll-container',
 ];
 
 const MAX_GROUP_STAGGER = 5;
 const MAX_BATCH_STEPS = 8;
 const ROW_TOLERANCE_PX = 8;
 
-export function useScrollReveal() {
+const supportsScrollDrivenAnimations = () =>
+  typeof CSS !== 'undefined' &&
+  typeof CSS.supports === 'function' &&
+  CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+
+export function useScrollReveal({ preferNativeScrollDriven = false } = {}) {
   let observer = null;
 
   const prefersNoReducedMotion = () =>
@@ -109,6 +115,7 @@ export function useScrollReveal() {
   const init = async () => {
     await nextTick();
     if (typeof window === 'undefined' || !prefersNoReducedMotion()) return;
+    if (preferNativeScrollDriven && supportsScrollDrivenAnimations()) return;
     if (!('IntersectionObserver' in window)) return;
 
     const singleEls = Array.from(document.querySelectorAll(SINGLE_SELECTORS.join(',')));

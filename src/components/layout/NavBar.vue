@@ -17,15 +17,23 @@
         </a>
       </div>
 
-      <!-- Top-Left Action: Theme Switcher -->
+      <!-- Top-Left Action: Theme Switcher (or Back to Portfolio on internship page) -->
       <div class="nav-actions">
-        <button type="button" class="theme-toggle" :class="{ 'is-gray': isGrayTheme }" role="switch"
+        <button v-if="!isInternshipPage" type="button" class="theme-toggle" :class="{ 'is-gray': isGrayTheme }" role="switch"
           :aria-checked="isGrayTheme" @click="handleToggleClick"
           :title="isGrayTheme ? 'Switch to gradient backgrounds' : 'Switch to white/gray background'"
           :aria-label="isGrayTheme ? 'Switch to gradient backgrounds' : 'Switch to white/gray background'">
           <span class="theme-knob" aria-hidden="true">
             <span class="theme-knob-gradient" :style="{ background: knobSectionBackground }"></span>
           </span>
+        </button>
+        <button v-else type="button" class="nav-back-btn" @click="router.push('/')" aria-label="Back to Portfolio"
+          title="Back to Portfolio">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="nav-back-icon" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+          </svg>
         </button>
       </div>
       <!-- Top-Right Action: Language Switcher (EN / KH) -->
@@ -78,6 +86,9 @@ if (!showLanguageToggle) {
 }
 const isMenuOpen = ref(false);
 const activeSection = ref('about');
+const isInternshipPage = computed(
+  () => route.path === '/year-4-internship' || route.name === 'year-4-internship',
+);
 
 const SECTION_COLOR_STOPS = {
   about: ['#edf4fe', '#c5d9f5'],
@@ -146,7 +157,7 @@ const handleToggleClick = () => {
 
 const navItems = computed(() => [
   { id: 'about', label: t.value.nav.about },
-  // { id: 'internship', label: t.value.nav.internship },
+  { id: 'internship', label: t.value.nav.internship },
   { id: 'skills', label: t.value.nav.skills },
   { id: 'softskills', label: t.value.nav.softskills },
   { id: 'teamprojects', label: t.value.nav.teamprojects },
@@ -402,9 +413,9 @@ onUnmounted(() => {
   height: 44px;
   min-height: 44px;
   max-height: 44px;
-  background-color: rgba(255, 255, 255, 0.55);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background-color: rgba(251, 251, 253, 0.8);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
   box-sizing: border-box;
   overflow: hidden;
 
@@ -412,7 +423,6 @@ onUnmounted(() => {
   top: 0;
   left: 0;
   width: 100%;
-  transform: translate3d(0, 0, 0);
   z-index: 100;
 }
 
@@ -624,6 +634,41 @@ onUnmounted(() => {
 
 .theme-toggle.is-gray .theme-knob-gradient {
   opacity: 0;
+}
+
+.nav-back-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: #1f2937;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  user-select: none;
+}
+
+.nav-back-btn:hover {
+  opacity: 0.72;
+  transform: scale(1.08);
+}
+
+.nav-back-btn:active {
+  transform: scale(0.95);
+}
+
+.nav-back-btn:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
+}
+
+.nav-back-icon {
+  width: 19px;
+  height: 19px;
 }
 
 @media (min-width: 769px) {
