@@ -39,6 +39,15 @@
         </button>
       </div>
 
+      <!-- Active Certificate Description (Desktop) -->
+      <div class="desk-cert-caption">
+        <Transition name="cert-fade" mode="out-in">
+          <p :key="activeDesktopIndex" class="cert-desc-text">
+            {{ certificates[activeDesktopIndex].description }}
+          </p>
+        </Transition>
+      </div>
+
       <!-- Mobile & Tablet Carousel (<= 1024px, Matching Team Projects Scrolling Logic) -->
       <div class="mobile-carousel-wrap">
         <div ref="carouselContainerRef" class="carousel-viewport" :class="{ 'is-dragging': isDragging }"
@@ -49,6 +58,7 @@
               <div class="mobile-cert-card">
                 <img :src="cert.image" :alt="cert.title" class="mobile-cert-image" draggable="false" />
               </div>
+              <p class="mobile-cert-desc">{{ cert.description }}</p>
             </div>
           </div>
         </div>
@@ -85,12 +95,42 @@ import vuejsImg from '@/assets/certificates/vuejs.jpg';
 import flutterDartImg from '@/assets/certificates/flutter-dart.jpg';
 
 const certificates = [
-  { title: 'ASEAN Ahead Certificate', image: aseanAheadImg },
-  { title: 'Internship Certificate', image: internshipImg },
-  { title: 'Maxwell Leadership Certificate', image: maxxwellLeadershipImg },
-  { title: 'JavaScript Certificate', image: javascriptImg },
-  { title: 'Vue.js Certificate', image: vuejsImg },
-  { title: 'Flutter & Dart The Complete Guide', image: flutterDartImg },
+  {
+    title: 'Flutter & Dart The Complete Guide',
+    image: flutterDartImg,
+    description:
+      'Completed this course to learn cross-platform mobile development with Flutter and Dart, covering layouts, state management, and working with device features.',
+  },
+  {
+    title: 'Vue.js Certificate',
+    image: vuejsImg,
+    description:
+      'Followed this course to understand Vue.js fundamentals, component structure, routing, and state management for building web interfaces.',
+  },
+  {
+    title: 'JavaScript Certificate',
+    image: javascriptImg,
+    description:
+      'Learned the basics of responsive web design, semantic HTML, and modern CSS layouts through hands-on practice.',
+  },
+  {
+    title: 'ASEAN Ahead Certificate',
+    image: aseanAheadImg,
+    description:
+      'Participated in the AI Career Readiness Training program to build foundational AI awareness and workplace readiness skills.',
+  },
+  {
+    title: 'Internship Certificate',
+    image: internshipImg,
+    description:
+      'Received after completing my Year 4 internship, where I gained practical experience working on real web and mobile applications.',
+  },
+  {
+    title: 'Maxwell Leadership Certificate',
+    image: maxxwellLeadershipImg,
+    description:
+      'Attended this leadership program to practice communication, teamwork, and personal responsibility alongside peers.',
+  },
 ];
 
 // Desktop scrollable spotlight stage
@@ -293,7 +333,7 @@ const {
 .page-description {
   font-size: 1.05rem;
   color: var(--text-secondary-color);
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--line-height-scale));
   margin-top: 0;
   margin-bottom: 8px;
   text-align: left;
@@ -303,11 +343,12 @@ const {
 /* Desktop Scrollable Spotlight Stage (> 1024px) */
 .certificates-stage {
   position: relative;
-  width: 100%;
+  width: min(calc(100vw - 48px), 1360px);
+  align-self: center;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(12px, 2.5vw, 24px);
+  gap: clamp(12px, 2vw, 24px);
   padding: 0;
 }
 
@@ -325,17 +366,17 @@ const {
   cursor: grab;
   -webkit-mask-image: linear-gradient(to right,
       transparent 0%,
-      rgba(0, 0, 0, 0.35) 5%,
-      #000 14%,
-      #000 86%,
-      rgba(0, 0, 0, 0.35) 95%,
+      rgba(0, 0, 0, 0.4) 3%,
+      #000 8%,
+      #000 92%,
+      rgba(0, 0, 0, 0.4) 97%,
       transparent 100%);
   mask-image: linear-gradient(to right,
       transparent 0%,
-      rgba(0, 0, 0, 0.35) 5%,
-      #000 14%,
-      #000 86%,
-      rgba(0, 0, 0, 0.35) 95%,
+      rgba(0, 0, 0, 0.4) 3%,
+      #000 8%,
+      #000 92%,
+      rgba(0, 0, 0, 0.4) 97%,
       transparent 100%);
 }
 
@@ -358,7 +399,7 @@ const {
   gap: 24px;
   width: max-content;
   min-width: 100%;
-  padding: 20px calc(50% - min(270px, 34%)) 44px;
+  padding: 8px calc(50% - min(270px, 34%)) 44px;
   box-sizing: border-box;
 }
 
@@ -437,6 +478,31 @@ const {
   height: 15px;
 }
 
+.desk-cert-caption {
+  width: 100%;
+  max-width: 620px;
+  margin: -18px auto 0;
+  text-align: center;
+  min-height: 54px;
+}
+
+.cert-desc-text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: calc(1.55 * var(--line-height-scale));
+  color: var(--text-secondary-color);
+}
+
+.cert-fade-enter-active,
+.cert-fade-leave-active {
+  transition: opacity 0.25s ease;
+}
+
+.cert-fade-enter-from,
+.cert-fade-leave-to {
+  opacity: 0;
+}
+
 /* Mobile & Tablet Carousel (<= 1024px, Matching TeamProjectsView.vue) */
 .mobile-carousel-wrap {
   display: none;
@@ -503,6 +569,14 @@ const {
   -webkit-user-drag: none;
 }
 
+.mobile-cert-desc {
+  margin: 12px 2px 0;
+  font-size: 0.94rem;
+  line-height: calc(1.5 * var(--line-height-scale));
+  color: var(--text-secondary-color);
+  text-align: left;
+}
+
 .carousel-nav-buttons {
   display: flex;
   justify-content: flex-end;
@@ -553,7 +627,8 @@ const {
     padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
   }
 
-  .certificates-stage {
+  .certificates-stage,
+  .desk-cert-caption {
     display: none;
   }
 
@@ -574,13 +649,7 @@ const {
 
 @media (max-width: 768px) {
   .certificates-section {
-    min-height: auto;
-    padding: 64px 16px 80px;
-  }
-
-  .page-title {
-    font-size: 1.75rem;
-    margin-bottom: 12px;
+    padding: 32px 16px 80px;
   }
 
   .carousel-viewport {

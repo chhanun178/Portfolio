@@ -1,7 +1,16 @@
 <template>
   <section class="viewport-section">
     <div class="content-wrapper">
-      <h1 class="page-title">{{ t.individualProjects.title }}</h1>
+      <div class="section-header-row">
+        <h1 class="page-title">{{ t.individualProjects.title }}</h1>
+        <router-link to="/individual-projects" class="show-all-link">
+          <span class="show-all-text">{{ t.individualProjects.showAll || 'Show All' }}</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+            stroke="currentColor" class="show-all-icon" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+          </svg>
+        </router-link>
+      </div>
       <p class="page-description">
         {{ t.individualProjects.description }}
       </p>
@@ -13,7 +22,7 @@
           <div v-for="project in teamProjects" :key="project.id" class="carousel-item">
             <div class="project-card-link">
               <ProjectCard :title="project.title" :description="project.description" :image="project.image"
-                :app-link="project.appLink" :state="project.state" />
+                :app-link="project.appLink" :state="project.state" :platform="project.platform" />
             </div>
           </div>
         </div>
@@ -38,126 +47,12 @@
 </template>
 
 <script setup>
-import { computed } from 'vue';
 import ProjectCard from '../components/ui/ProjectCard.vue';
 import { useCardCarousel } from '@/composables/useCardCarousel';
+import { useIndividualProjects } from '@/data/individualProjects';
 import { t } from '@/composables/useLanguage';
 
-const teamProjects = computed(() => [
-  {
-    id: 10,
-    title: t.value.individualProjects.items[10].title,
-    description: t.value.individualProjects.items[10].description,
-    tags: ['Vue.js', 'Nuxt', 'TypeScript', 'Tailwind CSS'],
-    githubLink: '#',
-    appLink: 'https://galleryalbum.noychhanun.site/album/golden-hour',
-    state: 'preview',
-    image: new URL('../assets/images/gallery_album.png', import.meta.url).href,
-  },
-  {
-    id: 5,
-    title: t.value.individualProjects.items[5].title,
-    description: t.value.individualProjects.items[5].description,
-    tags: ['JavaScript', 'HTML', 'CSS'],
-    githubLink: '#',
-    appLink: '#',
-    state: 'upcoming',
-    image: new URL('../assets/images/guess-my-number.jpg', import.meta.url).href,
-  },
-  {
-    id: 6,
-    title: t.value.individualProjects.items[6].title,
-    description: t.value.individualProjects.items[6].description,
-    tags: ['JavaScript', 'HTML', 'CSS'],
-    githubLink: '#',
-    appLink: '#',
-    state: 'coming-soon',
-    image: new URL('../assets/images/dice-rolling.PNG', import.meta.url).href,
-  },
-  {
-    id: 1,
-    title: t.value.individualProjects.items[1].title,
-    description: t.value.individualProjects.items[1].description,
-    tags: ['JavaScript', 'CSS', 'HTML'],
-    githubLink: '#',
-    appLink: '#',
-    state: 'coming-soon',
-    image: new URL('../assets/images/omnifood-project.png', import.meta.url)
-      .href,
-  },
-  {
-    id: 8,
-    title: t.value.individualProjects.items[8].title,
-    description: t.value.individualProjects.items[8].description,
-    tags: ['JavaScript', 'CSS', 'HTML'],
-    githubLink: '#',
-    appLink: '#',
-    state: 'coming-soon',
-    image: new URL('../assets/images/bankist_app.png', import.meta.url).href,
-  },
-  {
-    id: 11,
-    title: t.value.individualProjects.items[11].title,
-    description: t.value.individualProjects.items[11].description,
-    tags: ['JavaScript', 'HTML', 'CSS'],
-    githubLink: '#',
-    appLink: '#',
-    state: 'coming-soon',
-    image: new URL('../assets/images/bankist.png', import.meta.url).href,
-  },
-  {
-    id: 9,
-    title: t.value.individualProjects.items[9].title,
-    description: t.value.individualProjects.items[9].description,
-    tags: ['Vue.js', 'JavaScript', 'CSS', 'HTML'],
-    githubLink: '#',
-    appLink: 'https://www.englishforfun.site/',
-    state: 'preview',
-    image: new URL('../assets/images/english_for_fun.png', import.meta.url).href,
-  },
-  {
-    id: 3,
-    title: t.value.individualProjects.items[3].title,
-    description: t.value.individualProjects.items[3].description,
-    tags: ['Vue.js', 'JavaScript', 'Vuex', 'Vue Router', 'Firebase'],
-    githubLink: '#',
-    appLink: 'https://coachfinder.noychhanun.site/',
-    state: 'preview',
-    image: new URL('../assets/images/coach-finder.PNG', import.meta.url).href,
-  },
-  {
-    id: 4,
-    title: t.value.individualProjects.items[4].title,
-    description: t.value.individualProjects.items[4].description,
-    tags: ['JavaScript', 'HTML', 'CSS'],
-    githubLink: '#',
-    appLink: 'https://monsterslayer.noychhanun.site/',
-    appLinkLabel: 'Play the game',
-    state: 'preview',
-    image: new URL('../assets/images/monster-slayer.PNG', import.meta.url).href,
-  },
-  {
-    id: 2,
-    title: t.value.individualProjects.items[2].title,
-    description: t.value.individualProjects.items[2].description,
-    tags: ['Vue.js', 'JavaScript', 'CSS', 'HTML'],
-    githubLink: '#',
-    appLink: '#',
-    state: 'coming-soon',
-    image: new URL('../assets/images/learning-resource-app.png', import.meta.url)
-      .href,
-  },
-  {
-    id: 7,
-    title: t.value.individualProjects.items[7].title,
-    description: t.value.individualProjects.items[7].description,
-    tags: ['Vue.js', 'Firebase', 'HTML', 'CSS'],
-    githubLink: '#',
-    appLink: '#',
-    state: 'coming-soon',
-    image: new URL('../assets/images/apple-store.png', import.meta.url).href,
-  },
-]);
+const teamProjects = useIndividualProjects();
 
 const {
   containerRef: carouselContainerRef,
@@ -194,18 +89,76 @@ const {
   width: 100%;
 }
 
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
 .page-title {
   font-size: 40px;
   font-weight: 600;
   text-align: left;
   margin-top: 0;
-  margin-bottom: 8px;
+  margin-bottom: 0;
+}
+
+.show-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1;
+  color: #0066cc;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: auto;
+  transition: opacity 0.2s ease;
+}
+
+@media (min-width: 1025px) {
+  .show-all-link {
+    margin-right: -40px;
+  }
+}
+
+.show-all-text {
+  position: relative;
+  display: inline-block;
+}
+
+.show-all-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.show-all-link:hover .show-all-text::after {
+  transform: scaleX(1);
+}
+
+.show-all-icon {
+  width: 14px;
+  height: 14px;
+  display: block;
+  transform: translateY(-0.5px);
 }
 
 .page-description {
   font-size: 1.05rem;
   color: var(--text-secondary-color);
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--line-height-scale));
   margin-top: 0;
   margin-bottom: 24px;
   text-align: left;
@@ -267,7 +220,7 @@ const {
   position: relative;
   border-radius: 15px;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 3 / 4.35;
   transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
   will-change: transform;
   user-select: none;
@@ -380,7 +333,7 @@ const {
 
 @media (max-width: 768px) {
   .viewport-section {
-    padding: 64px 16px 80px;
+    padding: 32px 16px 80px;
   }
 
   .carousel-viewport {
@@ -391,6 +344,12 @@ const {
 
   .carousel-track {
     padding: 0 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  .show-all-link {
+    display: none;
   }
 }
 

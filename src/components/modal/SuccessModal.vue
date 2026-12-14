@@ -78,6 +78,6 @@ h2 {
 p {
   margin: 0;
   color: #555;
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--line-height-scale));
 }
 </style>

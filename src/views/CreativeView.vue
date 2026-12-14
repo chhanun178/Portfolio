@@ -321,7 +321,7 @@ onUnmounted(() => {
 .page-description {
   font-size: 1.05rem;
   color: var(--text-secondary-color);
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--line-height-scale));
   margin-top: 0;
   margin-bottom: 24px;
   text-align: left;
@@ -385,7 +385,7 @@ onUnmounted(() => {
 
 .creative-card-desc {
   font-size: 0.95rem;
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--line-height-scale));
   color: var(--text-secondary-color);
   margin: 0.75rem 0 0;
 }
@@ -497,7 +497,7 @@ onUnmounted(() => {
   font-size: 0.92rem;
   font-weight: 600;
   color: #111827;
-  line-height: 1.2;
+  line-height: calc(1.2 * var(--line-height-scale));
   white-space: nowrap;
 }
 
@@ -505,7 +505,7 @@ onUnmounted(() => {
   font-size: 0.72rem;
   color: var(--text-secondary-color);
   font-weight: 500;
-  line-height: 1.2;
+  line-height: calc(1.2 * var(--line-height-scale));
 }
 
 @media (min-width: 768px) and (max-width: 1024px) {
@@ -526,7 +526,7 @@ onUnmounted(() => {
 
 @media (max-width: 768px) {
   .viewport-section {
-    padding: 64px 16px 80px;
+    padding: 32px 16px 80px;
   }
 }
 

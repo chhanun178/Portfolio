@@ -107,7 +107,7 @@ onMounted(() => {
   font-variation-settings: "GRAD" 0;
   font-size: clamp(2.8rem, 5.2vw, 4.8rem);
   font-weight: 700;
-  line-height: 1.05;
+  line-height: calc(1.05 * var(--line-height-scale));
   color: #0f172a;
   margin: 0 0 1.25rem 0;
   text-align: left;
@@ -117,7 +117,7 @@ onMounted(() => {
   color: var(--text-secondary-color);
   font-size: clamp(1.05rem, 1.4vw, 1.22rem);
   font-weight: 450;
-  line-height: 1.7;
+  line-height: calc(1.7 * var(--line-height-scale));
   margin: 0;
   text-align: left;
   max-width: 500px;
@@ -277,7 +277,7 @@ onMounted(() => {
 
   .description {
     font-size: 0.98rem;
-    line-height: 1.6;
+    line-height: calc(1.6 * var(--line-height-scale));
   }
 
   .hero-image-wrapper {

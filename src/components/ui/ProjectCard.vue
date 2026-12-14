@@ -5,13 +5,14 @@
     </div>
 
     <div class="card-content">
+      <span v-if="platform" class="card-platform-tag">{{ platform }}</span>
       <h3 class="card-title">{{ title }}</h3>
       <p class="card-description">
         {{ description }}
       </p>
 
-      <a v-if="resolvedState === 'preview'" :href="hasValidLink ? appLink : '#'" :target="hasValidLink ? '_blank' : '_self'"
-        rel="noopener noreferrer" class="card-action-btn preview-btn"
+      <a v-if="resolvedState === 'preview'" :href="hasValidLink ? appLink : '#'"
+        :target="hasValidLink ? '_blank' : '_self'" rel="noopener noreferrer" class="card-action-btn preview-btn"
         @click="(e) => { e.stopPropagation(); if (!hasValidLink) e.preventDefault(); }">
         {{ stateMeta.label }}
       </a>
@@ -64,6 +65,10 @@ const props = defineProps({
   tags: {
     type: Array,
     default: () => [],
+  },
+  platform: {
+    type: String,
+    default: '',
   },
   placeholderText: {
     type: String,
@@ -129,12 +134,27 @@ const stateMeta = computed(() => STATE_CONFIG.value[resolvedState.value]);
 
 /* Content Section */
 .card-content {
-  padding: 15px;
+  padding: 7.5px 15px 15px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
   /* Pushes tags to the bottom if descriptions vary in length */
   min-height: 0;
+}
+
+.card-platform-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #4b5563;
+  /*background-color: #f3f4f6; */
+  padding: 1px 0px;
+  border-radius: 999px;
+  /* margin-bottom: 3px; */
+  line-height: calc(1.4 * var(--line-height-scale));
 }
 
 .card-title {
@@ -147,7 +167,7 @@ const stateMeta = computed(() => STATE_CONFIG.value[resolvedState.value]);
 .card-description {
   font-size: 0.9rem;
   color: #111;
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--line-height-scale));
   margin: 0 0 12px 0;
 }
 
@@ -155,11 +175,12 @@ const stateMeta = computed(() => STATE_CONFIG.value[resolvedState.value]);
 .card-action-btn {
   margin-top: auto;
   width: 100%;
-  padding: 0.65rem 1rem;
+  padding: 0.5rem 1rem;
   border-radius: 8px;
   font-family: 'Google Sans', sans-serif;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 500;
+  line-height: 1.2;
   text-align: center;
   text-decoration: none;
   box-sizing: border-box;

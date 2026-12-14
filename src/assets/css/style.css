@@ -1,18 +1,25 @@
 :root {
   --navbar-height: 44px;
-  --section-padding-top: 32px;
+  --section-padding-top: 16px;
   /* 50% reduced when leaving/outside fullscreen */
-  --hero-padding-top: 1.5rem;
+  --hero-padding-top: 0.75rem;
   --section-bg-gray: #f5f5f7;
   /* Clean, modern gray background color for all sections */
   --text-secondary-opacity: 0.72;
   --text-secondary-color: rgba(17, 24, 39, var(--text-secondary-opacity));
   --app-letter-spacing: normal;
+  --line-height-scale: 1.15;
 }
 
 @media (max-width: 1024px) {
   :root {
     --navbar-height: 48px;
+  }
+
+  .viewport-section .page-title,
+  .all-projects-page .page-title,
+  .hero-container .title {
+    font-size: 30px !important;
   }
 }
 
@@ -27,22 +34,22 @@
   }
 }
 
-/* On full screen mode page: keep section starts at top as the same as it is (64px) */
+/* On full screen mode page: keep section starts at top as 32px (50% reduced) */
 @media (display-mode: fullscreen) {
   :root {
-    --section-padding-top: 64px;
-    --hero-padding-top: 3rem;
+    --section-padding-top: 32px;
+    --hero-padding-top: 1.5rem;
   }
 }
 
 :root:fullscreen {
-  --section-padding-top: 64px;
-  --hero-padding-top: 3rem;
+  --section-padding-top: 32px;
+  --hero-padding-top: 1.5rem;
 }
 
 :root.is-fullscreen {
-  --section-padding-top: 64px;
-  --hero-padding-top: 3rem;
+  --section-padding-top: 32px;
+  --hero-padding-top: 1.5rem;
 }
 
 *,
@@ -93,6 +100,7 @@ body {
   font-variation-settings: "GRAD" 0;
   color: #333;
   background-color: #fff;
+  line-height: calc(1.5 * var(--line-height-scale));
 }
 
 html,
@@ -149,7 +157,7 @@ body * {
 
 .section-text {
   font-size: 1.1rem;
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--line-height-scale));
   max-width: 500px;
   margin-bottom: 2rem;
 }
@@ -254,6 +262,329 @@ html.theme-gray .marquee-track::after,
 body.theme-gray .marquee-track::after,
 .main-content.theme-gray .marquee-track::after {
   background: linear-gradient(270deg, #f5f5f7 0%, rgba(245, 245, 247, 0) 100%) !important;
+}
+
+/* Watercolor Floral Background Mode (toggled via src/components/background/backgroundConfig.js) */
+.main-content.has-watercolor-bg {
+  position: relative;
+  z-index: 1;
+  background-color: #ffffff !important;
+}
+
+.main-content.has-watercolor-bg > :not(.watercolor-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Automatic Dark Mode (6:00 PM – 6:00 AM, Apple Dark Reference Palette)
+   - Canvas: #000000
+   - Elevated surfaces: #161617 / #1d1d1f
+   - Primary text: #f5f5f7, Secondary text: #a1a1a6
+   ========================================================================== */
+html.theme-dark {
+  color-scheme: dark;
+  --section-bg-gray: #000000;
+  --text-secondary-color: #a1a1a6;
+  --text-desc: #a1a1a6;
+}
+
+html.theme-dark,
+html.theme-dark body,
+html.theme-dark .main-content {
+  background-color: #000000 !important;
+  color: #f5f5f7;
+}
+
+html.theme-dark .hero-container,
+html.theme-dark .viewport-section,
+html.theme-dark .all-projects-page,
+html.theme-dark .internship-page,
+html.theme-dark .main-body {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  color: #f5f5f7;
+}
+
+html.theme-dark .hero-container::before,
+html.theme-dark .viewport-section::before,
+html.theme-dark section::before {
+  background-color: #000000 !important;
+}
+
+/* Circular spread View Transition from the gradient toggle */
+html.theme-spread-transition,
+html.theme-spread-transition body,
+html.theme-spread-transition .main-content,
+html.theme-spread-transition .hero-container,
+html.theme-spread-transition .viewport-section,
+html.theme-spread-transition .main-content section,
+html.theme-spread-transition .hero-container::before,
+html.theme-spread-transition .viewport-section::before,
+html.theme-spread-transition .main-content section::before,
+html.theme-spread-transition .navbar,
+html.theme-spread-transition .page-title,
+html.theme-spread-transition .title,
+html.theme-spread-transition .section-title,
+html.theme-spread-transition .product-title,
+html.theme-spread-transition .skill-eyebrow,
+html.theme-spread-transition .skill-headline,
+html.theme-spread-transition .skill-highlight,
+html.theme-spread-transition .marquee-title,
+html.theme-spread-transition .caption-title,
+html.theme-spread-transition .card-title,
+html.theme-spread-transition .page-description,
+html.theme-spread-transition .description,
+html.theme-spread-transition .section-subtitle-text,
+html.theme-spread-transition .skill-body,
+html.theme-spread-transition .caption-desc,
+html.theme-spread-transition .card-description,
+html.theme-spread-transition .tech-pill,
+html.theme-spread-transition .project-card,
+html.theme-spread-transition .nav-circle-btn,
+html.theme-spread-transition .nav-arrow,
+html.theme-spread-transition .learn-more-btn,
+html.theme-spread-transition .social-link-btn,
+html.theme-spread-transition .timing-pill,
+html.theme-spread-transition .play-pause-btn,
+html.theme-spread-transition .form-input {
+  transition: none !important;
+}
+
+html.theme-spread-transition::view-transition-old(root),
+html.theme-spread-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-spread-transition::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.theme-spread-transition::view-transition-new(root) {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Typography */
+html.theme-dark .page-title,
+html.theme-dark .title,
+html.theme-dark .section-title,
+html.theme-dark .product-title,
+html.theme-dark .skill-eyebrow,
+html.theme-dark .skill-headline,
+html.theme-dark .skill-highlight,
+html.theme-dark .marquee-title,
+html.theme-dark .caption-title,
+html.theme-dark .card-title,
+html.theme-dark .desc-card-title,
+html.theme-dark .step-bold-title,
+html.theme-dark .creative-subtitle,
+html.theme-dark .movie-title,
+html.theme-dark .travel-title,
+html.theme-dark .popup-title,
+html.theme-dark .modal-title {
+  color: #f5f5f7 !important;
+}
+
+html.theme-dark .page-description,
+html.theme-dark .description,
+html.theme-dark .section-subtitle-text,
+html.theme-dark .product-description,
+html.theme-dark .overview-text,
+html.theme-dark .skill-body,
+html.theme-dark .caption-desc,
+html.theme-dark .card-description,
+html.theme-dark .desc-card-body,
+html.theme-dark .step-desc-text,
+html.theme-dark .creative-desc,
+html.theme-dark .popup-desc {
+  color: #a1a1a6 !important;
+}
+
+html.theme-dark .section-kicker,
+html.theme-dark .product-tag {
+  color: #a1a1a6 !important;
+}
+
+html.theme-dark .show-all-link,
+html.theme-dark .step-link {
+  color: #2997ff !important;
+}
+
+html.theme-dark .see-more-link {
+  color: #f5f5f7 !important;
+}
+
+/* Cards & Elevated Surfaces */
+html.theme-dark .project-card,
+html.theme-dark .desc-card,
+html.theme-dark .feature-card,
+html.theme-dark .skill-pill,
+html.theme-dark .tool-card,
+html.theme-dark .creative-card,
+html.theme-dark .movie-card,
+html.theme-dark .travel-card,
+html.theme-dark .popup-card-card,
+html.theme-dark .card-popup-container,
+html.theme-dark .modal-content {
+  background-color: #161617 !important;
+  color: #f5f5f7 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.theme-dark .tech-pill {
+  background-color: #161617 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.theme-dark .tech-pill .tech-name {
+  color: #f5f5f7 !important;
+}
+
+html.theme-dark .tech-pill .tech-role {
+  color: #a1a1a6 !important;
+}
+
+html.theme-dark .card-platform-tag {
+  background-color: transparent !important;
+  color: #a1a1a6 !important;
+}
+
+/* Card Action Buttons */
+html.theme-dark .coming-soon-btn,
+html.theme-dark .closed-btn {
+  background-color: #2c2c2e !important;
+  color: #a1a1a6 !important;
+}
+
+html.theme-dark .upcoming-btn {
+  background-color: rgba(99, 102, 241, 0.28) !important;
+  color: #e0e7ff !important;
+}
+
+html.theme-dark .in-development-btn {
+  background-color: rgba(168, 85, 247, 0.28) !important;
+  color: #f3e8ff !important;
+}
+
+html.theme-dark .preview-btn {
+  background-color: #0071e3 !important;
+  color: #ffffff !important;
+}
+
+/* Circular Controls & Action Pills */
+html.theme-dark .nav-circle-btn,
+html.theme-dark .nav-arrow,
+html.theme-dark .control-btn,
+html.theme-dark .back-btn,
+html.theme-dark .learn-more-btn,
+html.theme-dark .social-link-btn,
+html.theme-dark .play-pause-btn,
+html.theme-dark .see-more-btn,
+html.theme-dark .popup-close-btn,
+html.theme-dark .popup-nav-btn {
+  background: rgba(29, 29, 31, 0.88) !important;
+  color: #f5f5f7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.theme-dark .nav-circle-btn:hover:not(:disabled),
+html.theme-dark .nav-arrow:hover,
+html.theme-dark .control-btn:hover:not(:disabled),
+html.theme-dark .back-btn:hover,
+html.theme-dark .learn-more-btn:hover,
+html.theme-dark .social-link-btn:hover,
+html.theme-dark .play-pause-btn:hover,
+html.theme-dark .see-more-btn:hover {
+  background: #2c2c2e !important;
+}
+
+html.theme-dark .social-link-icon.is-github {
+  background-color: #ffffff;
+  border-radius: 50%;
+}
+
+/* Soft Skills Timing Pill */
+html.theme-dark .timing-pill {
+  background-color: rgba(44, 44, 46, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html.theme-dark .timing-dot {
+  background-color: #636366 !important;
+}
+
+html.theme-dark .dot-progress {
+  background-color: #f5f5f7 !important;
+}
+
+/* Dividers, Icons & Marquee Fades */
+html.theme-dark .grid-cell {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html.theme-dark .step-svg-icon {
+  color: #f5f5f7 !important;
+}
+
+html.theme-dark .marquee-track::before {
+  background: linear-gradient(90deg, #000000 0%, rgba(0, 0, 0, 0) 100%) !important;
+}
+
+html.theme-dark .marquee-track::after {
+  background: linear-gradient(270deg, #000000 0%, rgba(0, 0, 0, 0) 100%) !important;
+}
+
+/* Contact Form Inputs & Navbar */
+html.theme-dark .form-input {
+  background-color: #161617 !important;
+  color: #f5f5f7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+html.theme-dark .navbar {
+  background-color: #161617 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.theme-dark .form-input::placeholder {
+  color: #86868b !important;
+}
+
+html.theme-dark .form-input:-webkit-autofill,
+html.theme-dark .form-input:-webkit-autofill:hover,
+html.theme-dark .form-input:-webkit-autofill:focus,
+html.theme-dark .form-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #161617 inset !important;
+  box-shadow: 0 0 0 1000px #161617 inset !important;
+  -webkit-text-fill-color: #f5f5f7 !important;
+}
+
+.main-content.has-watercolor-bg .hero-container,
+.main-content.has-watercolor-bg .viewport-section,
+.main-content.has-watercolor-bg .all-projects-page,
+.main-content.has-watercolor-bg .internship-page,
+.main-content.has-watercolor-bg .main-body {
+  background: transparent !important;
+}
+
+.main-content.has-watercolor-bg .hero-container::before,
+.main-content.has-watercolor-bg .viewport-section::before,
+.main-content.has-watercolor-bg section::before {
+  opacity: 0 !important;
 }
 
 /* ==========================================================================

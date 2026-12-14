@@ -120,18 +120,18 @@ import figmaLogo from '@/assets/images/figma.PNG';
 // 5 Specified Skill Fields as Apple-style Showcase Cards
 const skillCards = computed(() => [
   {
-    id: 'web',
-    title: t.value.skills.cards.web.title,
-    description: t.value.skills.cards.web.description,
-    bgGradient: '#ffffff',
-    image: fullStackWebImg,
-  },
-  {
     id: 'mobile',
     title: t.value.skills.cards.mobile.title,
     description: t.value.skills.cards.mobile.description,
     bgGradient: '#ffffff',
     image: inDevelopmentImg,
+  },
+  {
+    id: 'web',
+    title: t.value.skills.cards.web.title,
+    description: t.value.skills.cards.web.description,
+    bgGradient: '#ffffff',
+    image: fullStackWebImg,
   },
   {
     id: 'database',
@@ -224,7 +224,7 @@ const isAtEnd = computed(() => !canScrollRight.value);
 .page-description {
   font-size: 1.05rem;
   color: var(--text-secondary-color);
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--line-height-scale));
   margin-top: 0;
   margin-bottom: 0;
   padding-bottom: 1.5rem;
@@ -316,7 +316,7 @@ const isAtEnd = computed(() => !canScrollRight.value);
 /* Apple-style Caption Area */
 .card-caption {
   margin-top: 14px;
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--line-height-scale));
   font-size: 0.95rem;
 }
 
@@ -465,7 +465,7 @@ const isAtEnd = computed(() => !canScrollRight.value);
   font-size: 0.92rem;
   font-weight: 600;
   color: #111827;
-  line-height: 1.2;
+  line-height: calc(1.2 * var(--line-height-scale));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -475,7 +475,7 @@ const isAtEnd = computed(() => !canScrollRight.value);
   font-size: 0.72rem;
   color: var(--text-secondary-color);
   font-weight: 500;
-  line-height: 1.2;
+  line-height: calc(1.2 * var(--line-height-scale));
 }
 
 @media (max-width: 1024px) {
@@ -497,7 +497,7 @@ const isAtEnd = computed(() => !canScrollRight.value);
 
 @media (max-width: 768px) {
   .viewport-section {
-    padding: 64px 16px 80px;
+    padding: 32px 16px 80px;
   }
 
   .carousel-viewport {

@@ -9,18 +9,27 @@
       <form class="contact-form" @submit.prevent="submitForm">
         <!-- Anti-bot honeypot field (hidden from legitimate users) -->
         <div style="display: none;" aria-hidden="true">
-          <input v-model="honeypot" type="text" name="company_title" tabindex="-1" autocomplete="off" />
+          <input id="company_title" v-model="honeypot" type="text" name="company_title" tabindex="-1" autocomplete="off" />
         </div>
 
-        <input v-model="form.name" type="text" :placeholder="t.contact.namePlaceholder" class="form-input" maxlength="100" required />
-        <input v-model="form.email" type="email" :placeholder="t.contact.emailPlaceholder" class="form-input" maxlength="150" required />
-        <textarea v-model="form.message" :placeholder="t.contact.messagePlaceholder" rows="5" class="form-input" maxlength="2000"
-          required></textarea>
+        <input id="contact-name" v-model="form.name" type="text" name="name" autocomplete="name"
+          :placeholder="t.contact.namePlaceholder" class="form-input" maxlength="100" required />
+        <input id="contact-email" v-model="form.email" type="email" name="email" autocomplete="email"
+          :placeholder="t.contact.emailPlaceholder" class="form-input" maxlength="150" required />
+        <textarea id="contact-message" v-model="form.message" name="message"
+          :placeholder="t.contact.messagePlaceholder" rows="5" class="form-input" maxlength="2000" required></textarea>
 
         <button type="submit" class="btn-green full-width" :disabled="isSubmitting">
           {{ isSubmitting ? t.contact.sendingButton : t.contact.sendButton }}
         </button>
       </form>
+
+      <div class="social-links" aria-label="Social accounts">
+        <a v-for="social in socialLinks" :key="social.name" :href="social.url" target="_blank"
+          rel="noopener noreferrer" class="social-link-btn" :aria-label="social.name" :title="social.name">
+          <img :src="social.icon" :alt="social.name" class="social-link-icon" :class="social.iconClass" />
+        </a>
+      </div>
     </div>
 
     <SuccessModal :show="showModal" />
@@ -31,6 +40,17 @@
 import { ref } from 'vue';
 import SuccessModal from '@/components/modal/SuccessModal.vue';
 import { t } from '@/composables/useLanguage';
+import linkedinIcon from '@/assets/logos/linkedin.png';
+import youtubeIcon from '@/assets/logos/youtube.png';
+import facebookIcon from '@/assets/logos/facebook.png';
+import githubIcon from '@/assets/images/github.png';
+
+const socialLinks = [
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/noy-chhanun-35b960345/', icon: linkedinIcon, iconClass: '' },
+  { name: 'GitHub', url: 'https://github.com/chhanun178', icon: githubIcon, iconClass: 'is-github' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@Chhanun2', icon: youtubeIcon, iconClass: 'is-youtube' },
+  { name: 'Facebook', url: 'https://web.facebook.com/Chhanun.cn', icon: facebookIcon, iconClass: 'is-facebook' },
+];
 
 // Reactive state for the form inputs
 const form = ref({
@@ -141,10 +161,10 @@ const submitForm = async () => {
 .description {
   font-size: 1.05rem;
   text-align: center;
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--line-height-scale));
   color: var(--text-secondary-color);
   margin: 8px auto 2rem;
-  max-width: 100%;
+  max-width: 60%;
 }
 
 .contact-form {
@@ -202,6 +222,63 @@ const submitForm = async () => {
   background-color: #931280;
 }
 
+.social-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.social-link-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1), background 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+  user-select: none;
+}
+
+@media (min-width: 1025px) and (hover: hover) {
+  .social-link-btn:hover {
+    z-index: 10;
+    background: #ffffff;
+    transform: scale(1.08);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  .social-link-btn:active {
+    transform: scale(0.99);
+    transition-duration: 0.15s;
+  }
+}
+
+.social-link-btn:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
+}
+
+.social-link-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  display: block;
+}
+
+.social-link-icon.is-youtube,
+.social-link-icon.is-facebook,
+.social-link-icon.is-github {
+  width: 28px;
+  height: 28px;
+}
+
 @media (max-width: 1024px) {
   .viewport-section {
     min-height: calc(100svh - var(--navbar-height, 48px));
@@ -211,7 +288,12 @@ const submitForm = async () => {
 
 @media (max-width: 768px) {
   .viewport-section {
-    padding: 64px 16px calc(80px + env(safe-area-inset-bottom, 0px));
+    padding: 32px 16px calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .page-description,
+  .description {
+    max-width: 100%;
   }
 
   .contact-form {

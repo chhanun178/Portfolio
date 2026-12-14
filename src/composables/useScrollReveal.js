@@ -10,6 +10,7 @@ import { onMounted, onUnmounted, nextTick } from 'vue';
 // Individual elements observed directly
 const SINGLE_SELECTORS = [
   '.viewport-section .page-title',
+  '.viewport-section .show-all-link',
   '.viewport-section .page-description',
   '.viewport-section .product-tag-wrap',
   '.viewport-section .product-title',
@@ -27,6 +28,7 @@ const SINGLE_SELECTORS = [
   '.viewport-section .creative-column > *',
   '.viewport-section .contact-form > .form-input',
   '.viewport-section .contact-form > button',
+  '.viewport-section .social-links',
   '.internship-page .product-tag-wrap',
   '.internship-page .product-title',
   '.internship-page .product-description',
@@ -36,6 +38,10 @@ const SINGLE_SELECTORS = [
   '.internship-page .section-subtitle-text',
   '.internship-page .overview-text',
   '.internship-page .scroll-controls-container',
+  '.all-projects-page .back-btn',
+  '.all-projects-page .page-title',
+  '.all-projects-page .page-description',
+  '.all-projects-page .grid-cell',
 ];
 
 // Horizontal track containers whose children cascade left-to-right when the track enters

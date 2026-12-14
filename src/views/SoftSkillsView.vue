@@ -281,6 +281,23 @@ onUnmounted(() => {
   min-height: clamp(260px, 38vh, 360px);
 }
 
+.soft-skills-content:has(.push-next-enter-active, .push-next-leave-active, .push-prev-enter-active, .push-prev-leave-active) {
+  -webkit-mask-image: linear-gradient(to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.4) 3%,
+      #000 8%,
+      #000 92%,
+      rgba(0, 0, 0, 0.4) 97%,
+      transparent 100%);
+  mask-image: linear-gradient(to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.4) 3%,
+      #000 8%,
+      #000 92%,
+      rgba(0, 0, 0, 0.4) 97%,
+      transparent 100%);
+}
+
 .soft-skill-slide {
   width: 100%;
   max-width: 820px;
@@ -296,15 +313,15 @@ onUnmounted(() => {
   font-size: clamp(16px, 1.5vw, 21px);
   font-weight: 500;
   letter-spacing: -0.01em;
-  line-height: 1.3;
+  line-height: calc(1.3 * var(--line-height-scale));
   color: #1d1d1f;
 }
 
 .skill-headline {
   margin: 0 0 clamp(18px, 2.8vh, 28px);
-  font-size: clamp(34px, 5vw, 72px);
+  font-size: clamp(25.5px, 3.75vw, 54px);
   font-weight: 600;
-  line-height: 1.06;
+  line-height: calc(1.06 * var(--line-height-scale));
   letter-spacing: -0.03em;
   color: #1d1d1f;
   max-width: 16ch;
@@ -314,7 +331,7 @@ onUnmounted(() => {
   margin: 0;
   font-size: clamp(15.5px, 1.45vw, 20px);
   font-weight: 400;
-  line-height: 1.55;
+  line-height: calc(1.55 * var(--line-height-scale));
   letter-spacing: -0.01em;
   color: var(--text-secondary-color);
   max-width: 680px;
@@ -367,10 +384,11 @@ onUnmounted(() => {
 .push-next-leave-active,
 .push-prev-enter-active,
 .push-prev-leave-active {
-  will-change: transform, opacity;
+  will-change: transform, opacity, filter;
   transition:
     transform 0.95s cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+    opacity 0.8s cubic-bezier(0.25, 0.1, 0.25, 1),
+    filter 0.85s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 .push-next-leave-active,
@@ -383,21 +401,25 @@ onUnmounted(() => {
 
 .push-next-enter-from {
   opacity: 0;
+  filter: blur(8px);
   transform: translate3d(100%, 0, 0);
 }
 
 .push-next-leave-to {
   opacity: 0;
+  filter: blur(8px);
   transform: translate3d(-100%, 0, 0);
 }
 
 .push-prev-enter-from {
   opacity: 0;
+  filter: blur(8px);
   transform: translate3d(-100%, 0, 0);
 }
 
 .push-prev-leave-to {
   opacity: 0;
+  filter: blur(8px);
   transform: translate3d(100%, 0, 0);
 }
 
@@ -516,7 +538,7 @@ onUnmounted(() => {
 
 @media (max-width: 768px) {
   .soft-skills-section {
-    padding: 64px 16px 80px;
+    padding: 32px 16px 80px;
   }
 
   .soft-skills-stage {

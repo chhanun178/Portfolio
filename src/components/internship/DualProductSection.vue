@@ -98,7 +98,7 @@ export default {
 .product-title {
   font-size: 22.4px;
   font-weight: 600;
-  line-height: 1.15;
+  line-height: calc(1.15 * var(--line-height-scale));
   margin: 0 auto 12px;
   max-width: 860px;
   color: #000;
@@ -107,7 +107,7 @@ export default {
 .product-description {
   font-size: 1.05rem;
   font-weight: 400;
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--line-height-scale));
   color: var(--text-secondary-color, #475569);
   max-width: 960px;
   margin: 0 auto;
@@ -198,7 +198,7 @@ export default {
 
   .product-description {
     font-size: 0.95rem;
-    line-height: 1.5;
+    line-height: calc(1.5 * var(--line-height-scale));
     margin-bottom: 22px;
     padding: 0 4px;
   }

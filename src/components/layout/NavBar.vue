@@ -1,14 +1,6 @@
 <template>
   <header>
     <nav class="navbar">
-      <!-- Left Hamburger Button (Mobile & Tablet) -->
-      <button class="hamburger" @click="toggleMenu" aria-label="Open navigation menu">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75"
-          stroke="currentColor" class="icon">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-        </svg>
-      </button>
-
       <!-- Desktop Centered Navigation Links -->
       <div class="nav-links">
         <a v-for="item in navItems" :key="item.id" :href="`#${item.id}`" :data-text="item.label"
@@ -19,8 +11,8 @@
 
       <!-- Top-Left Action: Theme Switcher (or Back to Portfolio on internship page) -->
       <div class="nav-actions">
-        <button v-if="!isInternshipPage" type="button" class="theme-toggle" :class="{ 'is-gray': isGrayTheme }" role="switch"
-          :aria-checked="isGrayTheme" @click="handleToggleClick"
+        <button v-if="!isInternshipPage" type="button" class="theme-toggle" :class="{ 'is-gray': isGrayTheme }"
+          role="switch" :aria-checked="isGrayTheme" @click="handleToggleClick"
           :title="isGrayTheme ? 'Switch to gradient backgrounds' : 'Switch to white/gray background'"
           :aria-label="isGrayTheme ? 'Switch to gradient backgrounds' : 'Switch to white/gray background'">
           <span class="theme-knob" aria-hidden="true">
@@ -36,50 +28,72 @@
           </svg>
         </button>
       </div>
-      <!-- Top-Right Action: Language Switcher (EN / KH) -->
-      <div v-if="showLanguageToggle" class="nav-lang-actions">
-        <button type="button" class="lang-toggle" :class="{ 'is-kh': isKhmer }" role="switch" :aria-checked="isKhmer"
-          @click="toggleLanguage" :title="isKhmer ? 'Switch to English' : 'ប្តូរទៅភាសាខ្មែរ'"
+      <!-- Top-Right Actions: Dark/Light Mode Toggle, Language Switcher & Mobile/Tablet Menu Icon -->
+      <div class="nav-lang-actions">
+        <button v-if="showDarkModeToggle" type="button" class="dark-mode-toggle" :class="{ 'is-dark': isDarkMode }"
+          role="switch" :aria-checked="isDarkMode" @click="toggleDarkMode"
+          :title="isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+          :aria-label="isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'">
+          <!-- Sun icon (shown in Dark Mode to switch to Light) -->
+          <svg v-if="isDarkMode" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+            stroke="currentColor" class="dark-mode-icon" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+          </svg>
+          <!-- Moon icon (shown in Light Mode to switch to Dark) -->
+          <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+            stroke="currentColor" class="dark-mode-icon" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+          </svg>
+        </button>
+
+        <button v-if="showLanguageToggle" type="button" class="lang-toggle" :class="{ 'is-kh': isKhmer }" role="switch"
+          :aria-checked="isKhmer" @click="toggleLanguage" :title="isKhmer ? 'Switch to English' : 'ប្តូរទៅភាសាខ្មែរ'"
           :aria-label="isKhmer ? 'Switch to English' : 'Switch to Khmer'">
           <span class="lang-option" :class="{ active: !isKhmer }">EN</span>
           <span class="lang-option" :class="{ active: isKhmer }">KH</span>
           <span class="lang-slider" aria-hidden="true"></span>
         </button>
-      </div>
-    </nav>
 
-    <!-- Mobile & Tablet Slide-Out Left Drawer + Blurred Backdrop -->
-    <div class="drawer-backdrop" :class="{ 'is-open': isMenuOpen }" @click="closeMenu" aria-hidden="true"></div>
-
-    <aside class="mobile-drawer" :class="{ 'is-open': isMenuOpen }" aria-label="Mobile Navigation">
-      <div class="drawer-header">
-        <span class="drawer-title">Noy Chhanun</span>
-        <button type="button" class="drawer-close-btn" @click="closeMenu" aria-label="Close navigation menu">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75"
-            stroke="currentColor" class="close-icon">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        <!-- Mobile & Tablet Menu Icon (<= 1024px) -->
+        <button type="button" class="mobile-menu-btn" :class="{ 'is-open': isMenuOpen }" @click="toggleMenu"
+          :aria-expanded="isMenuOpen" :aria-label="isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'">
+          <svg v-if="!isMenuOpen" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="mobile-menu-icon" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+          <svg v-else xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
+            stroke="currentColor" class="mobile-menu-icon" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
+    </nav>
 
-      <div class="drawer-nav-list">
-        <a v-for="item in navItems" :key="item.id" :href="`#${item.id}`" class="drawer-nav-item"
-          :class="{ active: activeSection === item.id }" @click="selectNav(item.id, $event)">
-          <span class="drawer-nav-label">{{ item.label }}</span>
+    <!-- Mobile & Tablet Fade-Down Navigation Menu -->
+    <div class="mobile-menu-overlay" :class="{ 'is-open': isMenuOpen }" :aria-hidden="!isMenuOpen"
+      @click.self="closeMenu">
+      <nav class="mobile-menu-nav" :style="{ '--item-count': navItems.length }" aria-label="Mobile Navigation">
+        <a v-for="(item, index) in navItems" :key="item.id" :href="`#${item.id}`" class="mobile-menu-item"
+          :class="{ active: activeSection === item.id }" :style="{ '--item-index': index }"
+          @click="selectNav(item.id, $event)">
+          {{ item.label }}
         </a>
-      </div>
-    </aside>
+      </nav>
+    </div>
   </header>
 </template>
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { isGrayTheme, toggleTheme } from '@/composables/useTheme';
+import { isGrayTheme, isDarkMode, toggleTheme, toggleDarkMode } from '@/composables/useTheme';
 import { isKhmer, toggleLanguage, setLanguage, t } from '@/composables/useLanguage';
 
 const route = useRoute();
 const router = useRouter();
+const showDarkModeToggle = false; // Set to true to display or false to hide the dark/light mode toggle button
 const showLanguageToggle = false;
 if (!showLanguageToggle) {
   setLanguage('en');
@@ -151,8 +165,56 @@ const updateKnobColor = () => {
   scrolledBgColor.value = SECTION_COLOR_STOPS.about[0];
 };
 
-const handleToggleClick = () => {
-  toggleTheme();
+const handleToggleClick = (event) => {
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (
+    typeof document === 'undefined' ||
+    !document.startViewTransition ||
+    prefersReducedMotion
+  ) {
+    toggleTheme();
+    return;
+  }
+
+  const rect = event?.currentTarget?.getBoundingClientRect();
+  const x = rect ? rect.left + rect.width / 2 : 24;
+  const y = rect ? rect.top + rect.height / 2 : 22;
+  const endRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y),
+  );
+
+  document.documentElement.classList.add('theme-spread-transition');
+
+  const transition = document.startViewTransition(async () => {
+    toggleTheme();
+    await nextTick();
+  });
+
+  transition.ready
+    .then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 1125,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          pseudoElement: '::view-transition-new(root)',
+        },
+      );
+    })
+    .catch(() => {});
+
+  transition.finished.finally(() => {
+    document.documentElement.classList.remove('theme-spread-transition');
+  });
 };
 
 const navItems = computed(() => [
@@ -703,18 +765,22 @@ onUnmounted(() => {
   }
 }
 
-/* Mobile & Tablet View (<= 1024px): Sidebar drawer and hamburger removed; theme switch left, language switch right */
+.mobile-menu-btn {
+  display: none;
+}
+
+.mobile-menu-overlay {
+  display: none;
+}
+
+/* Mobile & Tablet View (<= 1024px): Menu icon on right with smooth fade-down overlay */
 @media (max-width: 1024px) {
   .navbar {
     justify-content: space-between;
-    padding: 0 max(var(--page-pad-x, 16px), env(safe-area-inset-right, 0px)) 0 max(var(--page-pad-x, 16px), env(safe-area-inset-left, 0px));
+    padding: 0 max(var(--toggle-offset, 14px), env(safe-area-inset-right, 0px)) 0 max(var(--toggle-offset, 14px), env(safe-area-inset-left, 0px));
     height: 48px;
     min-height: 48px;
     max-height: 48px;
-  }
-
-  .hamburger {
-    display: none;
   }
 
   .nav-links {
@@ -728,122 +794,128 @@ onUnmounted(() => {
     gap: 0.6rem;
   }
 
-  .drawer-backdrop {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.18);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    z-index: 190;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .drawer-backdrop.is-open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .mobile-drawer {
-    display: none;
-    flex-direction: column;
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 270px;
-    max-width: 80vw;
-    height: 100dvh;
-    background-color: #ffffff;
-    z-index: 200;
-    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.08);
-    transform: translateX(-100%);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .mobile-drawer.is-open {
-    transform: translateX(0);
-  }
-
-  .drawer-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 20px;
-    border-bottom: 1px solid #f0f0f0;
-  }
-
-  .drawer-title {
-    font-family: 'Google Sans', sans-serif;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: #171717;
-  }
-
-  .drawer-close-btn {
-    background: none;
-    border: none;
+  .mobile-menu-btn {
+    width: 22px;
+    height: 22px;
     padding: 0;
-    margin: 0;
-    width: 26px;
-    height: 26px;
+    margin-right: -2px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #1d1d1f;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #171717;
     cursor: pointer;
-    border-radius: 6px;
-    transition: background-color 0.2s ease;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    user-select: none;
   }
 
-  .drawer-close-btn:hover {
-    background-color: #f5f5f5;
+  .mobile-menu-btn:hover {
+    opacity: 0.7;
   }
 
-  .close-icon {
-    width: 18px;
-    height: 18px;
+  .mobile-menu-btn:active {
+    transform: scale(0.92);
   }
 
-  .drawer-nav-list {
+  .mobile-menu-btn:focus-visible {
+    outline: 2px solid #0071e3;
+    outline-offset: 2px;
+  }
+
+  .mobile-menu-icon {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  .mobile-menu-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    padding: calc(var(--navbar-height, 48px) + 24px) max(var(--page-pad-x, 24px), env(safe-area-inset-right, 0px)) 40px max(var(--page-pad-x, 24px), env(safe-area-inset-left, 0px));
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: saturate(180%) blur(24px);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, -16px, 0);
+    pointer-events: none;
+    transition:
+      opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
+      transform 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
+      visibility 0s linear 0.72s;
+  }
+
+  .mobile-menu-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(0, 0, 0);
+    pointer-events: auto;
+    transition:
+      opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s;
+  }
+
+  .mobile-menu-nav {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 16px 12px;
-    overflow-y: auto;
+    gap: 10px;
+    max-width: 680px;
+    margin: 0 auto;
   }
 
-  .drawer-nav-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 12px;
-    border-radius: 6px;
+  .mobile-menu-item {
+    display: block;
+    padding: 8px 4px;
     font-family: 'Google Sans', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: #171717;
-    text-decoration: none;
-    transition:
-      background-color 0.2s ease,
-      color 0.2s ease;
-  }
-
-  .drawer-nav-item:hover:not(.active) {
-    background-color: #f5f5f5;
-  }
-
-  .drawer-nav-item.active {
-    background-color: #0a0a0a;
-    color: #ffffff;
+    font-size: 1.55rem;
     font-weight: 600;
+    letter-spacing: -0.02em;
+    color: rgba(29, 29, 31, 0.72);
+    text-decoration: none;
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+    transition:
+      opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.2s ease;
+    transition-delay:
+      calc((var(--item-count, 9) - 1 - var(--item-index, 0)) * 28ms),
+      calc((var(--item-count, 9) - 1 - var(--item-index, 0)) * 28ms),
+      0ms;
+  }
+
+  .mobile-menu-overlay.is-open .mobile-menu-item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.2s ease;
+    transition-delay: calc(var(--item-index, 0) * 38ms + 70ms), calc(var(--item-index, 0) * 38ms + 70ms), 0ms;
+  }
+
+  .mobile-menu-item:hover,
+  .mobile-menu-item.active {
+    color: #1d1d1f;
   }
 }
 
 /* Mobile View (<= 768px): Decrease top two toggles by 25% */
 @media (max-width: 768px) {
+  .mobile-menu-nav {
+    gap: 7.5px;
+  }
+
+  .mobile-menu-item {
+    padding: 6px 4px;
+  }
+
   .lang-toggle {
     width: 52.8px;
     height: 19.8px;
@@ -875,5 +947,98 @@ onUnmounted(() => {
   .theme-toggle.is-gray .theme-knob {
     transform: translate3d(18.15px, 0, 0);
   }
+}
+
+.dark-mode-toggle {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.06);
+  color: #1d1d1f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  user-select: none;
+}
+
+.dark-mode-toggle:hover {
+  background-color: rgba(0, 0, 0, 0.12);
+  transform: scale(1.06);
+}
+
+.dark-mode-toggle:active {
+  transform: scale(0.95);
+}
+
+.dark-mode-toggle:focus-visible {
+  outline: 2px solid #0071e3;
+  outline-offset: 2px;
+}
+
+.dark-mode-icon {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+</style>
+
+<style>
+html.theme-dark .navbar {
+  background-color: #161617 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.theme-dark .nav-links a {
+  color: rgba(245, 245, 247, 0.88) !important;
+}
+
+html.theme-dark .nav-links a:hover,
+html.theme-dark .nav-links a.active {
+  color: #ffffff !important;
+}
+
+html.theme-dark .nav-back-btn {
+  color: #f5f5f7 !important;
+}
+
+html.theme-dark .theme-toggle {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+html.theme-dark .theme-knob {
+  background-color: rgba(245, 245, 247, 0.58) !important;
+}
+
+html.theme-dark .dark-mode-toggle {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  color: #f5f5f7 !important;
+}
+
+html.theme-dark .dark-mode-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+html.theme-dark .mobile-menu-btn {
+  color: #f5f5f7 !important;
+}
+
+html.theme-dark .mobile-menu-overlay {
+  background: rgba(18, 18, 20, 0.94) !important;
+}
+
+html.theme-dark .mobile-menu-item {
+  color: rgba(245, 245, 247, 0.85) !important;
+}
+
+html.theme-dark .mobile-menu-item:hover,
+html.theme-dark .mobile-menu-item.active {
+  color: #ffffff !important;
 }
 </style>

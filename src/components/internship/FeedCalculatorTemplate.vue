@@ -5,59 +5,15 @@
 
       <!-- Dual Product Ecosystem Section (iPhone 16 Pro & MacBook Neo) -->
       <DualProductSection v-if="project.dualProductSection || project.ecosystemSection"
-        :data="project.dualProductSection || project.ecosystemSection" stacked />
+        :data="project.dualProductSection || project.ecosystemSection" />
 
-      <!-- Overview & Problem-Solution Section -->
+      <!-- Project Overview Section -->
       <section id="overview" class="section-block overview-section">
         <div class="section-heading">
           <span class="section-kicker">Project Overview</span>
-          <h2 class="section-title">Driving Innovation in Sustainable Farming</h2>
+          <h2 class="section-title">Smart Feed Formulation Calculator System</h2>
         </div>
         <p class="overview-text">{{ project.overview }}</p>
-
-        <div class="grid-two-col">
-          <!-- Problem Card -->
-          <div v-if="project.problemStatement" class="ps-card problem-card">
-            <div class="card-header">
-              <div class="icon-circle icon-problem">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                  stroke="currentColor" class="svg-ic">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
-                </svg>
-              </div>
-              <h3 class="ps-title">{{ project.problemStatement.title }}</h3>
-            </div>
-            <p class="ps-desc">{{ project.problemStatement.description }}</p>
-            <ul class="ps-list">
-              <li v-for="(pt, idx) in project.problemStatement.points" :key="idx">
-                <span class="bullet-dot red"></span>
-                <span class="ps-text">{{ pt }}</span>
-              </li>
-            </ul>
-          </div>
-
-          <!-- Solution Card -->
-          <div v-if="project.solution" class="ps-card solution-card">
-            <div class="card-header">
-              <div class="icon-circle icon-solution">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                  stroke="currentColor" class="svg-ic">
-                  <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                </svg>
-              </div>
-              <h3 class="ps-title">{{ project.solution.title }}</h3>
-            </div>
-            <p class="ps-desc">{{ project.solution.description }}</p>
-            <ul class="ps-list">
-              <li v-for="(pt, idx) in project.solution.points" :key="idx">
-                <span class="bullet-dot green"></span>
-                <span class="ps-text">{{ pt }}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
       </section>
 
       <!-- Web Application Section -->
@@ -652,7 +608,7 @@ export default {
   font-size: 2.8rem;
   font-weight: 600;
   color: #0f172a;
-  line-height: 1.15;
+  line-height: calc(1.15 * var(--line-height-scale));
   letter-spacing: -0.02em;
   margin-bottom: 12px;
 }
@@ -660,7 +616,7 @@ export default {
 .project-subtitle {
   font-size: 1.25rem;
   color: var(--text-desc, #475569);
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--line-height-scale));
   max-width: 860px;
   margin-bottom: 24px;
 }
@@ -792,14 +748,14 @@ export default {
   font-size: 1.05rem;
   color: var(--text-desc, #475569);
   max-width: 750px;
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--line-height-scale));
   margin: 0;
 }
 
 /* Overview Text */
 .overview-text {
   font-size: 1.05rem;
-  line-height: 1.75;
+  line-height: calc(2 * var(--line-height-scale));
   color: var(--text-desc, #475569);
   margin: 0;
 }
@@ -864,7 +820,7 @@ export default {
 .ps-desc {
   font-size: 1.05rem;
   color: var(--text-desc, #475569);
-  line-height: 1.65;
+  line-height: calc(1.65 * var(--line-height-scale));
   margin: 0;
 }
 
@@ -882,7 +838,7 @@ export default {
   align-items: flex-start;
   gap: 12px;
   font-size: 1.05rem;
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--line-height-scale));
   color: var(--text-desc, #475569);
 }
 
@@ -897,7 +853,7 @@ export default {
 
 .ps-text {
   flex: 1;
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--line-height-scale));
 }
 
 .bullet-dot.red {
@@ -1086,7 +1042,7 @@ export default {
 .step-body-text {
   margin: 0;
   font-size: 1.05rem;
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--line-height-scale));
   color: var(--text-desc, #475569);
 }
 
@@ -1244,7 +1200,7 @@ export default {
 .beneficiary-caption {
   margin-top: 14px;
   font-size: 1.05rem;
-  line-height: 1.48;
+  line-height: calc(1.48 * var(--line-height-scale));
   color: var(--text-desc, #475569);
   text-align: left;
   margin-bottom: 0;
@@ -1323,7 +1279,7 @@ export default {
 .cta-sub {
   font-size: 1.05rem;
   color: #d1d5db;
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--line-height-scale));
   margin: 0;
 }
 
@@ -1432,7 +1388,26 @@ export default {
 
   .beneficiary-caption {
     font-size: 0.98rem;
-    line-height: 1.5;
+    line-height: calc(1.5 * var(--line-height-scale));
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  :deep(.dual-product-section) {
+    min-height: calc(100svh - var(--navbar-height, 48px));
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 24px 0;
+    box-sizing: border-box;
+  }
+
+  :deep(.dual-product-section .classic-device-frame.is-mobile) {
+    width: clamp(58px, 14.5vw, 145px);
+  }
+
+  :deep(.dual-product-section .classic-device-frame.is-desktop) {
+    width: clamp(180px, 60vw, 635px);
   }
 }
 </style>

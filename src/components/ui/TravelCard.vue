@@ -241,7 +241,7 @@ const handleTouchEnd = (e) => {
 .card-detail {
   font-size: 0.85rem;
   color: #111;
-  line-height: 1.35;
+  line-height: calc(1.35 * var(--line-height-scale));
   margin: 0 0 2px 0;
 }
 </style>

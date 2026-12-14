@@ -25,7 +25,7 @@ export const feedCalculatorData = {
   },
 
   overview:
-    'The Smart Feed Formulation Calculator empowers Cambodian farmers to blend balanced, cost-effective feeds from local raw materials—reducing expensive import reliance while ensuring optimal livestock growth.',
+    'The Smart Feed Formulation Calculator (SFFC) is a full-stack, cross-platform agricultural platform engineered to automate stage-specific livestock feed formulation and cost-savings analysis using locally sourced ingredients. Built on a decoupled architecture, the system pairs a Flutter (Dart) mobile client for iOS and Android with a Vue.js administrative web portal, both communicating via RESTful HTTP APIs with a modular NestJS (TypeScript) backend backed by PostgreSQL. The backend implements a Controller-Service-Model pattern with role-based access control (RBAC) and token-based authentication to isolate administrative CRUD operations—covering livestock profiles, growth stages, 40+ local ingredients, and a reactive Formula Builder—from farmer-facing mobile workflows. On the client side, the Flutter application leverages provider-based state management, English-Khmer localization (l10n), and automated calculation logic to synchronize global nutritional standards while supporting user-specific local market price overrides and real-time savings tracking against commercial feed benchmarks.',
 
   problemStatement: {
     title: 'The Feed Cost Challenge',

@@ -2,7 +2,7 @@ export default {
   nav: {
     about: 'About Me',
     internship: 'Year 4 Internship',
-    skills: 'Skills',
+    skills: 'Technical Skills',
     softskills: 'Soft Skills',
     teamprojects: 'Team Projects',
     individualprojects: 'Individual Projects',
@@ -113,32 +113,33 @@ export default {
       1: {
         title: 'Gift Souvenirs Store (Mobile Application)',
         description:
-          'A mobile app designed for browsing and purchasing unique souvenirs, handcrafted gifts, and local treasures.',
+          'A mobile app for browsing and buying unique souvenirs, handcrafted gifts, and local items.',
       },
       2: {
         title: 'Smart Travel Discovery Trip Planner (Web Application)',
         description:
-          'A web application built for people who love travelling for sharing experiences and tips.',
+          'A travel web app for sharing trips, personal experiences, and helpful local tips.',
       },
       3: {
         title: 'Internship Management System (Web Application)',
         description:
-          'A web platform designed for universities to track student internships, mentor evaluations, and structured progress reports.',
+          'A university platform for tracking student internships, mentor reviews, and progress.',
       },
       4: {
         title: 'Pet Mall (Web Application)',
         description:
-          'A multi-vendor marketplace web platform connecting pet owners and stores, featuring store management and direct messaging.',
+          'A pet marketplace connecting owners and stores with store management and direct chat.',
       },
       5: {
         title: 'The Tiger, Kid, and Elephant (Mobile App)',
         description:
-          'An educational mobile adventure game teaching Khmer vocabulary and word formation through interactive character-matching puzzles.',
+          'A Khmer educational mobile game teaching vocabulary through word-matching puzzles.',
       },
     },
   },
   individualProjects: {
     title: 'Individual Projects',
+    showAll: 'Show All',
     description:
       'Personal web applications and interactive projects built independently to practice interface design, application logic, and responsive layouts.',
     items: {
@@ -196,6 +197,26 @@ export default {
         title: 'Apple Store (Building)',
         description:
           'An e-commerce storefront prototype designed for browsing and exploring official Apple devices with a sleek interface.',
+      },
+      12: {
+        title: 'Meals App',
+        description:
+          'A mobile recipe browser featuring categorized dishes, step-by-step cooking instructions, dietary filters, and favorites.',
+      },
+      14: {
+        title: 'Favorite Places',
+        description:
+          'A location-saving mobile app for capturing photos, pinning spots on a map, and revisiting memorable places.',
+      },
+      15: {
+        title: 'Shopping List',
+        description:
+          'A clean mobile grocery app for adding items, organizing quantities by category, and syncing lists in real time.',
+      },
+      16: {
+        title: 'To-Do App',
+        description:
+          'A productivity mobile app for managing daily tasks, setting priorities, and tracking progress with a simple workflow.',
       },
     },
   },

@@ -370,7 +370,7 @@ export default {
   font-size: 1.05rem;
   color: var(--text-desc, #475569);
   max-width: 750px;
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--line-height-scale));
   margin: 0;
 }
 
@@ -680,7 +680,7 @@ export default {
 
 .desc-text-row {
   font-size: 1.05rem;
-  line-height: 1.55;
+  line-height: calc(1.55 * var(--line-height-scale));
   color: var(--text-desc, #475569);
   margin: 0;
 }
@@ -1022,7 +1022,7 @@ export default {
 
 .popup-desc {
   font-size: 1.08rem;
-  line-height: 1.55;
+  line-height: calc(1.55 * var(--line-height-scale));
   color: var(--text-desc, #475569);
   margin: 0;
 }

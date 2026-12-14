@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "dompurify": "^3.4.17",
     "vue": "^3.5.32",
     "vue-router": "^4.6.4"

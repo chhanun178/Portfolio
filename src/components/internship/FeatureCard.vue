@@ -115,13 +115,13 @@ export default {
   font-size: 1.05rem;
   font-weight: 600;
   color: #000;
-  line-height: 1.3;
+  line-height: calc(1.3 * var(--line-height-scale));
   margin: 0 0 0.5rem 0;
 }
 
 .card-desc {
   font-size: 0.9rem;
-  line-height: 1.5;
+  line-height: calc(1.5 * var(--line-height-scale));
   color: #111;
   margin: 0;
 }
@@ -133,7 +133,7 @@ export default {
 
   .card-desc {
     font-size: 0.8rem;
-    line-height: 1.35;
+    line-height: calc(1.35 * var(--line-height-scale));
   }
 }
 </style>

@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import HomePage from '@/views/HomePage.vue';
 import Year4InternshipView from '@/views/Year4InternshipView.vue';
+import AllIndividualProjectsView from '@/views/AllIndividualProjectsView.vue';
 import authState from '@/utils/auth';
 
 const router = createRouter({
@@ -21,6 +22,11 @@ const router = createRouter({
       path: '/year-4-internship',
       name: 'year-4-internship',
       component: Year4InternshipView,
+    },
+    {
+      path: '/individual-projects',
+      name: 'individual-projects',
+      component: AllIndividualProjectsView,
     },
     // Example protected admin route demonstrating navigation guard enforcement
     {

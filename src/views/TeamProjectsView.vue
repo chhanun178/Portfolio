@@ -13,7 +13,8 @@
           <div v-for="project in teamProjects" :key="project.id" class="carousel-item">
             <div class="project-card-link" :class="{ 'in-development': !project.image }">
               <ProjectCard :title="project.title" :description="project.description" :image="project.image"
-                :app-link="project.appLink" :state="project.state" placeholderText="In Development" />
+                :app-link="project.appLink" :state="project.state" :platform="project.platform"
+                placeholderText="In Development" />
             </div>
           </div>
         </div>
@@ -46,6 +47,7 @@ import { t } from '@/composables/useLanguage';
 const teamProjects = computed(() => [
   {
     id: 1,
+    platform: 'Mobile',
     title: t.value.teamProjects.items[1].title,
     description: t.value.teamProjects.items[1].description,
     tags: ['Flutter', 'Dart', 'NestJS', 'MongoDB', 'MongoDB Compass'],
@@ -55,7 +57,19 @@ const teamProjects = computed(() => [
     image: new URL('../assets/images/gift_souvenir.png', import.meta.url).href,
   },
   {
+    id: 5,
+    platform: 'Mobile',
+    title: t.value.teamProjects.items[5].title,
+    description: t.value.teamProjects.items[5].description,
+    tags: ['Flutter', 'Dart', 'NestJS'],
+    githubLink: '#',
+    appLink: '#',
+    state: 'in-development',
+    image: new URL('../assets/images/kid-tiger-elephant.png', import.meta.url).href,
+  },
+  {
     id: 2,
+    platform: 'Web',
     title: t.value.teamProjects.items[2].title,
     description: t.value.teamProjects.items[2].description,
     tags: ['Vue.js', 'NestJS', 'PostgreSQL'],
@@ -66,6 +80,7 @@ const teamProjects = computed(() => [
   },
   {
     id: 3,
+    platform: 'Web',
     title: t.value.teamProjects.items[3].title,
     description: t.value.teamProjects.items[3].description,
     tags: ['Spring Boot', 'MySQL', 'Java'],
@@ -79,21 +94,14 @@ const teamProjects = computed(() => [
   },
   {
     id: 4,
+    platform: 'Web',
     title: t.value.teamProjects.items[4].title,
     description: t.value.teamProjects.items[4].description,
     tags: ['Vue.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Socket.io'],
     githubLink: '#',
     appLink: '#',
     state: 'in-development',
-  },
-  {
-    id: 5,
-    title: t.value.teamProjects.items[5].title,
-    description: t.value.teamProjects.items[5].description,
-    tags: ['Flutter', 'Dart', 'NestJS'],
-    githubLink: '#',
-    appLink: '#',
-    state: 'in-development',
+    image: new URL('../assets/images/pet-mall.png', import.meta.url).href,
   },
 ]);
 
@@ -143,7 +151,7 @@ const {
 .page-description {
   font-size: 1.05rem;
   color: var(--text-secondary-color);
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--line-height-scale));
   margin-top: 0;
   margin-bottom: 24px;
   text-align: left;
@@ -189,7 +197,7 @@ const {
   flex-shrink: 0;
   width: 280px;
   max-width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 3 / 4.35;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   position: relative;
@@ -297,7 +305,7 @@ const {
 
 @media (max-width: 768px) {
   .viewport-section {
-    padding: 64px 16px 80px;
+    padding: 32px 16px 80px;
   }
 
   .carousel-viewport {

@@ -145,7 +145,7 @@
   margin: 0;
   font-family: 'Fira Code', monospace, Consolas;
   font-size: 0.62rem;
-  line-height: 1.35;
+  line-height: calc(1.35 * var(--line-height-scale));
   color: #e2e8f0;
 }
 

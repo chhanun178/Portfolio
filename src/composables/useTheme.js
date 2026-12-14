@@ -3,12 +3,66 @@ import { ref } from 'vue';
 // Reactive state: true for 'gray/white' (default), false for 'gradient'
 export const isGrayTheme = ref(true);
 
+// Reactive state: true between 6:00 PM (18:00) and 6:00 AM (05:59)
+export const isDarkMode = ref(false);
+
+let autoDarkIntervalId = null;
+let visibilityListenerAttached = false;
+
+export function isNightTime(date = new Date()) {
+  const hour = date.getHours();
+  return hour >= 18 || hour < 6;
+}
+
+function applyThemeClasses() {
+  if (typeof document === 'undefined') return;
+  const shouldApplyDark = isDarkMode.value && isGrayTheme.value;
+  document.documentElement.classList.toggle('theme-dark', shouldApplyDark);
+  document.documentElement.classList.toggle('theme-gray', isGrayTheme.value);
+  if (document.body) {
+    document.body.classList.toggle('theme-dark', shouldApplyDark);
+    document.body.classList.toggle('theme-gray', isGrayTheme.value);
+  }
+}
+
+export function setDarkMode(dark) {
+  isDarkMode.value = Boolean(dark);
+  applyThemeClasses();
+}
+
+export function toggleDarkMode() {
+  const nextDark = !isDarkMode.value;
+  if (nextDark && !isGrayTheme.value) {
+    isGrayTheme.value = true;
+  }
+  setDarkMode(nextDark);
+}
+
+export function syncAutoDarkMode() {
+  setDarkMode(isNightTime());
+}
+
 /**
- * Always initialize the page in the white/gray background version on entry.
+ * Always initialize the page in the white/gray background version on entry,
+ * and apply automatic dark mode from 6:00 PM to 6:00 AM.
  */
 export function initTheme() {
   if (typeof window === 'undefined') return;
   setTheme(true);
+  syncAutoDarkMode();
+
+  if (autoDarkIntervalId === null) {
+    autoDarkIntervalId = window.setInterval(syncAutoDarkMode, 60_000);
+  }
+
+  if (!visibilityListenerAttached && typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        syncAutoDarkMode();
+      }
+    });
+    visibilityListenerAttached = true;
+  }
 }
 
 /**
@@ -17,19 +71,7 @@ export function initTheme() {
  */
 export function setTheme(gray) {
   isGrayTheme.value = Boolean(gray);
-  if (typeof document !== 'undefined') {
-    if (isGrayTheme.value) {
-      document.documentElement.classList.add('theme-gray');
-      if (document.body) {
-        document.body.classList.add('theme-gray');
-      }
-    } else {
-      document.documentElement.classList.remove('theme-gray');
-      if (document.body) {
-        document.body.classList.remove('theme-gray');
-      }
-    }
-  }
+  applyThemeClasses();
 }
 
 /**

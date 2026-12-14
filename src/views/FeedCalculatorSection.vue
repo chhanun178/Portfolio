@@ -14,6 +14,14 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
             </svg>
           </router-link>
+          <a href="https://presentation.noychhanun.site/" target="_blank" rel="noopener noreferrer"
+            class="learn-more-btn">
+            <span>Slide Presentation</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+              stroke="currentColor" class="learn-more-icon" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </a>
         </div>
       </div>
     </div>
@@ -65,6 +73,9 @@ import { t } from '@/composables/useLanguage';
   /* margin-top: 28px; */
   display: flex;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .learn-more-btn {
@@ -72,7 +83,9 @@ import { t } from '@/composables/useLanguage';
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 10px 22px;
+  height: 36px;
+  padding: 0 22px;
+  box-sizing: border-box;
   border-radius: 999px;
   border: none;
   background: rgba(255, 255, 255, 0.85);
@@ -88,7 +101,7 @@ import { t } from '@/composables/useLanguage';
 
 .learn-more-btn:hover {
   background: #ffffff;
-  transform: scale(1.05);
+  transform: scale(1.025);
 }
 
 .learn-more-btn:active {
@@ -105,17 +118,32 @@ import { t } from '@/composables/useLanguage';
   height: 15px;
 }
 
+.feed-preview-container :deep(.classic-device-frame.is-mobile) {
+  width: clamp(72px, 17vw, 175px);
+}
+
+.feed-preview-container :deep(.classic-device-frame.is-desktop) {
+  width: clamp(220px, 64vw, 720px);
+}
+
 @media (max-width: 1024px) {
   .feed-preview-section {
     min-height: calc(100svh - var(--navbar-height, 48px));
     padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
   }
+
+  .feed-preview-container :deep(.classic-device-frame.is-mobile) {
+    width: clamp(64px, 16.5vw, 160px);
+  }
+
+  .feed-preview-container :deep(.classic-device-frame.is-desktop) {
+    width: clamp(205px, 66vw, 640px);
+  }
 }
 
 @media (max-width: 768px) {
   .feed-preview-section {
-    min-height: auto;
-    padding: 64px 16px 80px;
+    padding: 32px 16px 80px;
   }
 
   .page-title {
@@ -126,6 +154,16 @@ import { t } from '@/composables/useLanguage';
 
   .learn-more-wrap {
     margin-top: 72px;
+  }
+}
+
+@media (max-width: 360px) {
+  .feed-preview-container :deep(.classic-device-frame.is-mobile) {
+    width: 58px;
+  }
+
+  .feed-preview-container :deep(.classic-device-frame.is-desktop) {
+    width: 215px;
   }
 }
 </style>

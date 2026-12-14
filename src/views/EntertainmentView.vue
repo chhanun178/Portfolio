@@ -59,7 +59,7 @@ import Games from '../components/entertainment/games.vue';
 .page-description {
   font-size: 1.05rem;
   color: var(--text-secondary-color);
-  line-height: 1.6;
+  line-height: calc(1.6 * var(--line-height-scale));
   margin-top: 0;
   margin-bottom: 24px;
   text-align: left;
