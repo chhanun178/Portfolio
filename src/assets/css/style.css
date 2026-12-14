@@ -390,7 +390,8 @@ html.theme-dark .creative-subtitle,
 html.theme-dark .movie-title,
 html.theme-dark .travel-title,
 html.theme-dark .popup-title,
-html.theme-dark .modal-title {
+html.theme-dark .modal-title,
+html.theme-dark .modal-content h2 {
   color: #f5f5f7 !important;
 }
 
@@ -405,7 +406,8 @@ html.theme-dark .card-description,
 html.theme-dark .desc-card-body,
 html.theme-dark .step-desc-text,
 html.theme-dark .creative-desc,
-html.theme-dark .popup-desc {
+html.theme-dark .popup-desc,
+html.theme-dark .modal-content p {
   color: #a1a1a6 !important;
 }
 
