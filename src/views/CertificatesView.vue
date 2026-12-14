@@ -395,7 +395,7 @@ const {
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
-  align-items: center;
+  align-items: flex-start;
   gap: 24px;
   width: max-content;
   min-width: 100%;
@@ -543,7 +543,7 @@ const {
   gap: 1.5rem;
   width: max-content;
   padding: 0 40px;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .carousel-item {

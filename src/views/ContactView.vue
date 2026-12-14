@@ -288,7 +288,7 @@ const submitForm = async () => {
 
 @media (max-width: 768px) {
   .viewport-section {
-    padding: 32px 16px calc(80px + env(safe-area-inset-bottom, 0px));
+    padding: 32px 16px calc(32px + env(safe-area-inset-bottom, 0px));
   }
 
   .page-description,
