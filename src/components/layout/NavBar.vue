@@ -19,13 +19,13 @@
             <span class="theme-knob-gradient" :style="{ background: knobSectionBackground }"></span>
           </span>
         </button>
-        <button v-else-if="!isInternshipPage" type="button" class="nav-back-btn nav-music-btn" aria-label="Music">
+        <span v-else-if="!isInternshipPage" class="nav-back-btn nav-music-btn" aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
             stroke="currentColor" class="nav-back-icon" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round"
               d="m9 9 10.5-3m0 6.553v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 1 1-.99-3.467l2.31-.66a2.25 2.25 0 0 0 1.632-2.163Zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 0 1-.99-3.467l2.31-.66A2.25 2.25 0 0 0 9 15.553Z" />
           </svg>
-        </button>
+        </span>
         <button v-else type="button" class="nav-back-btn" @click="router.push('/')" aria-label="Back to Portfolio"
           title="Back to Portfolio">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
@@ -64,13 +64,13 @@
         </button>
 
         <!-- Desktop View Right Icon (> 1024px) -->
-        <button type="button" class="nav-back-btn nav-code-btn" aria-label="Code">
+        <span class="nav-back-btn nav-code-btn" aria-hidden="true">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
             stroke="currentColor" class="nav-back-icon" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round"
               d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
           </svg>
-        </button>
+        </span>
 
         <!-- Mobile & Tablet Menu Icon (<= 1024px) -->
         <button type="button" class="mobile-menu-btn" :class="{ 'is-open': isMenuOpen }" @click="toggleMenu"
@@ -738,6 +738,7 @@ onUnmounted(() => {
 .nav-music-btn,
 .nav-code-btn {
   cursor: default;
+  pointer-events: none;
 }
 
 .nav-music-btn:active,
