@@ -9,15 +9,22 @@
         </a>
       </div>
 
-      <!-- Top-Left Action: Theme Switcher (or Back to Portfolio on internship page) -->
+      <!-- Top-Left Action: Theme Switcher (or Music Icon when hidden, or Back to Portfolio on internship page) -->
       <div class="nav-actions">
-        <button v-if="!isInternshipPage" type="button" class="theme-toggle" :class="{ 'is-gray': isGrayTheme }"
+        <button v-if="!isInternshipPage && showGradientToggle" type="button" class="theme-toggle" :class="{ 'is-gray': isGrayTheme }"
           role="switch" :aria-checked="isGrayTheme" @click="handleToggleClick"
           :title="isGrayTheme ? 'Switch to gradient backgrounds' : 'Switch to white/gray background'"
           :aria-label="isGrayTheme ? 'Switch to gradient backgrounds' : 'Switch to white/gray background'">
           <span class="theme-knob" aria-hidden="true">
             <span class="theme-knob-gradient" :style="{ background: knobSectionBackground }"></span>
           </span>
+        </button>
+        <button v-else-if="!isInternshipPage" type="button" class="nav-back-btn nav-music-btn" aria-label="Music">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="nav-back-icon" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="m9 9 10.5-3m0 6.553v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 1 1-.99-3.467l2.31-.66a2.25 2.25 0 0 0 1.632-2.163Zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 0 1-.99-3.467l2.31-.66A2.25 2.25 0 0 0 9 15.553Z" />
+          </svg>
         </button>
         <button v-else type="button" class="nav-back-btn" @click="router.push('/')" aria-label="Back to Portfolio"
           title="Back to Portfolio">
@@ -93,6 +100,7 @@ import { isKhmer, toggleLanguage, setLanguage, t } from '@/composables/useLangua
 
 const route = useRoute();
 const router = useRouter();
+const showGradientToggle = false; // Set to true to display or false to hide the gradient color toggle button
 const showDarkModeToggle = false; // Set to true to display or false to hide the dark/light mode toggle button
 const showLanguageToggle = false;
 if (!showLanguageToggle) {
