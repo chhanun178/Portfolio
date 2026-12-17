@@ -522,15 +522,6 @@ onUnmounted(() => {
     padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
   }
 
-  .soft-skills-stage {
-    --reveal-extra-delay: 260ms;
-
-  }
-
-  .soft-skills-controls {
-    --reveal-extra-delay: 420ms;
-  }
-
   .skill-body {
     font-size: 1.05rem;
   }

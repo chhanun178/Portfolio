@@ -110,6 +110,15 @@ export function useScrollReveal() {
     inViewport.forEach((entry, index) => {
       revealElement(entry.target, index);
       observer.unobserve(entry.target);
+
+      // Reveal Soft Skills timing pill right after the stage so it appears before Team Projects
+      if (entry.target.classList.contains('soft-skills-stage')) {
+        const controls = entry.target.parentElement?.querySelector('.soft-skills-controls');
+        if (controls && !controls.classList.contains('is-revealed')) {
+          revealElement(controls, index + 1);
+          observer.unobserve(controls);
+        }
+      }
     });
   };
 

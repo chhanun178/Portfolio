@@ -1,11 +1,11 @@
 export default {
   nav: {
     about: 'About Me',
-    internship: 'Year 4 Internship',
     skills: 'Technical Skills',
     softskills: 'Soft Skills',
     teamprojects: 'Team Projects',
     individualprojects: 'Individual Projects',
+    internship: 'Year 4 Internship',
     certificates: 'Certificates',
     creative: 'Creative Work',
     contact: 'Contact',
@@ -111,27 +111,27 @@ export default {
       'Collaborative web and mobile applications built alongside teammates, focusing on shared architecture, clear workflows, and reliable delivery.',
     items: {
       1: {
-        title: 'Gift Souvenirs Store (Mobile Application)',
+        title: 'Gift Souvenirs Store',
         description:
           'A mobile app for browsing and buying unique souvenirs, handcrafted gifts, and local items.',
       },
       2: {
-        title: 'Smart Travel Discovery Trip Planner (Web Application)',
+        title: 'Smart Travel Discovery Trip Planner',
         description:
           'A travel web app for sharing trips, personal experiences, and helpful local tips.',
       },
       3: {
-        title: 'Internship Management System (Web Application)',
+        title: 'Internship Management System',
         description:
           'A university platform for tracking student internships, mentor reviews, and progress.',
       },
       4: {
-        title: 'Pet Mall (Web Application)',
+        title: 'Dog & Cat Food Store',
         description:
           'A pet marketplace connecting owners and stores with store management and direct chat.',
       },
       5: {
-        title: 'The Tiger, Kid, and Elephant (Mobile App)',
+        title: 'The Tiger, Kid, and Elephant',
         description:
           'A Khmer educational mobile game teaching vocabulary through word-matching puzzles.',
       },

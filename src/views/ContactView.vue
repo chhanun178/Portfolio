@@ -44,10 +44,12 @@ import linkedinIcon from '@/assets/logos/linkedin.png';
 import youtubeIcon from '@/assets/logos/youtube.png';
 import facebookIcon from '@/assets/logos/facebook.png';
 import githubIcon from '@/assets/images/github.png';
+import telegramIcon from '@/assets/logos/telegram.png';
 
 const socialLinks = [
   { name: 'LinkedIn', url: 'https://www.linkedin.com/in/noy-chhanun-35b960345/', icon: linkedinIcon, iconClass: '' },
   { name: 'GitHub', url: 'https://github.com/chhanun178', icon: githubIcon, iconClass: 'is-github' },
+  { name: 'Telegram', url: 'https://t.me/monachhanun', icon: telegramIcon, iconClass: 'is-telegram' },
   { name: 'YouTube', url: 'https://www.youtube.com/@Chhanun2', icon: youtubeIcon, iconClass: 'is-youtube' },
   { name: 'Facebook', url: 'https://web.facebook.com/Chhanun.cn', icon: facebookIcon, iconClass: 'is-facebook' },
 ];
@@ -274,7 +276,8 @@ const submitForm = async () => {
 
 .social-link-icon.is-youtube,
 .social-link-icon.is-facebook,
-.social-link-icon.is-github {
+.social-link-icon.is-github,
+.social-link-icon.is-telegram {
   width: 28px;
   height: 28px;
 }
