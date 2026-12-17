@@ -6,46 +6,74 @@
         {{ t.creative.description }}
       </p>
 
-      <div class="creative-grid">
-        <div class="creative-column">
-          <div class="media-box">
-            <Transition name="slide">
-              <img :key="currentPhotoIndex" :src="photographyImages[currentPhotoIndex]" class="images"
-                alt="Photography Showcase" />
-            </Transition>
+      <div class="carousel-container">
+        <div ref="carouselRef" class="carousel-viewport" :class="{ 'is-dragging': isDragging }"
+          @mousedown="handleMouseDown" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave"
+          @scroll.passive="onCarouselScroll">
+          <div ref="carouselTrackRef" class="carousel-track">
+            <!-- Photography Card -->
+            <div class="showcase-card">
+              <div class="card-visual-frame">
+                <Transition name="slide">
+                  <img :key="currentPhotoIndex" :src="photographyImages[currentPhotoIndex]" class="creative-card-image"
+                    alt="Photography Showcase" />
+                </Transition>
+              </div>
+              <div class="card-caption">
+                <span class="caption-title">Photography.</span>
+                <span class="caption-desc">{{ t.creative.photoDesc }}</span>
+              </div>
+              <a href="https://galleryalbum.noychhanun.site/" target="_blank" rel="noopener noreferrer"
+                class="see-more-link">
+                <span>{{ t.creative.seeMoreImages }}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                  stroke="currentColor" class="see-more-icon" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Videography Card -->
+            <div class="showcase-card">
+              <div class="card-visual-frame">
+                <img :src="videographyImages[currentVideoIndex]" class="creative-card-image" alt="Videography Showcase" />
+              </div>
+              <div class="card-caption">
+                <span class="caption-title">Videography.</span>
+                <span class="caption-desc">{{ t.creative.videoDesc }}</span>
+              </div>
+              <a href="https://youtu.be/13k95eMOuak?si=hyOwNX_zslKrgd8b" target="_blank" rel="noopener noreferrer"
+                class="see-more-link">
+                <span>{{ t.creative.seeVideo }}</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                  stroke="currentColor" class="see-more-icon" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112Z" />
+                </svg>
+              </a>
+            </div>
           </div>
-          <p class="creative-card-desc">
-            {{ t.creative.photoDesc }}
-          </p>
-          <a href="https://galleryalbum.noychhanun.site/" target="_blank" rel="noopener noreferrer"
-            class="see-more-link">
-            <span>{{ t.creative.seeMoreImages }}</span>
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-              stroke="currentColor" class="see-more-icon" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
-            </svg>
-          </a>
         </div>
 
-        <div class="creative-column">
-          <div class="media-box">
-            <img :src="videographyImages[currentVideoIndex]" class="images" alt="Videography Showcase" />
-          </div>
-          <p class="creative-card-desc">
-            {{ t.creative.videoDesc }}
-          </p>
-          <a href="https://youtu.be/13k95eMOuak?si=hyOwNX_zslKrgd8b" target="_blank" rel="noopener noreferrer"
-            class="see-more-link">
-            <span>{{ t.creative.seeVideo }}</span>
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-              stroke="currentColor" class="see-more-icon" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M15.91 11.672a.375.375 0 0 1 0 .656l-5.603 3.113a.375.375 0 0 1-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112Z" />
+        <!-- Carousel Navigation Controls -->
+        <div class="carousel-nav-row">
+          <button class="nav-circle-btn" :disabled="!canScrollLeft" @click="scrollPrev"
+            aria-label="Previous creative card">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+              stroke="currentColor" class="nav-icon">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
             </svg>
-          </a>
+          </button>
+          <button class="nav-circle-btn" :disabled="!canScrollRight" @click="scrollNext"
+            aria-label="Next creative card">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
+              stroke="currentColor" class="nav-icon">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -98,6 +126,7 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
+import { useCardCarousel } from '@/composables/useCardCarousel';
 import { t } from '@/composables/useLanguage';
 
 const photographyImages = ref([
@@ -175,6 +204,20 @@ const photoTools = creativeTools;
 
 const currentPhotoIndex = ref(0);
 const currentVideoIndex = ref(0);
+
+const {
+  containerRef: carouselRef,
+  trackRef: carouselTrackRef,
+  canScrollLeft,
+  canScrollRight,
+  isDragging,
+  updateScrollButtons: onCarouselScroll,
+  prevSlide: scrollPrev,
+  nextSlide: scrollNext,
+  handleMouseDown,
+  handleMouseMove,
+  handleMouseLeave,
+} = useCardCarousel();
 
 const INTERVAL_MS = 3000;
 let startTime = Date.now();
@@ -302,6 +345,7 @@ onUnmounted(() => {
   padding: var(--section-padding-top, 32px) 16px 60px;
   box-sizing: border-box;
   background: linear-gradient(180deg, #ffe0eb 0%, #fff8fa 100%);
+  overflow-x: clip;
 }
 
 .content-wrapper {
@@ -311,11 +355,13 @@ onUnmounted(() => {
 }
 
 .page-title {
-  font-size: 40px;
+  font-size: 2.5rem;
   font-weight: 600;
+  color: #000;
+  margin-bottom: 0;
+  padding-bottom: 8px;
   text-align: left;
   margin-top: 0;
-  margin-bottom: 8px;
 }
 
 .page-description {
@@ -323,49 +369,117 @@ onUnmounted(() => {
   color: var(--text-secondary-color);
   line-height: calc(1.6 * var(--line-height-scale));
   margin-top: 0;
-  margin-bottom: 24px;
+  margin-bottom: 0;
+  padding-bottom: 1.5rem;
   text-align: left;
   max-width: 100%;
 }
 
-.creative-grid {
-  display: flex;
-  gap: 4rem;
-}
-
-.creative-column {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.media-box {
+/* Showcase Carousel Cards (Matching Technical Skills) */
+.carousel-container {
   width: 100%;
-  aspect-ratio: 3 / 2;
-  background-color: #f3f4f6;
-  border-radius: 10px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
 }
 
-.media-box img.images {
+.carousel-viewport {
+  width: calc(100% + 80px);
+  margin: -24px -40px -16px -40px;
+  padding: 24px 0 24px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 40px;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  box-sizing: border-box;
+}
+
+.carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-viewport.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+
+.showcase-card {
+  width: 440px;
+  max-width: 85vw;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.carousel-viewport.is-dragging .showcase-card {
+  pointer-events: none;
+  cursor: grabbing;
+}
+
+.card-visual-frame {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 16.5px;
+  overflow: hidden;
+  position: relative;
+  background-color: #f3f4f6;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+}
+
+.creative-card-image {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.card-caption {
+  margin-top: 14px;
+  line-height: calc(1.5 * var(--line-height-scale));
+  font-size: 0.95rem;
+}
+
+.caption-title {
+  font-weight: 600;
+  color: #111827;
+  margin-right: 4px;
+}
+
+.caption-desc {
+  font-weight: 400;
+  color: var(--text-secondary-color);
 }
 
 .see-more-link {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   gap: 0.4rem;
-  margin-top: 0.35rem;
+  margin-top: 0.5rem;
   font-family: 'Google Sans', sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
   color: #111827;
   text-decoration: none;
@@ -373,8 +487,8 @@ onUnmounted(() => {
 }
 
 .see-more-icon {
-  width: 18px;
-  height: 18px;
+  width: 17px;
+  height: 17px;
   flex-shrink: 0;
 }
 
@@ -383,11 +497,47 @@ onUnmounted(() => {
   text-decoration: underline;
 }
 
-.creative-card-desc {
-  font-size: 0.95rem;
-  line-height: calc(1.5 * var(--line-height-scale));
-  color: var(--text-secondary-color);
-  margin: 0.75rem 0 0;
+.carousel-nav-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.nav-circle-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  color: #1f2937;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-circle-btn:hover:not(:disabled) {
+  background: #ffffff;
+  transform: scale(1.08);
+}
+
+.nav-circle-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.nav-circle-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.nav-icon {
+  width: 15px;
+  height: 15px;
 }
 
 .slide-enter-active,
@@ -413,7 +563,7 @@ onUnmounted(() => {
 
 /* --- Creative Tools Marquee (Styled Identically to Technical Skills) --- */
 .marquee-section {
-  margin-top: 3rem;
+  margin-top: 2rem;
   width: 100%;
 }
 
@@ -508,19 +658,20 @@ onUnmounted(() => {
   line-height: calc(1.2 * var(--line-height-scale));
 }
 
-@media (min-width: 768px) and (max-width: 1024px) {
-  .see-more-icon {
-    display: none;
-  }
-}
-
 @media (max-width: 1024px) {
   .viewport-section {
     padding: var(--section-padding-top, 32px) var(--page-pad-x, 16px) 50px;
   }
 
-  .creative-grid {
-    gap: 24px;
+  .carousel-viewport {
+    width: calc(100% + var(--page-pad-x, 16px) * 2);
+    margin: -24px calc(var(--page-pad-x, 16px) * -1) -16px calc(var(--page-pad-x, 16px) * -1);
+    padding: 24px 0 24px 0;
+    scroll-padding: 0 var(--page-pad-x, 16px);
+  }
+
+  .carousel-track {
+    padding: 0 var(--page-pad-x, 16px);
   }
 }
 
@@ -528,26 +679,16 @@ onUnmounted(() => {
   .viewport-section {
     padding: 32px 16px 80px;
   }
-}
 
-@media (max-width: 640px) {
-  .creative-grid {
-    flex-direction: column;
-    align-items: center;
-    gap: 2.5rem;
+  .carousel-viewport {
+    width: calc(100% + 32px);
+    margin: -24px -16px -16px -16px;
+    padding: 24px 0 24px 0;
+    scroll-padding: 0 16px;
   }
 
-  .creative-column {
-    width: 518px;
-    max-width: 100%;
-    align-items: center;
-    text-align: center;
-  }
-}
-
-@media (max-width: 480px) {
-  .marquee-section {
-    margin-top: 2.25rem;
+  .carousel-track {
+    padding: 0 16px;
   }
 }
 </style>

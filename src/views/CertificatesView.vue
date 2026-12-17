@@ -548,7 +548,8 @@ const {
 
 .carousel-item {
   flex-shrink: 0;
-  width: min(84vw, 820px);
+  width: 440px;
+  max-width: 85vw;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   position: relative;

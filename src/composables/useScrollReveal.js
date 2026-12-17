@@ -24,8 +24,7 @@ const SINGLE_SELECTORS = [
   '.viewport-section .soft-skills-stage',
   '.viewport-section .soft-skills-controls',
   '.viewport-section .certificates-stage',
-  '.viewport-section .certificates-stage',
-  '.viewport-section .creative-column > *',
+  '.viewport-section .desk-cert-caption',
   '.viewport-section .contact-form > .form-input',
   '.viewport-section .contact-form > button',
   '.viewport-section .social-links',
@@ -86,9 +85,13 @@ export function useScrollReveal() {
     const inViewport = [];
 
     entries.forEach((entry) => {
-      if (entry.boundingClientRect.bottom < 0) {
+      const rect = entry.boundingClientRect;
+      // Ignore display:none responsive elements so they don't consume stagger steps or prematurely reveal
+      if (rect.width === 0 && rect.height === 0) return;
+
+      if (rect.bottom < 0) {
         aboveViewport.push(entry);
-      } else if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+      } else if (entry.isIntersecting || rect.top < window.innerHeight) {
         inViewport.push(entry);
       }
     });

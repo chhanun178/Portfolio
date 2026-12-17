@@ -63,6 +63,15 @@
           <span class="lang-slider" aria-hidden="true"></span>
         </button>
 
+        <!-- Desktop View Right Icon (> 1024px) -->
+        <button type="button" class="nav-back-btn nav-code-btn" aria-label="Code">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="nav-back-icon" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+          </svg>
+        </button>
+
         <!-- Mobile & Tablet Menu Icon (<= 1024px) -->
         <button type="button" class="mobile-menu-btn" :class="{ 'is-open': isMenuOpen }" @click="toggleMenu"
           :aria-expanded="isMenuOpen" :aria-label="isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'">
@@ -722,13 +731,18 @@ onUnmounted(() => {
   user-select: none;
 }
 
-.nav-back-btn:hover {
-  opacity: 0.72;
-  transform: scale(1.08);
-}
-
 .nav-back-btn:active {
   transform: scale(0.95);
+}
+
+.nav-music-btn,
+.nav-code-btn {
+  cursor: default;
+}
+
+.nav-music-btn:active,
+.nav-code-btn:active {
+  transform: none;
 }
 
 .nav-back-btn:focus-visible {
@@ -802,6 +816,10 @@ onUnmounted(() => {
     gap: 0.6rem;
   }
 
+  .nav-code-btn {
+    display: none;
+  }
+
   .mobile-menu-btn {
     width: 22px;
     height: 22px;
@@ -817,10 +835,6 @@ onUnmounted(() => {
     cursor: pointer;
     transition: opacity 0.2s ease, transform 0.2s ease;
     user-select: none;
-  }
-
-  .mobile-menu-btn:hover {
-    opacity: 0.7;
   }
 
   .mobile-menu-btn:active {
@@ -843,7 +857,7 @@ onUnmounted(() => {
     position: fixed;
     inset: 0;
     z-index: 95;
-    padding: calc(var(--navbar-height, 48px) + 24px) max(var(--page-pad-x, 24px), env(safe-area-inset-right, 0px)) 40px max(var(--page-pad-x, 24px), env(safe-area-inset-left, 0px));
+    padding: calc(var(--navbar-height, 48px) + 24px) max(var(--toggle-offset, 14px), env(safe-area-inset-right, 0px)) 40px max(var(--toggle-offset, 14px), env(safe-area-inset-left, 0px));
     background: rgba(255, 255, 255, 0.94);
     backdrop-filter: saturate(180%) blur(24px);
     -webkit-backdrop-filter: saturate(180%) blur(24px);
@@ -873,13 +887,13 @@ onUnmounted(() => {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    max-width: 680px;
-    margin: 0 auto;
+    width: 100%;
+    margin: 0;
   }
 
   .mobile-menu-item {
     display: block;
-    padding: 8px 4px;
+    padding: 8px 4.5px;
     font-family: 'Google Sans', sans-serif;
     font-size: 1.55rem;
     font-weight: 600;
@@ -921,7 +935,7 @@ onUnmounted(() => {
   }
 
   .mobile-menu-item {
-    padding: 6px 4px;
+    padding: 6px 4.5px;
   }
 
   .lang-toggle {
@@ -973,11 +987,6 @@ onUnmounted(() => {
   user-select: none;
 }
 
-.dark-mode-toggle:hover {
-  background-color: rgba(0, 0, 0, 0.12);
-  transform: scale(1.06);
-}
-
 .dark-mode-toggle:active {
   transform: scale(0.95);
 }
@@ -1027,10 +1036,6 @@ html.theme-dark .theme-knob {
 html.theme-dark .dark-mode-toggle {
   background-color: rgba(255, 255, 255, 0.16) !important;
   color: #f5f5f7 !important;
-}
-
-html.theme-dark .dark-mode-toggle:hover {
-  background-color: rgba(255, 255, 255, 0.24) !important;
 }
 
 html.theme-dark .mobile-menu-btn {
