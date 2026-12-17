@@ -834,12 +834,8 @@ onUnmounted(() => {
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: opacity 0.2s ease, transform 0.2s ease;
     user-select: none;
-  }
-
-  .mobile-menu-btn:active {
-    transform: scale(0.92);
+    -webkit-tap-highlight-color: transparent;
   }
 
   .mobile-menu-btn:focus-visible {
@@ -862,7 +858,7 @@ onUnmounted(() => {
     min-height: 100vh;
     z-index: 95;
     padding: calc(var(--navbar-height, 48px) + 24px) max(var(--toggle-offset, 14px), env(safe-area-inset-right, 0px)) 40px max(var(--toggle-offset, 14px), env(safe-area-inset-left, 0px));
-    background: #ffffff;
+    background: var(--section-bg-gray, #f5f5f7);
     overflow-y: auto;
     opacity: 0;
     visibility: hidden;
@@ -875,7 +871,7 @@ onUnmounted(() => {
   }
 
   .navbar.is-menu-open {
-    background-color: #ffffff !important;
+    background-color: var(--section-bg-gray, #f5f5f7) !important;
     border-bottom-color: transparent !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
