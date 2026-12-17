@@ -1,6 +1,6 @@
 <template>
   <header>
-    <nav class="navbar">
+    <nav class="navbar" :class="{ 'is-menu-open': isMenuOpen }">
       <!-- Desktop Centered Navigation Links -->
       <div class="nav-links">
         <a v-for="item in navItems" :key="item.id" :href="`#${item.id}`" :data-text="item.label"
@@ -857,11 +857,12 @@ onUnmounted(() => {
     display: block;
     position: fixed;
     inset: 0;
+    width: 100%;
+    height: 100dvh;
+    min-height: 100vh;
     z-index: 95;
     padding: calc(var(--navbar-height, 48px) + 24px) max(var(--toggle-offset, 14px), env(safe-area-inset-right, 0px)) 40px max(var(--toggle-offset, 14px), env(safe-area-inset-left, 0px));
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: saturate(180%) blur(24px);
-    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    background: #ffffff;
     overflow-y: auto;
     opacity: 0;
     visibility: hidden;
@@ -871,6 +872,22 @@ onUnmounted(() => {
       opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
       transform 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
       visibility 0s linear 0.72s;
+  }
+
+  .navbar.is-menu-open {
+    background-color: #ffffff !important;
+    border-bottom-color: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .navbar.is-menu-open .nav-actions {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .nav-actions {
+    transition: opacity 0.25s ease;
   }
 
   .mobile-menu-overlay.is-open {
@@ -1043,8 +1060,10 @@ html.theme-dark .mobile-menu-btn {
   color: #f5f5f7 !important;
 }
 
+html.theme-dark .navbar.is-menu-open,
 html.theme-dark .mobile-menu-overlay {
-  background: rgba(18, 18, 20, 0.94) !important;
+  background: #000000 !important;
+  background-color: #000000 !important;
 }
 
 html.theme-dark .mobile-menu-item {
