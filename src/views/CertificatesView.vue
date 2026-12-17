@@ -41,7 +41,7 @@
 
       <!-- Active Certificate Description (Desktop) -->
       <div class="desk-cert-caption">
-        <Transition name="cert-fade" mode="out-in">
+        <Transition name="cert-fade">
           <p :key="activeDesktopIndex" class="cert-desc-text">
             {{ certificates[activeDesktopIndex].description }}
           </p>
@@ -479,6 +479,7 @@ const {
 }
 
 .desk-cert-caption {
+  position: relative;
   width: 100%;
   max-width: 620px;
   margin: -18px auto 0;
@@ -495,12 +496,38 @@ const {
 
 .cert-fade-enter-active,
 .cert-fade-leave-active {
-  transition: opacity 0.25s ease;
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter, transform;
 }
 
-.cert-fade-enter-from,
+.cert-fade-leave-active {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.cert-fade-enter-from {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(0, 6px, 0);
+}
+
 .cert-fade-leave-to {
   opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(0, -6px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cert-fade-enter-active,
+  .cert-fade-leave-active {
+    transition: none;
+  }
 }
 
 /* Mobile & Tablet Carousel (<= 1024px, Matching TeamProjectsView.vue) */
