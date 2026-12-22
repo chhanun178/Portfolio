@@ -12,12 +12,6 @@
   --section-desc-size: 1.05rem;
 }
 
-@media (max-width: 600px) {
-  :root {
-    --section-desc-size: 0.98rem;
-  }
-}
-
 @media (max-width: 1024px) {
   :root {
     --navbar-height: 48px;

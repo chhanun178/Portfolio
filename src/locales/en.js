@@ -13,7 +13,7 @@ export default {
   about: {
     name: 'NOY CHHANUN',
     subtitle:
-      'I am a curious and creative Computer Science student who enjoys building meaningful web and mobile projects, exploring photography, music, and movies, and learning independently. I care about the quality of my work, understanding technology deeply, and creating clean digital experiences that feel genuine.',
+      'I am a curious and creative Computer Science student who enjoys building meaningful web and mobile projects, exploring photography, music, and movies, and learning independently.',
   },
   skills: {
     title: 'Technical Skills',
