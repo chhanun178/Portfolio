@@ -11,8 +11,8 @@
 
       <!-- Top-Left Action: Theme Switcher (or Music Icon when hidden, or Back to Portfolio on internship page) -->
       <div class="nav-actions">
-        <button v-if="!isInternshipPage && showGradientToggle" type="button" class="theme-toggle" :class="{ 'is-gray': isGrayTheme }"
-          role="switch" :aria-checked="isGrayTheme" @click="handleToggleClick"
+        <button v-if="!isInternshipPage && showGradientToggle" type="button" class="theme-toggle"
+          :class="{ 'is-gray': isGrayTheme }" role="switch" :aria-checked="isGrayTheme" @click="handleToggleClick"
           :title="isGrayTheme ? 'Switch to gradient backgrounds' : 'Switch to white/gray background'"
           :aria-label="isGrayTheme ? 'Switch to gradient backgrounds' : 'Switch to white/gray background'">
           <span class="theme-knob" aria-hidden="true">
@@ -102,7 +102,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { isGrayTheme, isDarkMode, toggleTheme, toggleDarkMode } from '@/composables/useTheme';
 import { isKhmer, toggleLanguage, setLanguage, t } from '@/composables/useLanguage';
@@ -116,6 +116,17 @@ if (!showLanguageToggle) {
   setLanguage('en');
 }
 const isMenuOpen = ref(false);
+
+const setBodyScrollLocked = (locked) => {
+  if (typeof document === 'undefined') return;
+  const value = locked ? 'hidden' : '';
+  document.documentElement.style.overflow = value;
+  document.body.style.overflow = value;
+};
+
+watch(isMenuOpen, (open) => {
+  setBodyScrollLocked(open);
+}, { flush: 'sync' });
 const activeSection = ref('about');
 const isInternshipPage = computed(
   () => route.path === '/year-4-internship' || route.name === 'year-4-internship',
@@ -227,7 +238,7 @@ const handleToggleClick = (event) => {
         },
       );
     })
-    .catch(() => {});
+    .catch(() => { });
 
   transition.finished.finally(() => {
     document.documentElement.classList.remove('theme-spread-transition');
@@ -463,6 +474,7 @@ onMounted(async () => {
 });
 
 onUnmounted(() => {
+  setBodyScrollLocked(false);
   if (scrollHandler) {
     window.removeEventListener('scroll', scrollHandler);
     window.removeEventListener('resize', scrollHandler);
@@ -804,6 +816,7 @@ onUnmounted(() => {
     height: 48px;
     min-height: 48px;
     max-height: 48px;
+    transition: background-color 0.25s ease 0.43s, border-color 0.25s ease 0.43s;
   }
 
   .nav-links {
@@ -860,14 +873,15 @@ onUnmounted(() => {
     padding: calc(var(--navbar-height, 48px) + 24px) max(var(--toggle-offset, 14px), env(safe-area-inset-right, 0px)) 40px max(var(--toggle-offset, 14px), env(safe-area-inset-left, 0px));
     background: var(--section-bg-gray, #f5f5f7);
     overflow-y: auto;
+    overscroll-behavior: contain;
     opacity: 0;
     visibility: hidden;
-    transform: translate3d(0, -16px, 0);
+    clip-path: inset(0 0 100% 0);
     pointer-events: none;
     transition:
-      opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.14s,
-      transform 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
-      visibility 0s linear 0.72s;
+      clip-path 0.58s cubic-bezier(0.32, 0.72, 0, 1) 0.1s,
+      opacity 0.25s ease 0.43s,
+      visibility 0s linear 0.68s;
   }
 
   .navbar.is-menu-open {
@@ -875,25 +889,27 @@ onUnmounted(() => {
     border-bottom-color: transparent !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    transition: background-color 0.25s ease 0s, border-color 0.25s ease 0s;
   }
 
   .navbar.is-menu-open .nav-actions {
     opacity: 0;
     pointer-events: none;
+    transition: opacity 0.2s ease 0s;
   }
 
   .nav-actions {
-    transition: opacity 0.25s ease;
+    transition: opacity 0.2s ease 0.45s;
   }
 
   .mobile-menu-overlay.is-open {
     opacity: 1;
     visibility: visible;
-    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
     pointer-events: auto;
     transition:
-      opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+      clip-path 0.58s cubic-bezier(0.32, 0.72, 0, 1),
+      opacity 0.25s ease,
       visibility 0s;
   }
 
@@ -917,12 +933,12 @@ onUnmounted(() => {
     opacity: 0;
     transform: translate3d(0, -10px, 0);
     transition:
-      opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
       color 0.2s ease;
     transition-delay:
-      calc((var(--item-count, 9) - 1 - var(--item-index, 0)) * 28ms),
-      calc((var(--item-count, 9) - 1 - var(--item-index, 0)) * 28ms),
+      calc((var(--item-count, 9) - 1 - var(--item-index, 0)) * 22ms),
+      calc((var(--item-count, 9) - 1 - var(--item-index, 0)) * 22ms),
       0ms;
   }
 
@@ -933,7 +949,7 @@ onUnmounted(() => {
       opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
       transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
       color 0.2s ease;
-    transition-delay: calc(var(--item-index, 0) * 38ms + 70ms), calc(var(--item-index, 0) * 38ms + 70ms), 0ms;
+    transition-delay: calc(var(--item-index, 0) * 32ms + 100ms), calc(var(--item-index, 0) * 32ms + 100ms), 0ms;
   }
 
   .mobile-menu-item:hover,

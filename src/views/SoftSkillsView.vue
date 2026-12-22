@@ -329,7 +329,7 @@ onUnmounted(() => {
 
 .skill-body {
   margin: 0;
-  font-size: clamp(15.5px, 1.45vw, 20px);
+  font-size: var(--section-desc-size, 1.05rem);
   font-weight: 400;
   line-height: calc(1.55 * var(--line-height-scale));
   letter-spacing: -0.01em;
@@ -523,7 +523,7 @@ onUnmounted(() => {
   }
 
   .skill-body {
-    font-size: 1.05rem;
+    font-size: var(--section-desc-size, 1.05rem);
   }
 }
 

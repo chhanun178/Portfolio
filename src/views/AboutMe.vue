@@ -115,7 +115,7 @@ onMounted(() => {
 
 .description {
   color: var(--text-secondary-color);
-  font-size: clamp(1.05rem, 1.4vw, 1.22rem);
+  font-size: var(--section-desc-size, 1.05rem);
   font-weight: 450;
   line-height: calc(1.7 * var(--line-height-scale));
   margin: 0;
@@ -276,7 +276,7 @@ onMounted(() => {
   }
 
   .description {
-    font-size: 0.98rem;
+    font-size: var(--section-desc-size, 0.98rem);
     line-height: calc(1.6 * var(--line-height-scale));
   }
 

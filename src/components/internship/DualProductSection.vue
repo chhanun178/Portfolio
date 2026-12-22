@@ -105,7 +105,7 @@ export default {
 }
 
 .product-description {
-  font-size: 1.05rem;
+  font-size: var(--section-desc-size, 1.05rem);
   font-weight: 400;
   line-height: calc(1.6 * var(--line-height-scale));
   color: var(--text-secondary-color, #475569);
@@ -171,7 +171,7 @@ export default {
   }
 
   .product-description {
-    font-size: 1.05rem;
+    font-size: var(--section-desc-size, 1.05rem);
     margin-bottom: 28px;
   }
 }
@@ -197,7 +197,7 @@ export default {
   }
 
   .product-description {
-    font-size: 0.95rem;
+    font-size: var(--section-desc-size, 0.98rem);
     line-height: calc(1.5 * var(--line-height-scale));
     margin-bottom: 22px;
     padding: 0 4px;

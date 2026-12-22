@@ -161,7 +161,7 @@ const submitForm = async () => {
 
 .page-description,
 .description {
-  font-size: 1.05rem;
+  font-size: var(--section-desc-size, 1.05rem);
   text-align: center;
   line-height: calc(1.6 * var(--line-height-scale));
   color: var(--text-secondary-color);

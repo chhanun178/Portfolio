@@ -9,6 +9,13 @@
   --text-secondary-color: rgba(17, 24, 39, var(--text-secondary-opacity));
   --app-letter-spacing: normal;
   --line-height-scale: 1.15;
+  --section-desc-size: 1.05rem;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --section-desc-size: 0.98rem;
+  }
 }
 
 @media (max-width: 1024px) {
