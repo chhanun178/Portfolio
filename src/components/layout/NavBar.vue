@@ -19,13 +19,16 @@
             <span class="theme-knob-gradient" :style="{ background: knobSectionBackground }"></span>
           </span>
         </button>
-        <span v-else-if="!isInternshipPage" class="nav-back-btn nav-music-btn" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-            stroke="currentColor" class="nav-back-icon" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="m9 9 10.5-3m0 6.553v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 1 1-.99-3.467l2.31-.66a2.25 2.25 0 0 0 1.632-2.163Zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 0 1-.99-3.467l2.31-.66A2.25 2.25 0 0 0 9 15.553Z" />
-          </svg>
-        </span>
+        <template v-else-if="!isInternshipPage">
+          <span v-for="icon in activeLeftIcons" :key="icon.id" class="nav-back-btn nav-music-btn" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" :viewBox="icon.viewBox || '0 0 24 24'"
+              stroke-width="1.5" stroke="currentColor" class="nav-back-icon" aria-hidden="true">
+              <path v-for="(pathItem, idx) in icon.paths" :key="idx" stroke-linecap="round" stroke-linejoin="round"
+                :d="typeof pathItem === 'string' ? pathItem : pathItem.d"
+                :stroke-width="typeof pathItem === 'string' ? undefined : pathItem.strokeWidth" />
+            </svg>
+          </span>
+        </template>
         <button v-else type="button" class="nav-back-btn" @click="router.push('/')" aria-label="Back to Portfolio"
           title="Back to Portfolio">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
@@ -106,6 +109,9 @@ import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { isGrayTheme, isDarkMode, toggleTheme, toggleDarkMode } from '@/composables/useTheme';
 import { isKhmer, toggleLanguage, setLanguage, t } from '@/composables/useLanguage';
+import { NAV_LEFT_ICONS } from '@/data/navLeftIcons';
+
+const activeLeftIcons = computed(() => NAV_LEFT_ICONS.filter((icon) => icon.enabled));
 
 const route = useRoute();
 const router = useRouter();
