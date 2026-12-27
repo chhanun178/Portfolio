@@ -392,6 +392,7 @@ html.theme-dark .movie-title,
 html.theme-dark .travel-title,
 html.theme-dark .popup-title,
 html.theme-dark .modal-title,
+html.theme-dark .experience-title,
 html.theme-dark .modal-content h2 {
   color: #f5f5f7 !important;
 }
@@ -408,6 +409,7 @@ html.theme-dark .desc-card-body,
 html.theme-dark .step-desc-text,
 html.theme-dark .creative-desc,
 html.theme-dark .popup-desc,
+html.theme-dark .experience-desc,
 html.theme-dark .modal-content p {
   color: #a1a1a6 !important;
 }
@@ -539,6 +541,18 @@ html.theme-dark .grid-cell {
 
 html.theme-dark .step-svg-icon {
   color: #f5f5f7 !important;
+}
+
+/* Experience Timeline */
+html.theme-dark .timeline-track-line,
+html.theme-dark .mobile-timeline-line {
+  background-color: rgba(245, 245, 247, 0.75) !important;
+}
+
+html.theme-dark .timeline-dot,
+html.theme-dark .mobile-timeline-dot {
+  background-color: #f5f5f7 !important;
+  box-shadow: 0 0 0 4px #000000 !important;
 }
 
 html.theme-dark .marquee-track::before {

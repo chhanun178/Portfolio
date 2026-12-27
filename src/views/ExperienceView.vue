@@ -114,19 +114,6 @@ onUnmounted(() => {
   box-sizing: border-box;
   position: relative;
   overflow-x: clip;
-  background: var(--section-bg-gray);
-}
-
-.viewport-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 85% 65% at 50% 45%,
-      rgba(224, 242, 254, 0.55) 0%,
-      rgba(245, 250, 255, 0.25) 60%,
-      transparent 100%);
-  pointer-events: none;
-  z-index: 0;
 }
 
 .section-content {
