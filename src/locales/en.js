@@ -6,6 +6,7 @@ export default {
     teamprojects: 'Team Projects',
     individualprojects: 'Individual Projects',
     internship: 'Year 4 Internship',
+    experience: 'Experiences',
     certificates: 'Certificates',
     creative: 'Creative Work',
     contact: 'Contact',
@@ -219,6 +220,11 @@ export default {
           'A productivity mobile app for managing daily tasks, setting priorities, and tracking progress with a simple workflow.',
       },
     },
+  },
+  experience: {
+    title: 'Experience',
+    description:
+      'This timeline shows my experience from every aspect of my life, not just from school.',
   },
   certificates: {
     title: 'Certificates',

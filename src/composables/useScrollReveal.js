@@ -23,6 +23,8 @@ const SINGLE_SELECTORS = [
   '.viewport-section .carousel-nav-buttons',
   '.viewport-section .soft-skills-stage',
   '.viewport-section .soft-skills-controls',
+  '.viewport-section .experience-desktop-timeline',
+  '.viewport-section .experience-mobile-timeline',
   '.viewport-section .certificates-stage',
   '.viewport-section .desk-cert-caption',
   '.viewport-section .contact-form > .form-input',

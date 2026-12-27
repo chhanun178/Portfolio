@@ -145,6 +145,7 @@ const SECTION_COLOR_STOPS = {
   softskills: ['#ffe4d6', '#fff8f4'],
   teamprojects: ['#d4f5ee', '#f4fbf9'],
   individualprojects: ['#e7dcff', '#faf7ff'],
+  experience: ['#e0f2fe', '#f5faff'],
   certificates: ['#d8e8ff', '#f3f7ff'],
   creative: ['#ffe0eb', '#fff8fa'],
   contact: ['#f3dcff', '#fcf6ff'],
@@ -258,6 +259,7 @@ const navItems = computed(() => [
   { id: 'teamprojects', label: t.value.nav.teamprojects },
   { id: 'individualprojects', label: t.value.nav.individualprojects },
   { id: 'internship', label: t.value.nav.internship },
+  { id: 'experience', label: t.value.nav.experience },
   { id: 'certificates', label: t.value.nav.certificates },
   { id: 'creative', label: t.value.nav.creative },
   // { id: 'entertainment', label: 'Entertainment' },
@@ -562,7 +564,7 @@ onUnmounted(() => {
   color: #555;
   font-weight: 400;
   font-variation-settings: 'wght' 400;
-  font-size: 0.85rem;
+  font-size: 0.7225rem;
   position: relative;
   display: inline-flex;
   flex-direction: column;

@@ -5,6 +5,7 @@ import SkillsView from './SkillsView.vue';
 import SoftSkillsView from './SoftSkillsView.vue';
 import TeamProjectsView from './TeamProjectsView.vue';
 import IndividualProjectsView from './IndividualProjectsView.vue';
+import ExperienceView from './ExperienceView.vue';
 import CertificatesView from './CertificatesView.vue';
 import CreativeView from './CreativeView.vue';
 import EntertainmentView from './EntertainmentView.vue';
@@ -24,6 +25,7 @@ useScrollReveal();
     <TeamProjectsView id="teamprojects" />
     <IndividualProjectsView id="individualprojects" />
     <FeedCalculatorSection id="internship" />
+    <ExperienceView id="experience" />
     <CertificatesView id="certificates" />
     <CreativeView id="creative" />
     <!-- <EntertainmentView id="entertainment" /> -->
