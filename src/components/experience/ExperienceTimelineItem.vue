@@ -81,7 +81,7 @@ defineProps({
   }
 
   .experience-desc {
-    font-size: 0.94rem;
+    font-size: 0.9425rem;
   }
 }
 </style>

@@ -317,7 +317,7 @@ const isAtEnd = computed(() => !canScrollRight.value);
 .card-caption {
   margin-top: 14px;
   line-height: calc(1.5 * var(--line-height-scale));
-  font-size: 0.95rem;
+  font-size: 0.9875rem;
 }
 
 .caption-title {

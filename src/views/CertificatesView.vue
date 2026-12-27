@@ -599,7 +599,7 @@ const {
 
 .mobile-cert-desc {
   margin: 12px 2px 0;
-  font-size: 0.94rem;
+  font-size: 0.9425rem;
   line-height: calc(1.5 * var(--line-height-scale));
   color: var(--text-secondary-color);
   text-align: left;
