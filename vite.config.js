@@ -11,6 +11,7 @@ export default defineConfig({
     // vueDevTools(),
   ],
   server: {
+    host: true,
     proxy: {
       '/contact': {
         target: 'http://localhost:3000',

@@ -27,6 +27,7 @@
         fetchpriority="high"
         decoding="async"
         @load="onImageLoad"
+        @error="onImageLoad"
       />
     </div>
   </section>
@@ -50,6 +51,10 @@ onMounted(() => {
   isVisible.value = true;
   if (profileImgRef.value?.complete) {
     isImageLoaded.value = true;
+  } else {
+    setTimeout(() => {
+      isImageLoaded.value = true;
+    }, 1000);
   }
 });
 </script>
