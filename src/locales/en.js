@@ -104,6 +104,7 @@ export default {
     'coming-soon': 'Coming Soon',
     'in-development': 'In Development',
     upcoming: 'Upcoming',
+    'personal-use': 'Personal Use',
     closed: 'Closed',
   },
   teamProjects: {
@@ -148,6 +149,11 @@ export default {
         title: 'Gallery Album',
         description:
           'A curated photography gallery web app featuring themed albums, an interactive lightbox viewer, and camera EXIF metadata.',
+      },
+      17: {
+        title: 'CV Studio',
+        description:
+          'A web application for creating, customizing, and exporting clean, modern resumes with live preview.',
       },
       1: {
         title: 'Omnifood',

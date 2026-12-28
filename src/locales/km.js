@@ -104,6 +104,7 @@ export default {
     'coming-soon': 'ឆាប់ៗនេះ',
     'in-development': 'កំពុងអភិវឌ្ឍ',
     upcoming: 'មកដល់ឆាប់ៗ',
+    'personal-use': 'ប្រើប្រាស់ផ្ទាល់ខ្លួន',
     closed: 'បិទដំណើរការ',
   },
   teamProjects: {
@@ -148,6 +149,11 @@ export default {
         title: 'Gallery Album',
         description:
           'Web app កម្រងរូបភាពដែលមាន albums តាមប្រធានបទ lightbox viewer អន្តរកម្ម និងព័ត៌មាន camera EXIF metadata។',
+      },
+      17: {
+        title: 'CV Studio',
+        description:
+          'Web application សម្រាប់បង្កើត រចនា និងទាញយកប្រវត្តិរូបសង្ខេប (CV) ស្អាតៗ ទំនើប និងងាយស្រួលប្រើប្រាស់។',
       },
       1: {
         title: 'Omnifood',

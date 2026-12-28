@@ -55,7 +55,7 @@ const props = defineProps({
     type: String,
     default: '',
     validator: (val) =>
-      ['', 'preview', 'coming-soon', 'closed', 'in-development', 'upcoming'].includes(
+      ['', 'preview', 'coming-soon', 'closed', 'in-development', 'upcoming', 'personal-use'].includes(
         String(val || '')
           .trim()
           .toLowerCase()
@@ -81,6 +81,7 @@ const STATE_CONFIG = computed(() => ({
   'coming-soon': { label: t.value.projectStates['coming-soon'], className: 'coming-soon-btn' },
   'in-development': { label: t.value.projectStates['in-development'], className: 'in-development-btn' },
   upcoming: { label: t.value.projectStates.upcoming, className: 'upcoming-btn' },
+  'personal-use': { label: t.value.projectStates['personal-use'], className: 'coming-soon-btn' },
   closed: { label: t.value.projectStates.closed, className: 'closed-btn' },
 }));
 
@@ -96,7 +97,7 @@ const stateMeta = computed(() => STATE_CONFIG.value[resolvedState.value]);
 <style scoped>
 .project-card {
   background-color: #ffffff;
-  border-radius: 15px;
+  border-radius: 11.25px;
   overflow: hidden;
   display: flex;
   flex-direction: column;

@@ -4,6 +4,17 @@ import { t } from '@/composables/useLanguage';
 export function useIndividualProjects() {
   return computed(() => [
     {
+      id: 17,
+      platform: 'Web',
+      title: t.value.individualProjects.items[17].title,
+      description: t.value.individualProjects.items[17].description,
+      tags: ['Vue.js', 'TypeScript', 'CSS', 'HTML'],
+      githubLink: '#',
+      appLink: '#',
+      state: 'personal-use',
+      image: new URL('../assets/images/cv-studio.png', import.meta.url).href,
+    },
+    {
       id: 10,
       platform: 'Web',
       title: t.value.individualProjects.items[10].title,
