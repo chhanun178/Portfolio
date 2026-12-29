@@ -564,7 +564,7 @@ onUnmounted(() => {
   color: #555;
   font-weight: 400;
   font-variation-settings: 'wght' 400;
-  font-size: 0.7225rem;
+  font-size: 0.79475rem;
   position: relative;
   display: inline-flex;
   flex-direction: column;

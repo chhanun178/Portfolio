@@ -5,9 +5,11 @@ import { safeHtmlDirective } from './utils/sanitize';
 import './assets/css/style.css';
 import { initTheme } from './composables/useTheme';
 import { initLanguage } from './composables/useLanguage';
+import { applyColdBackground } from './components/background/coldBackground';
 
-// Initialize theme and language preferences before rendering
+// Initialize theme, cold background, and language preferences before rendering
 initTheme();
+applyColdBackground();
 initLanguage();
 
 const app = createApp(App);

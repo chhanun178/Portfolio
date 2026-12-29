@@ -14,7 +14,7 @@ export default {
   about: {
     name: 'NOY CHHANUN',
     subtitle:
-      'I am a curious and creative Computer Science student who enjoys building meaningful web and mobile projects, exploring photography, music, and movies, and learning independently.',
+      'I’m a developer who enjoys building things, a creative person with an eye for photography and visual storytelling, and a little weird in my own way. I tend to overthink, notice small details, and get curious about almost anything.',
   },
   skills: {
     title: 'Technical Skills',
