@@ -873,12 +873,16 @@ onUnmounted(() => {
   .mobile-menu-overlay {
     display: block;
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     width: 100%;
-    height: 100dvh;
-    min-height: 100vh;
+    height: 100vh;
+    height: 100lvh;
+    min-height: 100lvh;
     z-index: 95;
-    padding: calc(var(--navbar-height, 48px) + 24px) max(var(--toggle-offset, 14px), env(safe-area-inset-right, 0px)) 40px max(var(--toggle-offset, 14px), env(safe-area-inset-left, 0px));
+    padding: calc(var(--navbar-height, 48px) + 24px) max(var(--toggle-offset, 14px), env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) max(var(--toggle-offset, 14px), env(safe-area-inset-left, 0px));
     background: var(--section-bg-gray, #f5f5f7);
     overflow-y: auto;
     overscroll-behavior: contain;
