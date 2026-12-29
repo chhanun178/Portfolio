@@ -14,6 +14,28 @@ export function isNightTime(date = new Date()) {
   return hour >= 18 || hour < 6;
 }
 
+function syncThemeColorMeta() {
+  if (typeof document === 'undefined') return;
+  const root = document.documentElement;
+  const isDark = root.classList.contains('theme-dark');
+  const isCold = root.classList.contains('has-cold-bg');
+
+  let color = '#f5f5f7';
+  if (isCold) {
+    color = isDark ? '#17212b' : '#e9f1fa';
+  } else if (isDark) {
+    color = '#000000';
+  }
+
+  let meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', color);
+}
+
 function applyThemeClasses() {
   if (typeof document === 'undefined') return;
   const shouldApplyDark = isDarkMode.value && isGrayTheme.value;
@@ -23,6 +45,7 @@ function applyThemeClasses() {
     document.body.classList.toggle('theme-dark', shouldApplyDark);
     document.body.classList.toggle('theme-gray', isGrayTheme.value);
   }
+  syncThemeColorMeta();
 }
 
 export function setDarkMode(dark) {

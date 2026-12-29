@@ -84,7 +84,8 @@ const COLD_BG_CSS = `
   html.has-cold-bg .all-projects-page,
   html.has-cold-bg .internship-page,
   html.has-cold-bg .main-body {
-    background: linear-gradient(180deg, #e7f0fb 0%, #eef5fc 50%, #e4eef9 100%) !important;
+    background-color: #e9f1fa !important;
+    background-image: linear-gradient(180deg, #e7f0fb 0%, #eef5fc 50%, #e4eef9 100%) !important;
     background-attachment: fixed !important;
   }
 
@@ -107,40 +108,43 @@ const COLD_BG_CSS = `
   html.has-cold-bg.theme-dark .all-projects-page,
   html.has-cold-bg.theme-dark .internship-page,
   html.has-cold-bg.theme-dark .main-body {
-    background: linear-gradient(180deg, #151e27 0%, #19232e 50%, #131c25 100%) !important;
+    background-color: #17212b !important;
+    background-image: linear-gradient(180deg, #151e27 0%, #19232e 50%, #131c25 100%) !important;
     background-attachment: fixed !important;
+  }
+
+  @media (max-width: 1024px) {
+    html.has-cold-bg,
+    html.has-cold-bg body,
+    html.has-cold-bg .main-content,
+    html.has-cold-bg .hero-container,
+    html.has-cold-bg .viewport-section,
+    html.has-cold-bg .all-projects-page,
+    html.has-cold-bg .internship-page,
+    html.has-cold-bg .main-body,
+    html.has-cold-bg.theme-dark,
+    html.has-cold-bg.theme-dark body,
+    html.has-cold-bg.theme-dark .main-content,
+    html.has-cold-bg.theme-dark .hero-container,
+    html.has-cold-bg.theme-dark .viewport-section,
+    html.has-cold-bg.theme-dark .all-projects-page,
+    html.has-cold-bg.theme-dark .internship-page,
+    html.has-cold-bg.theme-dark .main-body {
+      background-attachment: scroll !important;
+    }
   }
 
   #${COLD_SNOW_CONTAINER_ID} {
     position: fixed;
-    inset: 0;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
     pointer-events: none;
     z-index: 40;
     overflow: hidden;
-  }
-
-  .cold-snow-track {
-    position: relative;
-    width: 100%;
-    height: 200vh;
-    transform: translate3d(0, var(--snow-scroll-y, 0px), 0);
-    will-change: transform;
-  }
-
-  .cold-snow-layer {
-    position: absolute;
-    left: 0;
-    right: 0;
-    height: 100vh;
-    overflow: hidden;
-  }
-
-  .cold-snow-layer.is-primary {
-    top: 0;
-  }
-
-  .cold-snow-layer.is-clone {
-    top: 100vh;
+    contain: layout style paint;
   }
 
   .cold-snow-particle {
@@ -150,12 +154,9 @@ const COLD_BG_CSS = `
     opacity: var(--snow-opacity, 0.6);
     color: rgba(110, 155, 215, 0.72);
     will-change: transform;
+    backface-visibility: hidden;
     animation: cold-snow-fall var(--snow-duration, 14s) linear infinite;
     animation-delay: var(--snow-delay, 0s);
-  }
-
-  #${COLD_SNOW_CONTAINER_ID}.is-scrolling .cold-snow-particle {
-    animation-play-state: paused !important;
   }
 
   html.theme-dark .cold-snow-particle {
@@ -185,10 +186,10 @@ const COLD_BG_CSS = `
       transform: translate3d(0, -40px, 0) rotate(0deg);
     }
     50% {
-      transform: translate3d(var(--snow-drift, 16px), 52vh, 0) rotate(140deg);
+      transform: translate3d(var(--snow-drift, 16px), 52lvh, 0) rotate(140deg);
     }
     100% {
-      transform: translate3d(0, 108vh, 0) rotate(280deg);
+      transform: translate3d(0, 108lvh, 0) rotate(280deg);
     }
   }
 
@@ -200,9 +201,12 @@ const COLD_BG_CSS = `
   }
 `;
 
-function createSnowLayer(className) {
-  const layer = document.createElement('div');
-  layer.className = `cold-snow-layer ${className}`;
+function mountSnowOverlay() {
+  if (document.getElementById(COLD_SNOW_CONTAINER_ID)) return;
+
+  const container = document.createElement('div');
+  container.id = COLD_SNOW_CONTAINER_ID;
+  container.setAttribute('aria-hidden', 'true');
 
   SNOW_PARTICLES.forEach((p) => {
     const el = document.createElement('span');
@@ -217,59 +221,15 @@ function createSnowLayer(className) {
     if (p.type === 'flake') {
       el.innerHTML = SNOWFLAKE_SVG;
     }
-    layer.appendChild(el);
+    container.appendChild(el);
   });
 
-  return layer;
-}
-
-let scrollStopTimer = null;
-let scrollListenerAttached = false;
-
-function handleSnowScroll() {
-  const container = document.getElementById(COLD_SNOW_CONTAINER_ID);
-  if (!container) return;
-
-  const vh = window.innerHeight || 1;
-  const offset = -((window.scrollY || window.pageYOffset || 0) % vh);
-  container.style.setProperty('--snow-scroll-y', `${offset}px`);
-  container.classList.add('is-scrolling');
-
-  clearTimeout(scrollStopTimer);
-  scrollStopTimer = setTimeout(() => {
-    container.classList.remove('is-scrolling');
-  }, 150);
-}
-
-function mountSnowOverlay() {
-  if (document.getElementById(COLD_SNOW_CONTAINER_ID)) return;
-
-  const container = document.createElement('div');
-  container.id = COLD_SNOW_CONTAINER_ID;
-  container.setAttribute('aria-hidden', 'true');
-
-  const track = document.createElement('div');
-  track.className = 'cold-snow-track';
-  track.appendChild(createSnowLayer('is-primary'));
-  track.appendChild(createSnowLayer('is-clone'));
-  container.appendChild(track);
-
   document.body.appendChild(container);
-
-  if (!scrollListenerAttached) {
-    window.addEventListener('scroll', handleSnowScroll, { passive: true });
-    scrollListenerAttached = true;
-  }
 }
 
 function unmountSnowOverlay() {
   const existing = document.getElementById(COLD_SNOW_CONTAINER_ID);
   if (existing) existing.remove();
-  if (scrollListenerAttached) {
-    window.removeEventListener('scroll', handleSnowScroll);
-    scrollListenerAttached = false;
-  }
-  clearTimeout(scrollStopTimer);
 }
 
 export function applyColdBackground(enabled = ENABLE_COLD_BACKGROUND) {
@@ -277,6 +237,16 @@ export function applyColdBackground(enabled = ENABLE_COLD_BACKGROUND) {
 
   const root = document.documentElement;
   root.classList.toggle('has-cold-bg', Boolean(enabled));
+
+  const isDark = root.classList.contains('theme-dark');
+  const metaColor = enabled ? (isDark ? '#17212b' : '#e9f1fa') : (isDark ? '#000000' : '#f5f5f7');
+  let meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', metaColor);
 
   let styleEl = document.getElementById(COLD_BG_STYLE_ID);
   if (enabled) {
