@@ -59,6 +59,15 @@
   box-sizing: border-box;
 }
 
+a,
+button,
+[role='button'],
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Hide scrollbars across all browsers while retaining scrolling functionality */
 html,
 body,
