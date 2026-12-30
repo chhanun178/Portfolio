@@ -5,7 +5,7 @@
  *   - `true`  -> Apply the cold background & falling snow/snowflakes across the entire application
  *   - `false` -> Use the default portfolio backgrounds
  */
-export const ENABLE_COLD_BACKGROUND = true;
+export const ENABLE_COLD_BACKGROUND = false;
 
 const COLD_BG_STYLE_ID = 'cold-background-style';
 const COLD_SNOW_CONTAINER_ID = 'cold-snow-overlay';

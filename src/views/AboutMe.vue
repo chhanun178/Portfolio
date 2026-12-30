@@ -4,7 +4,8 @@
     <div class="content-wrapper">
       <div
         class="hero-content"
-        :style="heroImageHeight ? { '--hero-image-height': `${heroImageHeight}px` } : undefined"
+        :class="{ 'has-countdown': showCountdown }"
+        :style="showCountdown && heroImageHeight ? { '--hero-image-height': `${heroImageHeight}px` } : undefined"
       >
         <!-- Name on top left -->
         <h1 ref="heroTitleRef" class="title hero-title reveal" :class="{ 'is-revealed': isVisible && isImageLoaded }">
@@ -18,6 +19,7 @@
 
         <!-- Countdown below description -->
         <div
+          v-if="showCountdown"
           class="hero-countdown reveal"
           :class="{ 'is-revealed': isVisible && isImageLoaded }"
           :style="countdownWidth ? { width: `${countdownWidth}px` } : undefined"
@@ -55,6 +57,7 @@ import profileImg from '@/assets/images/IMG_9650.AVIF';
 import { t } from '@/composables/useLanguage';
 
 const TARGET_TIME = new Date(2027, 0, 1, 0, 0, 0).getTime();
+const showCountdown = false; // Set to true to display or false to hide the countdown timer
 
 const isVisible = ref(false);
 const isImageLoaded = ref(false);
@@ -178,13 +181,16 @@ onUnmounted(() => {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: space-between;
-  min-height: var(--hero-image-height, auto);
   text-align: left;
   max-width: 560px;
   width: 100%;
   margin-top: 0;
   margin-left: 0;
+}
+
+.hero-content.has-countdown {
+  justify-content: space-between;
+  min-height: var(--hero-image-height, auto);
 }
 
 .title {
@@ -194,10 +200,15 @@ onUnmounted(() => {
   font-variation-settings: "GRAD" 0;
   font-size: clamp(2.8rem, 5.2vw, 4.8rem);
   font-weight: 700;
-  line-height: 0.85;
+  line-height: calc(1.05 * var(--line-height-scale));
   color: #0f172a;
-  margin: 0;
+  margin: 0 0 1.25rem 0;
   text-align: left;
+}
+
+.hero-content.has-countdown .title {
+  line-height: 0.85;
+  margin-bottom: 0;
 }
 
 .description {
