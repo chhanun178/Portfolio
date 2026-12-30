@@ -281,23 +281,6 @@ onUnmounted(() => {
   min-height: clamp(260px, 38vh, 360px);
 }
 
-.soft-skills-content:has(.push-next-enter-active, .push-next-leave-active, .push-prev-enter-active, .push-prev-leave-active) {
-  -webkit-mask-image: linear-gradient(to right,
-      transparent 0%,
-      rgba(0, 0, 0, 0.4) 3%,
-      #000 8%,
-      #000 92%,
-      rgba(0, 0, 0, 0.4) 97%,
-      transparent 100%);
-  mask-image: linear-gradient(to right,
-      transparent 0%,
-      rgba(0, 0, 0, 0.4) 3%,
-      #000 8%,
-      #000 92%,
-      rgba(0, 0, 0, 0.4) 97%,
-      transparent 100%);
-}
-
 .soft-skill-slide {
   width: 100%;
   max-width: 820px;

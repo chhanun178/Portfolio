@@ -21,7 +21,7 @@
           @mouseleave="onDesktopMouseUp">
           <div ref="desktopTrackRef" class="certificates-track">
             <button v-for="(cert, index) in certificates" :key="cert.title" type="button" class="desk-cert-slide"
-              :class="{ 'is-active': index === activeDesktopIndex }" :style="getSlideStyle(index)"
+              :class="{ 'is-active': index === activeDesktopIndex, 'is-framed': cert.framed }" :style="getSlideStyle(index)"
               :aria-label="index === activeDesktopIndex ? cert.title : `View ${cert.title}`"
               @click="handleDesktopCardClick(index)">
               <img :src="cert.image" :alt="cert.title" class="desk-cert-image" draggable="false" />
@@ -55,7 +55,7 @@
           @scroll.passive="updateScrollButtons">
           <div ref="carouselTrackRef" class="carousel-track">
             <div v-for="cert in certificates" :key="cert.title + '-mobile'" class="carousel-item">
-              <div class="mobile-cert-card">
+              <div class="mobile-cert-card" :class="{ 'is-framed': cert.framed }">
                 <img :src="cert.image" :alt="cert.title" class="mobile-cert-image" draggable="false" />
               </div>
               <p class="mobile-cert-desc">{{ cert.description }}</p>
@@ -128,6 +128,7 @@ const certificates = [
   {
     title: 'Maxwell Leadership Certificate',
     image: maxxwellLeadershipImg,
+    framed: true,
     description:
       'Attended this leadership program to practice communication, teamwork, and personal responsibility alongside peers.',
   },
@@ -426,6 +427,14 @@ const {
   cursor: default;
 }
 
+.desk-cert-slide.is-framed {
+  background: #ffffff;
+  aspect-ratio: 3086 / 2183;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .desk-cert-image {
   width: 100%;
   height: auto;
@@ -587,6 +596,14 @@ const {
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(0, 0, 0, 0.06);
   background: transparent;
+}
+
+.mobile-cert-card.is-framed {
+  background: #ffffff;
+  aspect-ratio: 3086 / 2183;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .mobile-cert-image {
