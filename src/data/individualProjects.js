@@ -15,6 +15,17 @@ export function useIndividualProjects() {
       image: new URL('../assets/images/cv-studio.png', import.meta.url).href,
     },
     {
+      id: 18,
+      platform: 'Web',
+      title: t.value.individualProjects.items[18].title,
+      description: t.value.individualProjects.items[18].description,
+      tags: ['Vue.js', 'JavaScript', 'CSS', 'HTML'],
+      githubLink: '#',
+      appLink: '#',
+      state: 'personal-use',
+      image: new URL('../assets/images/digital-invitation.png', import.meta.url).href,
+    },
+    {
       id: 10,
       platform: 'Web',
       title: t.value.individualProjects.items[10].title,

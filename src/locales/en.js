@@ -155,6 +155,11 @@ export default {
         description:
           'A web application for creating, customizing, and exporting clean, modern resumes with live preview.',
       },
+      18: {
+        title: 'Digital Invitation',
+        description:
+          'An interactive web invitation designed for sharing event details, schedules, maps, and warm wishes online including a management dashboard.',
+      },
       1: {
         title: 'Omnifood',
         description:
