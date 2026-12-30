@@ -6,10 +6,12 @@ import './assets/css/style.css';
 import { initTheme } from './composables/useTheme';
 import { initLanguage } from './composables/useLanguage';
 import { applyColdBackground } from './components/background/coldBackground';
+import { applyMinimalistPatternBackground } from './components/background/minimalistPatternBackground';
 
-// Initialize theme, cold background, and language preferences before rendering
+// Initialize theme, backgrounds, and language preferences before rendering
 initTheme();
 applyColdBackground();
+applyMinimalistPatternBackground();
 initLanguage();
 
 const app = createApp(App);

@@ -19,9 +19,12 @@ function syncThemeColorMeta() {
   const root = document.documentElement;
   const isDark = root.classList.contains('theme-dark');
   const isCold = root.classList.contains('has-cold-bg');
+  const isPattern = root.classList.contains('has-minimalist-pattern');
 
   let color = '#f5f5f7';
-  if (isCold) {
+  if (isPattern) {
+    color = isDark ? '#0c0e11' : '#f8f9f7';
+  } else if (isCold) {
     color = isDark ? '#17212b' : '#e9f1fa';
   } else if (isDark) {
     color = '#000000';

@@ -318,16 +318,19 @@ onUnmounted(() => {
   }
 
   .experience-mobile-timeline {
+    --mobile-timeline-gap: 28px;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: var(--mobile-timeline-gap);
+    padding-bottom: var(--mobile-timeline-gap);
     position: relative;
     padding-inline-start: 28px;
   }
 
   .mobile-timeline-line {
     position: absolute;
-    inset-block: 8px;
+    top: 8px;
+    bottom: 2.5px;
     inset-inline-start: 6px;
     width: 2.5px;
     border-radius: 999px;
@@ -364,7 +367,7 @@ onUnmounted(() => {
   }
 
   .experience-mobile-timeline {
-    gap: 56px;
+    --mobile-timeline-gap: 56px;
   }
 }
 

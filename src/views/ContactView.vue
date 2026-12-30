@@ -179,18 +179,28 @@ const submitForm = async () => {
 .form-input {
   width: 520px;
   max-width: 100%;
-  padding: 0.5rem;
-  border: none;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(17, 24, 39, 0.18);
   border-radius: 8px;
   font-family: inherit;
   font-size: 1rem;
-  background-color: #f9f9f9;
+  color: #111827;
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.05);
   box-sizing: border-box;
   resize: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: #52525b;
 }
 
 .form-input:focus {
   outline: none;
+  border-color: rgba(17, 24, 39, 0.45);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
 }
 
 .form-input:-webkit-autofill,

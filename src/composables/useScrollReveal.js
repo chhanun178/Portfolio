@@ -124,6 +124,17 @@ export function useScrollReveal() {
           observer.unobserve(controls);
         }
       }
+
+      // Reveal Contact social icons immediately after the Send Message button
+      if (entry.target.matches('.contact-form > button')) {
+        const socialLinks = entry.target
+          .closest('.viewport-section')
+          ?.querySelector('.social-links');
+        if (socialLinks && !socialLinks.classList.contains('is-revealed')) {
+          revealElement(socialLinks, index + 1);
+          observer.unobserve(socialLinks);
+        }
+      }
     });
   };
 

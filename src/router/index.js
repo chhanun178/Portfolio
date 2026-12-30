@@ -6,8 +6,8 @@ import authState from '@/utils/auth';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
-  scrollBehavior(to) {
-    if (to.hash) {
+  scrollBehavior(to, from) {
+    if (to.hash && from.name) {
       return { el: to.hash, behavior: 'smooth' };
     }
     return { top: 0 };

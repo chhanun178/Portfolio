@@ -91,7 +91,7 @@
     </nav>
 
     <!-- Mobile & Tablet Fade-Down Navigation Menu -->
-    <div class="mobile-menu-overlay" :class="{ 'is-open': isMenuOpen }" :aria-hidden="!isMenuOpen"
+    <div class="mobile-menu-overlay" :class="{ 'is-open': isMenuOpen }" :inert="!isMenuOpen"
       @click.self="closeMenu">
       <nav class="mobile-menu-nav" :style="{ '--item-count': navItems.length }" aria-label="Mobile Navigation">
         <a v-for="(item, index) in navItems" :key="item.id" :href="`#${item.id}`" class="mobile-menu-item"
@@ -278,10 +278,66 @@ const closeMenu = () => {
 let isNavClicking = false;
 let navClickTimer = null;
 
+let scrollAnimId = null;
+
+const cancelSmoothScroll = () => {
+  if (scrollAnimId !== null) {
+    cancelAnimationFrame(scrollAnimId);
+    scrollAnimId = null;
+  }
+};
+
+const animateScrollTo = (targetY) => {
+  cancelSmoothScroll();
+  const startY = window.scrollY || window.pageYOffset || 0;
+  const clampedTarget = Math.max(0, Math.ceil(targetY));
+  const delta = clampedTarget - startY;
+
+  if (Math.abs(delta) < 2) {
+    isNavClicking = false;
+    return 0;
+  }
+
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReducedMotion) {
+    window.scrollTo({ top: clampedTarget, behavior: 'auto' });
+    isNavClicking = false;
+    return 0;
+  }
+
+  const duration = Math.min(1800, Math.max(950, Math.abs(delta) * 0.45));
+  const startTime = performance.now();
+
+  const easeInOutCubic = (t) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  const step = (now) => {
+    const elapsed = now - startTime;
+    const progress = Math.min(1, elapsed / duration);
+    const currentY = startY + delta * easeInOutCubic(progress);
+    window.scrollTo({ top: currentY, behavior: 'instant' });
+
+    if (progress < 1) {
+      scrollAnimId = requestAnimationFrame(step);
+    } else {
+      scrollAnimId = null;
+      clearTimeout(navClickTimer);
+      navClickTimer = setTimeout(() => {
+        isNavClicking = false;
+      }, 120);
+    }
+  };
+
+  scrollAnimId = requestAnimationFrame(step);
+  return duration;
+};
+
 const scrollToSection = (id) => {
   if (id === 'about') {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    return;
+    return animateScrollTo(0);
   }
   const targetEl = document.getElementById(id);
   if (targetEl) {
@@ -289,8 +345,9 @@ const scrollToSection = (id) => {
     const navHeight = navEl ? navEl.offsetHeight : (window.innerWidth <= 1024 ? 48 : 44);
     const targetTop =
       targetEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - navHeight;
-    window.scrollTo({ top: Math.ceil(targetTop), behavior: 'smooth' });
+    return animateScrollTo(targetTop);
   }
+  return 0;
 };
 
 const selectNav = (id, event) => {
@@ -307,17 +364,15 @@ const selectNav = (id, event) => {
 
   isNavClicking = true;
   clearTimeout(navClickTimer);
-  navClickTimer = setTimeout(() => {
-    isNavClicking = false;
-  }, 1000);
 
-  if (window.history.pushState) {
-    window.history.pushState(null, '', `#${id}`);
-  } else {
-    window.location.hash = `#${id}`;
+  if (window.location.hash && window.history.replaceState) {
+    window.history.replaceState(null, '', window.location.pathname);
   }
 
-  scrollToSection(id);
+  const duration = scrollToSection(id);
+  navClickTimer = setTimeout(() => {
+    isNavClicking = false;
+  }, Math.max(1000, duration + 150));
 };
 
 let scrollHandler = null;
@@ -330,6 +385,7 @@ const getSections = () => {
 };
 
 const cancelNavClick = () => {
+  cancelSmoothScroll();
   if (isNavClicking) {
     isNavClicking = false;
     clearTimeout(navClickTimer);
@@ -337,6 +393,7 @@ const cancelNavClick = () => {
 };
 
 const onScrollEnd = () => {
+  if (scrollAnimId !== null) return;
   if (isNavClicking) {
     isNavClicking = false;
     clearTimeout(navClickTimer);
@@ -459,10 +516,16 @@ onMounted(async () => {
   document.addEventListener('fullscreenchange', handleFullscreenChange);
   window.addEventListener('resize', handleFullscreenChange);
 
-  const hash = window.location.hash.replace('#', '');
-  const currentScroll = window.scrollY || document.documentElement.scrollTop || 0;
-  if (hash && currentScroll > 120 && navItems.value.some((item) => item.id === hash)) {
-    activeSection.value = hash;
+  if ('scrollRestoration' in window.history) {
+    window.history.scrollRestoration = 'manual';
+  }
+
+  if (route.path === '/') {
+    if (window.location.hash && window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+    activeSection.value = 'about';
+    window.scrollTo({ top: 0, behavior: 'auto' });
   } else {
     activeSection.value = 'about';
   }
@@ -482,6 +545,7 @@ onMounted(async () => {
 });
 
 onUnmounted(() => {
+  cancelSmoothScroll();
   setBodyScrollLocked(false);
   if (scrollHandler) {
     window.removeEventListener('scroll', scrollHandler);
