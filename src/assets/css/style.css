@@ -5,7 +5,7 @@
   --hero-padding-top: 0.75rem;
   --section-bg-gray: #f5f5f7;
   /* Clean, modern gray background color for all sections */
-  --text-secondary-opacity: 0.72;
+  --text-secondary-opacity: 0.82;
   --text-secondary-color: rgba(17, 24, 39, var(--text-secondary-opacity));
   --app-letter-spacing: normal;
   --line-height-scale: 1.15;

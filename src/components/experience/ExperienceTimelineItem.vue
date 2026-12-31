@@ -27,10 +27,11 @@ defineProps({
 .experience-tag {
   display: inline-block;
   font-size: 0.78rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
-  color: #0071e3;
-  line-height: 1.3;
+  text-transform: uppercase;
+  color: #4b5563;
+  line-height: calc(1.4 * var(--line-height-scale, 1.15));
 }
 
 .experience-title {
@@ -44,13 +45,13 @@ defineProps({
 
 .experience-desc {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.9875rem;
   color: var(--text-secondary-color);
   line-height: calc(1.5 * var(--line-height-scale, 1.15));
 }
 
 :global(html.theme-dark) .experience-tag {
-  color: #4da3ff;
+  color: #a1a1a6;
 }
 
 :global(html.theme-dark) .experience-title {
@@ -65,10 +66,6 @@ defineProps({
   .experience-title {
     font-size: 0.98rem;
   }
-
-  .experience-desc {
-    font-size: 0.86rem;
-  }
 }
 
 @media (max-width: 768px) {
@@ -78,10 +75,6 @@ defineProps({
 
   .experience-title {
     font-size: 1.02rem;
-  }
-
-  .experience-desc {
-    font-size: 0.9425rem;
   }
 }
 </style>

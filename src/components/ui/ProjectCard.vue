@@ -146,7 +146,7 @@ const stateMeta = computed(() => STATE_CONFIG.value[resolvedState.value]);
 .card-platform-tag {
   display: inline-block;
   align-self: flex-start;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -166,7 +166,7 @@ const stateMeta = computed(() => STATE_CONFIG.value[resolvedState.value]);
 }
 
 .card-description {
-  font-size: 0.9rem;
+  font-size: 0.9875rem;
   color: #111;
   line-height: calc(1.5 * var(--line-height-scale));
   margin: 0 0 12px 0;
@@ -228,5 +228,11 @@ const stateMeta = computed(() => STATE_CONFIG.value[resolvedState.value]);
   background-color: #e5e7eb;
   color: #4b5563;
   cursor: default;
+}
+
+@media (max-width: 768px) {
+  .card-platform-tag {
+    font-size: 0.8rem;
+  }
 }
 </style>
