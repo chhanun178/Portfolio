@@ -9,7 +9,7 @@
         </a>
       </div>
 
-      <!-- Top-Left Action: Theme Switcher (or Music Icon when hidden, or Back to Portfolio on internship page) -->
+      <!-- Top-Left Action: Theme Switcher (or Left Icon when hidden) -->
       <div class="nav-actions">
         <button v-if="!isInternshipPage && showGradientToggle" type="button" class="theme-toggle"
           :class="{ 'is-gray': isGrayTheme }" role="switch" :aria-checked="isGrayTheme" @click="handleToggleClick"
@@ -19,7 +19,7 @@
             <span class="theme-knob-gradient" :style="{ background: knobSectionBackground }"></span>
           </span>
         </button>
-        <template v-else-if="!isInternshipPage">
+        <template v-else>
           <span v-for="icon in activeLeftIcons" :key="icon.id" class="nav-back-btn nav-music-btn" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" :viewBox="icon.viewBox || '0 0 24 24'"
               stroke-width="1.5" stroke="currentColor" class="nav-back-icon" aria-hidden="true">
@@ -29,14 +29,6 @@
             </svg>
           </span>
         </template>
-        <button v-else type="button" class="nav-back-btn" @click="router.push('/')" aria-label="Back to Portfolio"
-          title="Back to Portfolio">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-            stroke="currentColor" class="nav-back-icon" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
-          </svg>
-        </button>
       </div>
       <!-- Top-Right Actions: Dark/Light Mode Toggle, Language Switcher & Mobile/Tablet Menu Icon -->
       <div class="nav-lang-actions">

@@ -119,11 +119,11 @@ import { t } from '@/composables/useLanguage';
 }
 
 .feed-preview-container :deep(.classic-device-frame.is-mobile) {
-  width: clamp(72px, 17vw, 175px);
+  width: clamp(64.8px, 15.3vw, 157.5px);
 }
 
 .feed-preview-container :deep(.classic-device-frame.is-desktop) {
-  width: clamp(220px, 64vw, 720px);
+  width: clamp(198px, 57.6vw, 648px);
 }
 
 @media (max-width: 1024px) {
@@ -133,11 +133,11 @@ import { t } from '@/composables/useLanguage';
   }
 
   .feed-preview-container :deep(.classic-device-frame.is-mobile) {
-    width: clamp(64px, 16.5vw, 160px);
+    width: clamp(57.6px, 14.85vw, 144px);
   }
 
   .feed-preview-container :deep(.classic-device-frame.is-desktop) {
-    width: clamp(205px, 66vw, 640px);
+    width: clamp(184.5px, 59.4vw, 576px);
   }
 }
 
@@ -159,11 +159,11 @@ import { t } from '@/composables/useLanguage';
 
 @media (max-width: 360px) {
   .feed-preview-container :deep(.classic-device-frame.is-mobile) {
-    width: 58px;
+    width: 52.2px;
   }
 
   .feed-preview-container :deep(.classic-device-frame.is-desktop) {
-    width: 215px;
+    width: 193.5px;
   }
 }
 </style>

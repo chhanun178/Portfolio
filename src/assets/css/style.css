@@ -19,6 +19,7 @@
 
   .viewport-section .page-title,
   .all-projects-page .page-title,
+  .internship-page .section-title,
   .hero-container .title {
     font-size: 30px !important;
   }

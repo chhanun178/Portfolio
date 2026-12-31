@@ -197,8 +197,8 @@ export default {
   }
 
   .product-description {
-    font-size: var(--section-desc-size, 0.98rem);
-    line-height: calc(1.5 * var(--line-height-scale));
+    font-size: var(--section-desc-size, 1.05rem);
+    line-height: calc(1.6 * var(--line-height-scale));
     margin-bottom: 22px;
     padding: 0 4px;
   }

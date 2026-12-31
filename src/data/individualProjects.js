@@ -44,7 +44,7 @@ export function useIndividualProjects() {
       tags: ['JavaScript', 'HTML', 'CSS'],
       githubLink: '#',
       appLink: '#',
-      state: 'upcoming',
+      state: 'none',
       image: new URL('../assets/images/guess-my-number.jpg', import.meta.url).href,
     },
     {
@@ -55,7 +55,7 @@ export function useIndividualProjects() {
       tags: ['JavaScript', 'HTML', 'CSS'],
       githubLink: '#',
       appLink: '#',
-      state: 'coming-soon',
+      state: 'none',
       image: new URL('../assets/images/dice-rolling.PNG', import.meta.url).href,
     },
     {
@@ -66,7 +66,7 @@ export function useIndividualProjects() {
       tags: ['JavaScript', 'CSS', 'HTML'],
       githubLink: '#',
       appLink: '#',
-      state: 'coming-soon',
+      state: 'none',
       image: new URL('../assets/images/omnifood-project.png', import.meta.url).href,
     },
     {
@@ -77,7 +77,7 @@ export function useIndividualProjects() {
       tags: ['JavaScript', 'CSS', 'HTML'],
       githubLink: '#',
       appLink: '#',
-      state: 'coming-soon',
+      state: 'none',
       image: new URL('../assets/images/bankist_app.png', import.meta.url).href,
     },
     {
@@ -88,7 +88,7 @@ export function useIndividualProjects() {
       tags: ['JavaScript', 'HTML', 'CSS'],
       githubLink: '#',
       appLink: '#',
-      state: 'coming-soon',
+      state: 'none',
       image: new URL('../assets/images/bankist.png', import.meta.url).href,
     },
     {
@@ -133,7 +133,7 @@ export function useIndividualProjects() {
       tags: ['Vue.js', 'JavaScript', 'CSS', 'HTML'],
       githubLink: '#',
       appLink: '#',
-      state: 'coming-soon',
+      state: 'none',
       image: new URL('../assets/images/learning-resource-app.png', import.meta.url).href,
     },
     {
@@ -144,7 +144,7 @@ export function useIndividualProjects() {
       tags: ['Vue.js', 'Firebase', 'HTML', 'CSS'],
       githubLink: '#',
       appLink: '#',
-      state: 'coming-soon',
+      state: 'none',
       image: new URL('../assets/images/apple-store.png', import.meta.url).href,
     },
     // {

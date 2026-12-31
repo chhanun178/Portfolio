@@ -555,9 +555,10 @@ export default {
 
 /* Main Layout */
 .main-body {
+  width: 100%;
   max-width: 1100px;
   margin: 0 auto;
-  padding: 32px var(--page-pad-x, 16px) 64px;
+  padding: 32px 0 64px;
   display: flex;
   flex-direction: column;
   gap: 96px;
@@ -730,11 +731,12 @@ export default {
 }
 
 .section-kicker {
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  color: var(--text-secondary-color, #475569);
+  color: #4b5563;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
+  line-height: calc(1.4 * var(--line-height-scale));
 }
 
 .section-title {
@@ -745,8 +747,8 @@ export default {
 }
 
 .section-subtitle-text {
-  font-size: 1.05rem;
-  color: var(--text-desc, #475569);
+  font-size: var(--section-desc-size, 1.05rem);
+  color: var(--text-secondary-color);
   max-width: 750px;
   line-height: calc(1.6 * var(--line-height-scale));
   margin: 0;
@@ -754,9 +756,9 @@ export default {
 
 /* Overview Text */
 .overview-text {
-  font-size: 1.05rem;
-  line-height: calc(2 * var(--line-height-scale));
-  color: var(--text-desc, #475569);
+  font-size: var(--section-desc-size, 1.05rem);
+  line-height: calc(1.6 * var(--line-height-scale));
+  color: var(--text-secondary-color);
   margin: 0;
 }
 
@@ -1041,19 +1043,19 @@ export default {
 
 .step-body-text {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 0.9875rem;
   line-height: calc(1.5 * var(--line-height-scale));
-  color: var(--text-desc, #475569);
+  color: var(--text-secondary-color);
 }
 
 .step-bold-title {
   font-weight: 600;
-  color: #0f172a;
+  color: #111827;
 }
 
 .step-desc-text {
   font-weight: 400;
-  color: var(--text-desc, #475569);
+  color: var(--text-secondary-color);
 }
 
 .step-links-group {
@@ -1304,12 +1306,12 @@ export default {
 /* Responsive Breakpoints */
 @media (max-width: 900px) {
   .main-body {
-    padding: 24px var(--page-pad-x, 16px) 50px;
+    padding: 24px 0 50px;
     gap: 128px;
   }
 
   .section-title {
-    font-size: 1.75rem;
+    font-size: 30px;
   }
 
   .features-header-row,

@@ -268,6 +268,7 @@ const PATTERN_CSS = `
   html.has-minimalist-pattern .viewport-section,
   html.has-minimalist-pattern .all-projects-page,
   html.has-minimalist-pattern .internship-page,
+  html.has-minimalist-pattern .tech-template-container,
   html.has-minimalist-pattern .main-body {
     background: transparent !important;
     background-color: transparent !important;

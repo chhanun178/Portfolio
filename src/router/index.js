@@ -8,7 +8,9 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   scrollBehavior(to, from) {
     if (to.hash && from.name) {
-      return { el: to.hash, behavior: 'smooth' };
+      const navEl = typeof document !== 'undefined' ? document.querySelector('.navbar') : null;
+      const navHeight = navEl ? navEl.offsetHeight : (window.innerWidth <= 1024 ? 48 : 44);
+      return { el: to.hash, top: navHeight, behavior: 'instant' };
     }
     return { top: 0 };
   },

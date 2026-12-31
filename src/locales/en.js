@@ -158,7 +158,7 @@ export default {
       18: {
         title: 'Digital Invitation',
         description:
-          'An interactive web invitation designed for sharing event details, schedules, maps, and warm wishes online including a management dashboard.',
+          'An interactive web invitation for sharing event details, schedules, and wishes with a dashboard.',
       },
       1: {
         title: 'Omnifood',
@@ -178,12 +178,12 @@ export default {
       8: {
         title: 'Bankist Web',
         description:
-          'A modern digital banking landing page featuring smooth scrolling, tabbed operations, lazy-loaded visuals, and interactive testimonials.',
+          'A modern banking landing page with smooth scrolling, tabbed sections, and interactive sliders.',
       },
       11: {
         title: 'Bankist App',
         description:
-          'An interactive financial dashboard featuring balance summaries, transaction history, cashflow tracking, loan calculations, and account login.',
+          'An interactive banking dashboard for tracking balances, transactions, transfers, and loans.',
       },
       9: {
         title: 'Learning English',

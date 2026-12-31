@@ -19,13 +19,13 @@ export const feedCalculatorData = {
   dualProductSection: {
     title: 'Smart Feed Formulation Calculator',
     description:
-      'Combining an offline mobile optimization solver and a centralized web analytics dashboard for real-time cost and nutrition tracking.',
+      'A system with combination of a web app and mobile app, both connected to one single backend app.',
     mobileImage: '/images/feed-calculator/calculator-mobile.png',
     webImage: '/images/feed-calculator/dashboard.png',
   },
 
   overview:
-    'The Smart Feed Formulation Calculator (SFFC) is a full-stack, cross-platform agricultural platform engineered to automate stage-specific livestock feed formulation and cost-savings analysis using locally sourced ingredients. Built on a decoupled architecture, the system pairs a Flutter (Dart) mobile client for iOS and Android with a Vue.js administrative web portal, both communicating via RESTful HTTP APIs with a modular NestJS (TypeScript) backend backed by PostgreSQL. The backend implements a Controller-Service-Model pattern with role-based access control (RBAC) and token-based authentication to isolate administrative CRUD operations—covering livestock profiles, growth stages, 40+ local ingredients, and a reactive Formula Builder—from farmer-facing mobile workflows. On the client side, the Flutter application leverages provider-based state management, English-Khmer localization (l10n), and automated calculation logic to synchronize global nutritional standards while supporting user-specific local market price overrides and real-time savings tracking against commercial feed benchmarks.',
+    'The Smart Feed Formulation Calculator (SFFC) is a full-stack agricultural platform that automates stage-specific livestock feed formulation and cost analysis using locally sourced ingredients. It pairs a Flutter mobile app and a Vue.js admin portal with a NestJS and PostgreSQL backend featuring role-based access control to manage livestock profiles, 40+ local ingredients, and a reactive Formula Builder. On mobile, it supports English-Khmer localization, local market price overrides, and real-time savings tracking against commercial feed.',
 
   problemStatement: {
     title: 'The Feed Cost Challenge',

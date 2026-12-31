@@ -158,7 +158,7 @@ export default {
       18: {
         title: 'Digital Invitation',
         description:
-          'ធៀបអញ្ជើញឌីជីថលអន្តរកម្មលើគេហទំព័រ សម្រាប់ចែករំលែកព័ត៌មានកម្មវិធី កាលវិភាគ ផែនទី និងពាក្យជូនពរតាមអ៊ីនធឺណិត។',
+          'ធៀបអញ្ជើញឌីជីថលលើគេហទំព័រ សម្រាប់ចែករំលែកព័ត៌មានកម្មវិធី កាលវិភាគ និងពាក្យជូនពរ។',
       },
       1: {
         title: 'Omnifood',
@@ -178,12 +178,12 @@ export default {
       8: {
         title: 'Bankist Web',
         description:
-          'ទំព័រ landing page ធនាគារឌីជីថលទំនើប ដែលមាន smooth scrolling, tabbed operations, lazy-loaded visuals និង testimonials អន្តរកម្ម។',
+          'ទំព័រ landing page ធនាគារទំនើប ដែលមាន smooth scrolling, tabbed sections និង slider អន្តរកម្ម។',
       },
       11: {
         title: 'Bankist App',
         description:
-          'Banking dashboard អន្តរកម្មដែលមានការសង្ខេបសមតុល្យ ប្រវត្តិប្រតិបត្តិការ ការផ្ទេរប្រាក់ ការស្នើកម្ចី និងការចូលគណនី។',
+          'Banking dashboard សម្រាប់តាមដានសមតុល្យ ប្រតិបត្តិការ ការផ្ទេរប្រាក់ និងការស្នើកម្ចី។',
       },
       9: {
         title: 'Learning English',

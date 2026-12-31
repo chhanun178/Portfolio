@@ -16,7 +16,7 @@
         @click="(e) => { e.stopPropagation(); if (!hasValidLink) e.preventDefault(); }">
         {{ stateMeta.label }}
       </a>
-      <span v-else class="card-action-btn" :class="stateMeta.className" aria-disabled="true">
+      <span v-else-if="resolvedState !== 'none'" class="card-action-btn" :class="stateMeta.className" aria-disabled="true">
         {{ stateMeta.label }}
       </span>
     </div>
@@ -55,7 +55,7 @@ const props = defineProps({
     type: String,
     default: '',
     validator: (val) =>
-      ['', 'preview', 'coming-soon', 'closed', 'in-development', 'upcoming', 'personal-use'].includes(
+      ['', 'none', 'preview', 'coming-soon', 'closed', 'in-development', 'upcoming', 'personal-use'].includes(
         String(val || '')
           .trim()
           .toLowerCase()
@@ -88,6 +88,7 @@ const STATE_CONFIG = computed(() => ({
 const hasValidLink = computed(() => Boolean(props.appLink && props.appLink !== '#'));
 const resolvedState = computed(() => {
   const normalized = normalizeState(props.state);
+  if (normalized === 'none') return 'none';
   if (normalized && STATE_CONFIG.value[normalized]) return normalized;
   return hasValidLink.value ? 'preview' : 'coming-soon';
 });

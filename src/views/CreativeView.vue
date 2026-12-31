@@ -498,7 +498,7 @@ onUnmounted(() => {
 }
 
 .carousel-nav-row {
-  display: flex;
+  display: none;
   justify-content: flex-end;
   align-items: center;
   gap: 12px;

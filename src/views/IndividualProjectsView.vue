@@ -1,16 +1,7 @@
 <template>
   <section class="viewport-section">
     <div class="content-wrapper">
-      <div class="section-header-row">
-        <h1 class="page-title">{{ t.individualProjects.title }}</h1>
-        <router-link to="/individual-projects" class="show-all-link">
-          <span class="show-all-text">{{ t.individualProjects.showAll || 'Show All' }}</span>
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
-            stroke="currentColor" class="show-all-icon" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-          </svg>
-        </router-link>
-      </div>
+      <h1 class="page-title">{{ t.individualProjects.title }}</h1>
       <p class="page-description">
         {{ t.individualProjects.description }}
       </p>
@@ -19,11 +10,21 @@
         @mousedown="handleMouseDown" @mousemove="handleMouseMove" @mouseleave="handleMouseLeave"
         @scroll.passive="updateScrollButtons">
         <div ref="carouselTrackRef" class="carousel-track">
-          <div v-for="project in teamProjects" :key="project.id" class="carousel-item">
+          <div v-for="project in visibleProjects" :key="project.id" class="carousel-item">
             <div class="project-card-link">
               <ProjectCard :title="project.title" :description="project.description" :image="project.image"
                 :app-link="project.appLink" :state="project.state" :platform="project.platform" />
             </div>
+          </div>
+
+          <div v-if="allProjects.length > 6" class="carousel-item show-all-item">
+            <router-link to="/individual-projects" class="show-all-link">
+              <span class="show-all-text">{{ t.individualProjects.showAll || 'Show All' }}</span>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                stroke="currentColor" class="show-all-icon" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </router-link>
           </div>
         </div>
       </div>
@@ -47,12 +48,14 @@
 </template>
 
 <script setup>
+import { computed } from 'vue';
 import ProjectCard from '../components/ui/ProjectCard.vue';
 import { useCardCarousel } from '@/composables/useCardCarousel';
 import { useIndividualProjects } from '@/data/individualProjects';
 import { t } from '@/composables/useLanguage';
 
-const teamProjects = useIndividualProjects();
+const allProjects = useIndividualProjects();
+const visibleProjects = computed(() => allProjects.value.slice(0, 6));
 
 const {
   containerRef: carouselContainerRef,
@@ -89,20 +92,20 @@ const {
   width: 100%;
 }
 
-.section-header-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  margin-bottom: 8px;
-}
-
 .page-title {
   font-size: 40px;
   font-weight: 600;
   text-align: left;
   margin-top: 0;
-  margin-bottom: 0;
+  margin-bottom: 8px;
+}
+
+.carousel-item.show-all-item {
+  width: 164px;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
 }
 
 .show-all-link {
@@ -116,14 +119,7 @@ const {
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
-  margin-left: auto;
   transition: opacity 0.2s ease;
-}
-
-@media (min-width: 1025px) {
-  .show-all-link {
-    margin-right: -40px;
-  }
 }
 
 .show-all-text {
@@ -344,12 +340,6 @@ const {
 
   .carousel-track {
     padding: 0 16px;
-  }
-}
-
-@media (max-width: 767px) {
-  .show-all-link {
-    display: none;
   }
 }
 
