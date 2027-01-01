@@ -135,6 +135,21 @@ export function useScrollReveal() {
           observer.unobserve(socialLinks);
         }
       }
+
+      // On mobile & tablet, reveal Year 4 Internship buttons at the same time as the content
+      if (
+        window.innerWidth <= 1024 &&
+        (entry.target.classList.contains('product-image-stage') ||
+          entry.target.classList.contains('product-description'))
+      ) {
+        const learnMoreWrap = entry.target
+          .closest('.feed-preview-section')
+          ?.querySelector('.learn-more-wrap');
+        if (learnMoreWrap && !learnMoreWrap.classList.contains('is-revealed')) {
+          revealElement(learnMoreWrap, index);
+          observer.unobserve(learnMoreWrap);
+        }
+      }
     });
   };
 

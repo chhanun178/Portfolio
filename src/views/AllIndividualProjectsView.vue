@@ -180,7 +180,7 @@ onMounted(() => {
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 600px) {
   .all-projects-page {
     padding: 32px 16px 64px;
   }
