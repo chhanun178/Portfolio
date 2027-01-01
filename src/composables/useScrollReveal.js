@@ -136,11 +136,10 @@ export function useScrollReveal() {
         }
       }
 
-      // On mobile & tablet, reveal Year 4 Internship buttons at the same time as the content
+      // On mobile & tablet, reveal Year 4 Internship buttons with the description right above them
       if (
         window.innerWidth <= 1024 &&
-        (entry.target.classList.contains('product-image-stage') ||
-          entry.target.classList.contains('product-description'))
+        entry.target.classList.contains('product-description')
       ) {
         const learnMoreWrap = entry.target
           .closest('.feed-preview-section')
