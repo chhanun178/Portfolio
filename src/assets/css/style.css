@@ -668,3 +668,87 @@ html.theme-dark .form-input:-webkit-autofill:active {
     animation-delay: var(--reveal-delay), var(--reveal-delay);
   }
 }
+
+/* ==========================================================================
+   Global Slow Image Loading Skeleton (Day: Soft White | Night: Dark Gray)
+   ========================================================================== */
+@keyframes img-skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+img.is-img-loading {
+  opacity: 0 !important;
+}
+
+img.is-img-loaded {
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.has-img-skeleton {
+  position: relative;
+}
+
+.has-img-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 3;
+  pointer-events: none;
+  background-color: #f2f3f5;
+  background-image: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  background-size: 220% 100%;
+  animation: img-skeleton-shimmer 1.45s ease-in-out infinite;
+}
+
+img.is-img-skeleton-self {
+  opacity: 1 !important;
+  color: transparent;
+  background-color: #f2f3f5;
+  background-image: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  background-size: 220% 100%;
+  animation: img-skeleton-shimmer 1.45s ease-in-out infinite;
+}
+
+html.theme-dark .card-image-area {
+  background-color: #242426 !important;
+}
+
+html.theme-dark .has-img-skeleton::after,
+html.theme-dark img.is-img-skeleton-self {
+  background-color: #242426 !important;
+  background-image: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-img-skeleton::after,
+  img.is-img-skeleton-self {
+    animation: none;
+    background-image: none;
+  }
+
+  img.is-img-loaded {
+    transition: none;
+  }
+}

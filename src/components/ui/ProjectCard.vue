@@ -110,9 +110,10 @@ const stateMeta = computed(() => STATE_CONFIG.value[resolvedState.value]);
 }
 
 .card-image-area {
+  position: relative;
   aspect-ratio: 16 / 9;
   height: auto;
-  background-color: #d69eff;
+  background-color: #f2f3f5;
   display: flex;
   align-items: center;
   justify-content: center;

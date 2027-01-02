@@ -34,7 +34,7 @@
     </div>
 
     <!-- Profile image aligned side-by-side on desktop, top-centered on mobile -->
-    <div class="hero-image-wrapper reveal" :class="{ 'is-revealed': isVisible && isImageLoaded }">
+    <div class="hero-image-wrapper reveal" :class="{ 'is-revealed': isVisible }">
       <img
         ref="profileImgRef"
         :src="profileImg"
