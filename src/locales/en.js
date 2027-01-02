@@ -233,7 +233,7 @@ export default {
     },
   },
   experience: {
-    title: 'Experience',
+    title: 'Experiences',
     description:
       'This timeline shows my experience from every aspect of my life, not just from school.',
   },
