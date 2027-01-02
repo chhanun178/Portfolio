@@ -93,6 +93,7 @@ import maxxwellLeadershipImg from '@/assets/certificates/maxxwell_leadership.JPG
 import javascriptImg from '@/assets/certificates/javascript.jpg';
 import vuejsImg from '@/assets/certificates/vuejs.jpg';
 import flutterDartImg from '@/assets/certificates/flutter-dart.jpg';
+import englishImg from '@/assets/certificates/english.AVIF';
 
 const certificates = [
   {
@@ -131,6 +132,12 @@ const certificates = [
     framed: true,
     description:
       'Attended this leadership program to practice communication, teamwork, and personal responsibility alongside peers.',
+  },
+  {
+    title: 'English for Everyone Level 4 Certificate',
+    image: englishImg,
+    description:
+      'Completed the English for Everyone Level 4 program at Feynman Cambodia to strengthen grammar, reading, and everyday communication skills.',
   },
 ];
 

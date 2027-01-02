@@ -106,7 +106,7 @@ const stateMeta = computed(() => STATE_CONFIG.value[resolvedState.value]);
   height: 100%;
 
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(0, 0, 0, 0.06);
-  transition: box-shadow 0.28s ease;
+  transition: box-shadow 0.42s ease;
 }
 
 .card-image-area {

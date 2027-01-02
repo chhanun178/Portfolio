@@ -25,10 +25,16 @@
       </form>
 
       <div class="social-links" aria-label="Social accounts">
-        <a v-for="social in socialLinks" :key="social.name" :href="social.url" target="_blank"
-          rel="noopener noreferrer" class="social-link-btn" :aria-label="social.name" :title="social.name">
-          <img :src="social.icon" :alt="social.name" class="social-link-icon" :class="social.iconClass" />
-        </a>
+        <template v-for="social in socialLinks" :key="social.name">
+          <span v-if="social.disabled" class="social-link-btn is-disabled" aria-disabled="true"
+            :aria-label="`${social.name} (unavailable)`" :title="social.name">
+            <img :src="social.icon" :alt="social.name" class="social-link-icon" :class="social.iconClass" />
+          </span>
+          <a v-else :href="social.url" target="_blank" rel="noopener noreferrer" class="social-link-btn"
+            :aria-label="social.name" :title="social.name">
+            <img :src="social.icon" :alt="social.name" class="social-link-icon" :class="social.iconClass" />
+          </a>
+        </template>
       </div>
     </div>
 
@@ -51,7 +57,7 @@ const socialLinks = [
   { name: 'GitHub', url: 'https://github.com/chhanun178', icon: githubIcon, iconClass: 'is-github' },
   { name: 'Telegram', url: 'https://t.me/monachhanun', icon: telegramIcon, iconClass: 'is-telegram' },
   { name: 'YouTube', url: 'https://www.youtube.com/@Chhanun2', icon: youtubeIcon, iconClass: 'is-youtube' },
-  { name: 'Facebook', url: 'https://web.facebook.com/Chhanun.cn', icon: facebookIcon, iconClass: 'is-facebook' },
+  { name: 'Facebook', url: 'https://web.facebook.com/Chhanun.cn', icon: facebookIcon, iconClass: 'is-facebook', disabled: true },
 ];
 
 // Reactive state for the form inputs
@@ -258,15 +264,24 @@ const submitForm = async () => {
   user-select: none;
 }
 
+.social-link-btn.is-disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.social-link-btn.is-disabled .social-link-icon {
+  opacity: 0.5;
+}
+
 @media (min-width: 1025px) and (hover: hover) {
-  .social-link-btn:hover {
+  .social-link-btn:not(.is-disabled):hover {
     z-index: 10;
     background: #ffffff;
     transform: scale(1.08);
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
   }
 
-  .social-link-btn:active {
+  .social-link-btn:not(.is-disabled):active {
     transform: scale(0.99);
     transition-duration: 0.15s;
   }

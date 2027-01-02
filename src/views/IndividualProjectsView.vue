@@ -217,7 +217,7 @@ const {
   border-radius: 15px;
   width: 100%;
   aspect-ratio: 3 / 4.35;
-  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: transform 0.675s cubic-bezier(0.25, 1, 0.5, 1);
   will-change: transform;
   user-select: none;
   -webkit-user-drag: none;
