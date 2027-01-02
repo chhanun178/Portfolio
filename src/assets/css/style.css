@@ -470,7 +470,9 @@ html.theme-dark .tech-pill .tech-role {
   color: #a1a1a6 !important;
 }
 
-html.theme-dark .card-platform-tag {
+html.theme-dark .card-platform-tag,
+html.theme-dark .experience-tag,
+html.theme-dark .section-kicker {
   background-color: transparent !important;
   color: #a1a1a6 !important;
 }

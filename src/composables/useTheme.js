@@ -69,7 +69,7 @@ export function syncAutoDarkMode() {
 }
 
 /**
- * Always initialize the page in the white/gray background version on entry,
+ * Always initialize the page in the white/gray bgoackground version on entry,
  * and apply automatic dark mode from 6:00 PM to 6:00 AM.
  */
 export function initTheme() {
