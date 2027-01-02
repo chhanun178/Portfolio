@@ -602,12 +602,8 @@ const {
   border-radius: 15px;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 12px 32px rgba(0, 0, 0, 0.06);
-  background: transparent;
-}
-
-.mobile-cert-card.is-framed {
   background: #ffffff;
-  aspect-ratio: 3086 / 2183;
+  aspect-ratio: 1600 / 1190;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -616,6 +612,8 @@ const {
 .mobile-cert-image {
   width: 100%;
   height: auto;
+  max-height: 100%;
+  object-fit: contain;
   display: block;
   user-select: none;
   -webkit-user-drag: none;
